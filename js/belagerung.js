@@ -148,7 +148,7 @@ function belRivalenHTML() {
   return Object.keys(FELDHERR).filter(r => REICHE[r].aktiv).map(r => {
     const R = belFh(r), FH = FELDHERR[r], C = REICHE[r];
     const st = R.sg + R.nl ? _t('Stufe {n} · deine Siege {s} · deine Niederlagen {l}', { n: R.lv + 1, s: R.sg, l: R.nl }) : _t('Noch keine Begegnung – hinter den Mauern der Festung von {reich}.', { reich: esc(C.n) });
-    return `<div class="row krrow" style="cursor:default"><div class="ic"><img src="${iconURL(['pa', 'kr_w_' + r])}" alt=""></div><div><div class="nm" style="color:${C.c}">${esc(FH.n())} · ${esc(C.n)}</div><div class="st">${st}</div></div></div>`;
+    return `<div class="row krfh" style="cursor:default"><div class="ic"><img src="${iconURL(['pa', 'kr_w_' + r])}" alt=""></div><div><div class="nm" style="color:${C.c}">${esc(FH.n())} · ${esc(C.n)}</div><div class="st">${st}</div></div></div>`;
   }).join('');
 }
 

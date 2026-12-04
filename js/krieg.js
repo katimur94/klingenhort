@@ -104,7 +104,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .krziel{background:var(--night);padding:8px 10px;box-shadow:inset 3px 0 0 var(--gold);font-size:17px;line-height:1.15}.krziel b{display:block;font-family:var(--f-display);font-weight:400;font-size:8px;color:var(--gold);margin-bottom:4px;line-height:1.5}
 .krbar{position:relative;height:12px;background:var(--night);box-shadow:inset 0 0 0 2px var(--stone-hi);margin-top:4px}.krbar i{position:absolute;left:2px;top:2px;bottom:2px;max-width:calc(100% - 4px);background:var(--c)}
 .krbar span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:6px;text-shadow:1px 1px 0 #000;white-space:nowrap}
-.krrow{grid-template-columns:44px minmax(0,1fr)}.krrow.aus{opacity:.5}
+.krrow,.krfh{grid-template-columns:44px minmax(0,1fr)}.krrow.aus{opacity:.5}
 .krks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.krks .btn{flex:1 1 150px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.krks .btn img{width:18px;height:18px;image-rendering:pixelated}
 .krlohn{max-width:520px;margin:6px auto;text-align:left}
 body.touch .panel .krks .btn,body.touch .panel [data-act="kr_prolog"]{min-height:44px}
