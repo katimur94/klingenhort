@@ -32,7 +32,7 @@ Dynamisches Licht (Fackeln, Feuer, Zauber werfen Licht), weiche Schatten unter a
 - ✅ **6.6 Kapitel 1 – Die Front**: Kriegsgebiete als Raumart + 3 Kriegs-Biome in den Landen, Beschuss (Pfeil, Katapult, Magie), Deckung, zwei kämpfende Heere (Aurelien vs. Karth), 4 Schlacht-Ziele, Prolog der Chronik, Grafik: Licht, Rauch, Krater, Banner.
 - ✅ **6.8 Kapitel 2 – Fünf Kronen**: Nordmark und Sylvara an der Front (Einheiten, Hauptleute Ragna und Eryn, Balliste als neuer Beschuss 'bolzen'), Fronten je Kriegsgebiet (`KR_FRONT`, `krFront`), Seite wählen und wechseln (Kriegsruf-Verlust beim Gegner, `KR_VERRAT`), Rang-Vorteile (`KR_VORTEIL`), Chronik Akt 1 je Reich (`KR_AKT1`, gelesen in `ch`). Noch offen aus dem Plan: Reichs-Sets (Ausrüstung je Reich) – kommen mit Kapitel 6 „Dein Banner“; das Schattenkonzil kämpft ab 7.1.
 - **6.9 Kapitel 3 – Die Kriegskarte** ✅: Provinzen, wandernde Fronten (auch offline), Feldzüge, Kriegsjahre (endlos).
-- **7.0 Kapitel 4 – Belagerung**: Burgen in drei Phasen, Rammbock, Mauern, Feldherren als Rivalen.
+- **7.0 Kapitel 4 – Belagerung** ✅: Burgen in drei Phasen, Mauern, Feldherren als Rivalen (Rammbock noch offen).
 - **7.1 Kapitel 5 – Verrat**: das Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter/Tageszeit.
 - **7.2 Kapitel 6 – Dein Banner**: Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3.
 - **7.3 Kapitel 7 – Der Splitterthron**: großes Finale der geschriebenen Chronik (mehrere Enden), danach Kriegsjahre+.
@@ -68,3 +68,11 @@ Alles in `js/kriegskarte.js` (Kopfkommentar = Schnittstelle), Test `tools/test/k
 - Feldzug `krM().karte.fz` = { p, s, f, n, auf }: Fortschritt aus `krEnd` (`kkSchlacht`), Schlachten mit `startRoom('krieg', 3, { …, fz: 1 })` verbrauchen keinen Ort der Weltkarte. Belagerungen (7.0) können als neue Feldzug-Art an Festungs-Nachbarn andocken.
 - `krFront` nimmt jetzt echte Grenzen (`kkFront`); `KR_FRONT` bleibt nur als Rückfall.
 - Ehrlich offen: Provinzen haben noch keine eigenen Schlachtfelder (alle Feldzug-Schlachten nutzen das Feld der Kriegsgebiete); die Wahl der Provinz ändert nur Front und Lohn. Kriegsjahre zählen, bringen aber noch keine eigenen Ereignisse – das kommt mit den Feldherren (7.0).
+
+## Stand nach Kapitel 4 (7.0)
+Alles in `js/belagerung.js` (Kopfkommentar = Schnittstelle), Test `tools/test/belagerung.js`.
+- Schlacht-Ziel `belagerung` (`KR_ZIEL`, nicht in `KR_ZIELE` – nur von der Kriegskarte). `krStart` ruft `belStart`, `krUpd` ruft `belUpd`, `krHud` nimmt `belHud`, `krEnd` ruft `belEnd` (Text fürs Ergebnis).
+- Phasen in `BEL.ph`: 1 Tor (`kr_tor`, eigener Gegner, nur der Held schlägt es; Mauer = feste Hindernisse `BEL.wall`), 2 Burghof (`BEL.hof`, `BEL_HOF` Sekunden), 3 Feldherr (`KR.hpt`, Kill → Sieg wie beim Hauptmann).
+- Feldherren `FELDHERR[reich]`, Spielstand `krM().fh[reich] = { lv, sg, nl }` (`belFix`), +1 Stufe nach jeder Belagerung. 7.1 kann eigene Sprüche und Sonderangriffe je Feldherr ergänzen (`BEL_RUF`).
+- Kriegskarte: Feldzug mit `auf: 2` an einer Festung (`ON.kk_bel`), Sieg → `kkBelSieg` (Festung bleibt, Nachbarprovinz wechselt, Bericht `bel`).
+- Ehrlich offen: kein Rammbock (das Tor schlägt nur der Held), der Burghof steht auf demselben Feld wie die Mauer (kein eigener Innenhof-Raum), Feldherren kämpfen mit den Sonderangriffen ihres Hauptmanns.

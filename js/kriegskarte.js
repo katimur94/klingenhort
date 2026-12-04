@@ -61,12 +61,14 @@ function kkFix(d) {
   if (!d || typeof d !== 'object') return o;
   if (Array.isArray(d.o) && d.o.length === KK_N) o.o = d.o.map((k, p) => KK_START[p] === '' ? '' : KK_IST_FEST(p) ? KK_START[p] : KR_AKTIV.includes(k) ? k : KK_START[p]);
   if (d.t > 0) o.t = Math.min(num(d.t, 1e9), kkJetzt()); o.tag = num(d.tag, 1e7);
-  const f = d.fz; if (f && typeof f === 'object' && f.p >= 0 && f.p < KK_N && !KK_IST_FEST(+f.p) && KK_START[+f.p] && KR_AKTIV.includes(f.s) && KR_AKTIV.includes(f.f) && f.s !== f.f) o.fz = { p: num(f.p, KK_N - 1), s: f.s, f: f.f, n: num(f.n, KK_FZ - 1), auf: f.auf ? 1 : 0 };
+  const f = d.fz, bel = f && +f.auf === 2;   // auf: 1 = erobern, 0 = halten, 2 = Festung belagern (7.0)
+  if (f && typeof f === 'object' && f.p >= 0 && f.p < KK_N && (bel ? KK_IST_FEST(+f.p) : !KK_IST_FEST(+f.p)) && KK_START[+f.p] && KR_AKTIV.includes(f.s) && KR_AKTIV.includes(f.f) && f.s !== f.f) o.fz = { p: num(f.p, KK_N - 1), s: f.s, f: f.f, n: num(f.n, KK_FZ - 1), auf: bel ? 2 : f.auf ? 1 : 0 };
   if (d.fest && typeof d.fest === 'object') for (const k in d.fest) if (+k >= 0 && +k < KK_N) o.fest[+k] = num(d.fest[k], 1e7);
-  if (Array.isArray(d.log)) o.log = d.log.filter(e => e && typeof e === 'object' && /^(nimmt|du|duh|jahr)$/.test(e.k)).slice(-12).map(e => ({ d: num(e.d, 1e7), k: e.k, a: REICHE[e.a] ? e.a : '', b: REICHE[e.b] ? e.b : '', p: num(e.p, KK_N - 1), n: num(e.n, 1e6) }));
+  if (Array.isArray(d.log)) o.log = d.log.filter(e => e && typeof e === 'object' && /^(nimmt|du|duh|jahr|bel)$/.test(e.k)).slice(-12).map(e => ({ d: num(e.d, 1e7), k: e.k, a: REICHE[e.a] ? e.a : '', b: REICHE[e.b] ? e.b : '', p: num(e.p, KK_N - 1), n: num(e.n, 1e6) }));
   if (Array.isArray(d.nb)) o.nb = d.nb.filter(p => p >= 0 && p < KK_N).slice(0, KK_N).map(p => num(p, KK_N - 1));
   // Feldzug ungültig geworden (Provinz gehört schon der Seite, die sie erobern wollte)?
   if (o.fz && (o.fz.auf ? o.o[o.fz.p] !== o.fz.f : o.o[o.fz.p] !== o.fz.s)) o.fz = null;
+  if (o.fz && o.fz.auf === 2 && !KK_NB[o.fz.p].some(q => o.o[q] === o.fz.s)) o.fz = null;   // Belagerung: keine Provinz der Seite mehr an der Festung
   return o;
 }
 HOOK.meta.push(m => { try { if (m.krieg) m.krieg.karte = kkFix(m.krieg.karte); } catch (e) { if (m.krieg) m.krieg.karte = kkDef(); } });
@@ -119,6 +121,7 @@ function kkLohn() { const st = stageNum(); return { gold: Math.round((12 + st * 
 // nach jeder Schlacht (aus krEnd): Fortschritt des Feldzugs → Text für den Ergebnis-Bildschirm oder null
 function kkSchlacht(win) {
   const K = kkKarte(), F = K.fz; if (!F || !win) return null;
+  if (F.auf === 2) return KR.ziel === 'belagerung' && KR.side === F.s ? kkBelSieg(K, F) : null;   // Festungen nur durch Belagerung
   if (KR.side === F.s) F.n++; else if (KR.foe === F.s) F.n = Math.max(0, F.n - 1); else return null;
   const name = KK_NAMEN[F.p], S = REICHE[F.s];
   if (F.n < KK_FZ) return { n: F.n, t: KR.side === F.s ? _t('Feldzug {p}: {n} von {m} Siegen für {reich}.', { p: name, n: F.n, m: KK_FZ, reich: S.n }) : _t('Feldzug {p}: Du hast gegen {reich} gekämpft – ein Sieg weniger ({n} von {m}).', { p: name, n: F.n, m: KK_FZ, reich: S.n }) };
@@ -127,10 +130,25 @@ function kkSchlacht(win) {
   K.fz = null;
   return { n: KK_FZ, done: 1, t: (F.auf ? _t('Feldzug gewonnen: {reich} erobert {p}!', { reich: S.n, p: name }) : _t('Feldzug gewonnen: {reich} hält {p} – die Provinz ist {n} Kriegstage befestigt.', { reich: S.n, p: name, n: KK_BEF })) + ' ' + _t('Lohn: {g} Gold, +{r} Kriegsruf, +{m} {marken}.', { g: fmt(L.gold), r: L.ruf, m: L.mk, marken: S.mk }) };
 }
+// Belagerung gewonnen: Festung geplündert (bleibt stehen), das Reich verliert eine Provinz neben der Festung an deine Seite
+function kkBelSieg(K, F) {
+  const L = kkLohn(), g = L.gold * 2, ruf = 100, mk = 10, S = REICHE[F.s];
+  P.gold += g; stat('goldTotal', g); krGain(F.s, ruf, mk); stat('kkBel');
+  const nb = KK_NB[F.p].filter(q => K.o[q] === F.f && !KK_IST_FEST(q)), pref = nb.filter(q => KK_NB[q].some(r => K.o[r] === F.s)), q = (pref.length ? pref : nb)[0];
+  if (q != null) { K.o[q] = F.s; if (K.fz && K.fz.p === q) K.fz = null; }
+  kkLog(K, { k: 'bel', a: F.s, b: F.f, p: F.p, n: q != null ? q : F.p }); K.fz = null;
+  return { n: 1, done: 1, t: (q != null ? _t('Festung {p} geplündert! {reich} nimmt {q}.', { p: KK_NAMEN[F.p], reich: S.n, q: KK_NAMEN[q] }) : _t('Festung {p} geplündert!', { p: KK_NAMEN[F.p] })) + ' ' + _t('Lohn: {g} Gold, +{r} Kriegsruf, +{m} {marken}.', { g: fmt(g), r: ruf, m: mk, marken: S.mk }) };
+}
+// Belagerung beginnen: id = 'festung:seite'
+ON.kk_bel = id => {
+  const [p, s] = String(id).split(':'), K = kkKarte(), pp = +p, a = K.o[pp];
+  if (!(pp >= 0 && pp < KK_N) || !KK_IST_FEST(pp) || !a || !KR_AKTIV.includes(s) || s === a || K.fz || !KK_NB[pp].some(q => K.o[q] === s)) { sfx('deny'); return; }
+  K.fz = { p: pp, s, f: a, n: 0, auf: 2 }; KKV.sel = pp; sfx('spec'); persist(); kkOpen();
+};
 // Feldzug beginnen: id = 'provinz:seite:auf'
 ON.kk_fz = id => {
   const [p, s, auf] = String(id).split(':'), K = kkKarte(), pp = +p, a = K.o[pp];
-  if (!(pp >= 0 && pp < KK_N) || !a || KK_IST_FEST(pp) || !KR_AKTIV.includes(s)) { sfx('deny'); return; }
+  if (!(pp >= 0 && pp < KK_N) || !a || KK_IST_FEST(pp) || !KR_AKTIV.includes(s) || K.fz) { sfx('deny'); return; }   // immer nur ein Feldzug
   const f = auf === '1' ? a : KK_NB[pp].map(q => K.o[q]).find(b => b && b !== a);
   if (!f || f === s || (auf === '1' ? !KK_NB[pp].some(q => K.o[q] === s) : a !== s)) { sfx('deny'); return; }
   K.fz = { p: pp, s, f, n: 0, auf: auf === '1' ? 1 : 0 }; KKV.sel = pp; sfx('spec'); persist(); kkOpen();
@@ -139,7 +157,7 @@ ON.kk_ab = () => { kkKarte().fz = null; sfx('click'); persist(); kkOpen(); };
 // Schlacht direkt von der Kriegskarte (zählt für den Feldzug, ohne einen Ort der Weltkarte zu verbrauchen)
 ON.kk_los = () => {
   const K = kkKarte(), F = K.fz; if (!F || !kriegOffen()) { sfx('deny'); return; }
-  const go = () => { sfx('spec'); KR.row = 3; startRoom('krieg', 3, { krSeite: F.s, krFeind: F.f, fz: 1 }); };
+  const go = () => { sfx('spec'); KR.row = 3; startRoom('krieg', 3, Object.assign({ krSeite: F.s, krFeind: F.f, fz: 1 }, F.auf === 2 ? { krZiel: 'belagerung' } : {})); };
   const M = krM(); if (!M.pro) { M.pro = 1; persist(); setState('menu'); dialog(krProlog(), go, _t('Chronik der Kronen · Prolog')); return; }
   go();
 };
@@ -162,6 +180,7 @@ function kkLogTxt(e) {
   const a = REICHE[e.a] ? REICHE[e.a].n : '', b = REICHE[e.b] ? REICHE[e.b].n : '', p = KK_NAMEN[e.p];
   if (e.k === 'jahr') return _t('Tag {d}: Kriegsjahr {n} beginnt.', { d: e.d, n: e.n });
   if (e.k === 'du') return _t('Tag {d}: Dein Feldzug – {a} erobert {p} von {b}.', { d: e.d, a, b, p });
+  if (e.k === 'bel') return _t('Tag {d}: Belagerung – {a} plündert die Festung {p} und nimmt {q} von {b}.', { d: e.d, a, b, p, q: KK_NAMEN[e.n] });
   if (e.k === 'duh') return _t('Tag {d}: Dein Feldzug – {a} hält {p} gegen {b}.', { d: e.d, a, b, p });
   return _t('Tag {d}: {a} nimmt {p} von {b}.', { d: e.d, a, b, p });
 }
@@ -179,7 +198,9 @@ function kkOpen(von) {
   const leg = KR_AKTIV.map(k => `<span style="--c:${REICHE[k].c}"><i></i>${esc(REICHE[k].n)} ${kkZahl(K, k)}</span>`).join('') + `<span style="--c:#3a2c52"><i></i>${_t('Nebel')}</span>`;
   // Feldzug
   let fz = '';
-  if (F) { const S = REICHE[F.s]; fz = `<div class="kkfz" style="--c:${S.c}"><b>${_t('DEIN FELDZUG')} · ${esc(KK_NAMEN[F.p]).toLocaleUpperCase(LOCALE)}</b>${F.auf ? _t('{reich} will {p} von {feind} erobern.', { reich: esc(S.n), p: esc(KK_NAMEN[F.p]), feind: esc(REICHE[F.f].n) }) : _t('{reich} will {p} gegen {feind} halten.', { reich: esc(S.n), p: esc(KK_NAMEN[F.p]), feind: esc(REICHE[F.f].n) })} ${_t('Siege: {n} von {m}.', { n: F.n, m: KK_FZ })}
+  if (F && F.auf === 2) { const S = REICHE[F.s]; fz = `<div class="kkfz" style="--c:${S.c}"><b>${_t('BELAGERUNG')} · ${esc(KK_NAMEN[F.p]).toLocaleUpperCase(LOCALE)}</b>${_t('{reich} belagert die Festung {p} von {feind}. Drei Phasen: Tor, Burghof, Feldherr.', { reich: esc(S.n), p: esc(KK_NAMEN[F.p]), feind: esc(REICHE[F.f].n) })} ${typeof FELDHERR !== 'undefined' ? _t('Es wartet: {name} (Stufe {n}).', { name: esc(FELDHERR[F.f].n()), n: belFh(F.f).lv + 1 }) : ''}
+    <div class="krks"><button class="btn" data-act="kk_los"${offen ? '' : ' disabled'}>${_t('Zur Belagerung')}</button><button class="btn alt" data-act="kk_ab">${_t('Belagerung abbrechen')}</button></div>${offen ? '' : `<div class="st">${_t('Schlachten gibt es ab Akt 3.')}</div>`}</div>`; }
+  else if (F) { const S = REICHE[F.s]; fz = `<div class="kkfz" style="--c:${S.c}"><b>${_t('DEIN FELDZUG')} · ${esc(KK_NAMEN[F.p]).toLocaleUpperCase(LOCALE)}</b>${F.auf ? _t('{reich} will {p} von {feind} erobern.', { reich: esc(S.n), p: esc(KK_NAMEN[F.p]), feind: esc(REICHE[F.f].n) }) : _t('{reich} will {p} gegen {feind} halten.', { reich: esc(S.n), p: esc(KK_NAMEN[F.p]), feind: esc(REICHE[F.f].n) })} ${_t('Siege: {n} von {m}.', { n: F.n, m: KK_FZ })}
     <div class="krks"><button class="btn" data-act="kk_los"${offen ? '' : ' disabled'}>${_t('Zur Schlacht')}</button><button class="btn alt" data-act="kk_ab">${_t('Feldzug abbrechen')}</button></div>${offen ? '' : `<div class="st">${_t('Schlachten gibt es ab Akt 3.')}</div>`}</div>`; }
   // gewählte Provinz
   let det = `<p class="sub" style="margin:4px 0">${_t('Tippe auf eine Provinz.')}</p>`;
@@ -191,8 +212,10 @@ function kkOpen(von) {
       const feinde = gr.filter(g => g[0] === p).map(g => g[1]), bef = (K.fest[p] || 0) > K.tag;
       let txt = KK_IST_FEST(p) ? _t('Festung von {reich}. Sie fällt nie – solange sie steht, gibt dieses Reich nicht auf.', { reich: esc(R.n) })
         : bef ? _t('Befestigt: noch {n} Kriegstage sicher.', { n: K.fest[p] - K.tag }) : feinde.length ? _t('Grenzt an: {list}.', { list: feinde.map(f => esc(REICHE[f].n)).join(', ') }) : _t('Hinterland – hier wird gerade nicht gekämpft.');
-      const bt = !F && feinde.length ? feinde.map(f => `<button class="btn" data-act="kk_fz" data-id="${p}:${f}:1" style="--c:${REICHE[f].c}">${_t('Für {reich} erobern', { reich: esc(REICHE[f].n) })}</button>`).join('') + `<button class="btn alt" data-act="kk_fz" data-id="${p}:${k}:0">${_t('Für {reich} halten', { reich: esc(R.n) })}</button>` : '';
-      det = `<div class="kkfz" style="--c:${R.c}"><b>${esc(KK_NAMEN[p]).toLocaleUpperCase(LOCALE)} · ${esc(R.n).toLocaleUpperCase(LOCALE)}</b>${txt}${bt ? `<div class="st" style="margin-top:4px">${_t('Feldzug: {n} Siege für eine Seite – dann wechselt die Provinz oder wird befestigt.', { n: KK_FZ })}</div><div class="krks">${bt}</div>` : F && feinde.length ? `<div class="st" style="margin-top:4px">${_t('Du führst schon einen Feldzug.')}</div>` : ''}</div>`;
+      const belS = KK_IST_FEST(p) ? [...new Set(KK_NB[p].map(q => K.o[q]).filter(b => b && b !== k))] : [];
+      if (KK_IST_FEST(p) && belS.length) txt += ' ' + (F ? _t('Du führst schon einen Feldzug.') : _t('Belagern kannst du sie trotzdem – und plündern.'));
+      const bt = KK_IST_FEST(p) ? (!F ? belS.map(b => `<button class="btn" data-act="kk_bel" data-id="${p}:${b}">${_t('Festung belagern (für {reich})', { reich: esc(REICHE[b].n) })}</button>`).join('') : '') : !F && feinde.length ? feinde.map(f => `<button class="btn" data-act="kk_fz" data-id="${p}:${f}:1" style="--c:${REICHE[f].c}">${_t('Für {reich} erobern', { reich: esc(REICHE[f].n) })}</button>`).join('') + `<button class="btn alt" data-act="kk_fz" data-id="${p}:${k}:0">${_t('Für {reich} halten', { reich: esc(R.n) })}</button>` : '';
+      det = `<div class="kkfz" style="--c:${R.c}"><b>${esc(KK_NAMEN[p]).toLocaleUpperCase(LOCALE)} · ${esc(R.n).toLocaleUpperCase(LOCALE)}</b>${txt}${bt ? `<div class="st" style="margin-top:4px">${KK_IST_FEST(p) ? _t('Belagerung: Tor brechen, Burghof halten, den Feldherrn besiegen – alles in einer Schlacht.') : _t('Feldzug: {n} Siege für eine Seite – dann wechselt die Provinz oder wird befestigt.', { n: KK_FZ })}</div><div class="krks">${bt}</div>` : F && feinde.length ? `<div class="st" style="margin-top:4px">${_t('Du führst schon einen Feldzug.')}</div>` : ''}</div>`;
     }
   }
   const log = K.log.slice(-6).reverse().map(e => `<li>${esc(kkLogTxt(e))}</li>`).join('');

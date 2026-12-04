@@ -49,7 +49,7 @@ Ausführlich für den automatischen Lauf: [`tools/WOCHENUPDATE.md`](tools/WOCHEN
 | 4 | 6.7 | **Saison 1** | Saison-Helden ab Level 1, Saison-Rangliste (eigene Helden, offline), kostenloser Saison-Pass mit 30 Stufen, Saison-Kosmetik – vorgezogen, weil fertig | groß | ✅ 6.7 |
 | – | 6.8 | **Krieg der Kronen 2 – Fünf Kronen** | Fünf Reiche mit Einheiten und Kriegsmaschinen, Kriegsruf und Ränge, Seite wählen, Chronik Akt 1 – vier Reiche an der Front (Nordmark und Sylvara neu, Balliste), Fronten je Kriegsgebiet, Rang-Vorteile, Chronik Akt 1 je Reich; das Schattenkonzil tritt wie geplant in 7.1 an | riesig | ✅ 6.8 |
 | – | 6.9 | **Krieg der Kronen 3 – Die Kriegskarte** | Provinzen, wandernde Fronten (auch offline), Feldzüge, endlose Kriegsjahre | riesig | ✅ 6.9 |
-| – | 7.0 | **Krieg der Kronen 4 – Belagerung** | Burgen in drei Phasen, Feldherren als Rivalen | groß | offen |
+| – | 7.0 | **Krieg der Kronen 4 – Belagerung** | Burgen in drei Phasen, Feldherren als Rivalen | groß | ✅ 7.0 |
 | – | 7.1 | **Krieg der Kronen 5 – Verrat** | Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter | groß | offen |
 | – | 7.2 | **Krieg der Kronen 6 – Dein Banner** | Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3 | groß | offen |
 | – | 7.3 | **Krieg der Kronen 7 – Der Splitterthron** | Finale der Chronik mit mehreren Enden, Kriegsjahre+ | groß | offen |
@@ -82,7 +82,7 @@ Schon erledigt in 4.1: Hochformat, klebende Kopf- und Fußleisten, Liste neben D
 - ✅ **Haptik-Stärke** einstellbar (aus, leicht, normal, stark) – 6.5
 - **Spielstand in der Cloud** (Code per Link teilen statt kopieren)
 - ✅ **Sechs Sprachen** (Englisch, Türkisch, Spanisch, Italienisch, Französisch, Deutsch) – 4.3
-- **Auto-Zerlegen:** Gewöhnliche und magische Beute automatisch in Bauteile zerlegen
+- ✅ **Auto-Zerlegen:** Beute-Filter „Zerlegen“ (Gewöhnlich bis Episch) – 7.0
 
 ---
 

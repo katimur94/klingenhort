@@ -5,7 +5,7 @@
    Neue Klassen, Gegner, Talente, Rezepte: hier ergänzen.
    ========================================================= */
 
-const VERSION = '6.9.0';
+const VERSION = '7.0.0';
 const SAVE_KEY = 'klingenhort.v3';
 const WALL = 32;
 
@@ -567,6 +567,7 @@ const EN = {
   kr_s_druide:{name:'Druide der Dornenkrone',sp:'wizard',tint:'rgba(58,200,122,.42)',body:'wizard_m',dye:'smaragd',hp:28,atk:11,spd:44,r:5,xp:13,gold:8,ai:'krieg',kr:['sylvara','magier'],wind:.65,cd:2.2,wpn:'green_staff',hand:[4,-9],cost:99,from:15,blood:'#b8302a',drop:{kriegseisen:.12,bannerstoff:.14},desc:'Ruft wildes Feuer aus der zweiten Reihe. Fällt schnell, wenn man ihn erreicht.'},
   kr_s_hauptmann:{name:'Waldmeisterin der Dornenkrone',sp:'elff',tint:'rgba(90,216,168,.45)',body:'elf_f',dye:'jade',hp:130,atk:15,spd:56,r:6,sc:1.25,mass:4,xp:60,gold:45,ai:'krieg',kr:['sylvara','hauptmann'],wind:.6,cd:1.5,wpn:'bow',hand:[3,-5],cost:99,from:15,blood:'#b8302a',drop:{kriegseisen:3,bannerstoff:2},desc:'Befehligt Sylvaras Waldläufer. Ruft Pfeilhagel auf dich und legt einen Dornenring um sich.'},
   kr_maschine:{name:'Kriegsmaschine',sp:'ogre',hp:170,atk:0,spd:0,r:11,mass:60,xp:30,gold:25,ai:'krmach',hidden:1,cost:99,from:99,blood:'#8a5a32',drop:{kriegseisen:2,holz:2},desc:''},
+  kr_tor:{name:'Burgtor',sp:'ogre',hp:170,atk:0,spd:0,r:12,mass:99,xp:60,gold:60,ai:'krmach',hidden:1,cost:99,from:99,blood:'#8a5a32',drop:{kriegseisen:3,holz:4},desc:''},
   dummy:{name:'Trainingspuppe',sp:'skelet',hp:500,atk:0,spd:0,r:7,xp:0,gold:0,ai:'dummy',hidden:1,cost:99,from:99,blood:'#c8a878',drop:{},desc:''}
 };
 const BOSSES = [

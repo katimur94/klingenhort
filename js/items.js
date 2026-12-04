@@ -150,8 +150,8 @@ function equipBest() {
 // Beute-Filter (6.3, Einstellungen; 6.3.1 mehr Auswahl): je Seltenheit Gewöhnlich (c), Magisch (m), Selten (s), Episch (e) aufheben, gleich verkaufen,
 // liegen lassen oder wegwerfen → 'take' | 'sell' | 'leave' | 'trash'. Dazu die Wertgrenze: unter v Gold Marktwert gilt va (nur wo die Seltenheit „Aufheben“ hat).
 // Nie: Legendär, Set, Mythisch, Gegenstände mit Mods, Sockelsteinen, Aufwertung, Verschmelzung – und was besser ist als das Angelegte.
-// Lande: kein Verkaufen (kein Händler – kommt in den Rucksack).
-const LOOT_K = ['c', 'm', 's', 'e'], LOOT_ACT = ['take', 'sell', 'leave', 'trash'];
+// Lande: kein Verkaufen und kein Zerlegen (kommt in den Rucksack). 7.0: Zerlegen – gleich zu Bauteilen und Material (wie an der Werkbank).
+const LOOT_K = ['c', 'm', 's', 'e'], LOOT_ACT = ['take', 'sell', 'zer', 'leave', 'trash'];   // 7.0: 'zer' = gleich zerlegen (Bauteile, js/forge.js)
 const LOOT_V = [0, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000];   // Stufen der Wertgrenze (0 = aus)
 function lootPlain(it) { return it.rar <= 3 && !it.gems.length && !it.up && !it.fz && !it.mw && !it.skin && !it.set && !it.myth && !(Array.isArray(it.mods) && it.mods.length); }
 // Marktwert wie am Gegenstand angezeigt (Basar, js/market.js), sonst grob aus dem Händlerpreis
@@ -162,7 +162,7 @@ function lootRule(it, lande) {
   if (r === 'take' && L.v > 0 && lootVal(it) < L.v) r = L.va || 'trash';
   if (r === 'take' || !LOOT_ACT.includes(r)) return 'take';
   const cur = P.gear[it.slot]; if (canEquip(it) && (!cur || itemScore(it) > itemScore(cur) * 1.05)) return 'take';
-  return lande && r === 'sell' ? 'take' : r;
+  return lande && (r === 'sell' || r === 'zer') ? 'take' : r;   // Lande: kein Händler, keine Werkbank – in den Rucksack
 }
 function addToBag(it) { hook('pickup', it); if (it.rar === 6) statMax('myths', 1); if (P.bag.length >= bagCap()) { const g = itemPrice(it); P.gold += g; return g; } P.bag.push(it); return 0; }
 /* ---------- Taschen (6.2): die Sattlerei (Versteck, Stufe 0–10) macht Beutel, Rucksack der Lande und Begleiter-Taschen größer ---------- */

@@ -7,7 +7,7 @@ Vier Klassen, frei gestaltbare Helden, **Begleiter, die mit dir wachsen**, sechs
 
 ### ▶ [Jetzt spielen: katimur94.github.io/klingenhort](https://katimur94.github.io/klingenhort/)
 
-Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 6.9 · jede Woche neue Inhalte
+Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.0 · jede Woche neue Inhalte
 
 🌐 Deutsch · English · Türkçe · Español · Italiano · Français – *the game starts in your device language*
 
@@ -85,6 +85,17 @@ Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Vers
 ## Neuigkeiten & Wochenplan
 
 Klingenhort wird jede Woche erweitert. Im Spiel zeigt **Neuigkeiten** (Titelmenü, Einstellungen oder Weltkarte → Mehr) alle Updates und was als Nächstes kommt; nach einem Update öffnet sich die Seite einmal von selbst.
+
+**Neu in 7.0 – Krieg der Kronen 4: Belagerung**
+
+| System | Was es kann |
+|---|---|
+| **Belagerung** | Auf der Kriegskarte: feindliche Festung antippen, an die eine Provinz deiner Seite grenzt → „Festung belagern“. Eine Schlacht in drei Phasen |
+| **Phase 1 – Tor** | Burgmauer quer übers Feld, in der Mitte das Burgtor – nur der Held kann es einschlagen. Verteidiger vor der Mauer, Pfeile von der Mauer (angekündigt wie jeder Beschuss) |
+| **Phase 2 – Burghof** | 25 Sekunden im markierten Hof hinter dem Tor durchhalten (die Zeit läuft nur drinnen), Feinde strömen nach |
+| **Phase 3 – Feldherr** | Seraphine (Aurelien), Bjarn Eisenfaust (Nordmark), Thalor Dornhand (Sylvara), Vex Aschenzunge (Karth): stärker als ein Hauptmann, merken sich jede Begegnung und steigen nach jeder Belagerung auf (bis Stufe 51) |
+| **Plündern** | Festungen fallen nie. Ein Sieg bringt doppeltes Feldzug-Gold, +100 Kriegsruf, +10 Marken, und das Reich verliert eine Provinz neben der Festung |
+| **Beute-Filter** | Neu: „Zerlegen“ – Beute wird gleich zu Bauteilen und Material (nicht in den Endlosen Landen) |
 
 **Neu in 6.9 – Krieg der Kronen 3: Die Kriegskarte**
 

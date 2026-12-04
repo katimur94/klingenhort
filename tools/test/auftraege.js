@@ -353,6 +353,10 @@ const CALM = () => { LW.huntT = 1e9; LW.rivT = 1e9; for (const e of enemies) e.d
       const g3 = P.gold, cv = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 1 })); step(); o.vSell = P.gold === g3 + itemPrice(cv) && !P.bag.includes(cv);
       SAVE.meta.settings.loot.va = 'trash'; const g4 = P.gold, cv2 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 1 })); step(); o.vTrash = !P.bag.includes(cv2) && !pickups.some(c => c.it === cv2) && P.gold === g4;
       SAVE.meta.settings.loot.v = 0; const cv3 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 1 })); step(); o.vOff = P.bag.includes(cv3);
+      // 7.0: Zerlegen – Bauteile statt Beutel, Schmiede bekommt Erfahrung; nie, was besser ist als das Angelegte
+      SAVE.meta.settings.loot = { c: 'zer', m: 'take', s: 'take', e: 'take', v: 0, va: 'trash' }; const pc0 = pcount(), sx0 = SAVE.meta.smith.salv, z1 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 })); step();
+      o.zer = !P.bag.includes(z1) && !pickups.some(c => c.it === z1) && pcount() > pc0 && SAVE.meta.smith.salv === sx0 + 1 && texts.some(t => /Bauteile/.test(t.s));
+      o.zerFix = fixMeta(Object.assign({}, SAVE.meta, { settings: Object.assign({}, SAVE.meta.settings, { loot: { c: 'zer', m: 'quatsch', va: 'zer' } }) })).settings.loot.c === 'zer';
       // Endlose Lande: liegen lassen gilt, Verkaufen nicht (Rucksack)
       G = null; lBegin(); lTeleport(LOFF + 384, LOFF + 420); CALM(); P.inv = 1e9; LW.pack = []; pickups.length = 0;
       SAVE.meta.settings.loot = { c: 'sell', m: 'leave' }; const g1 = P.gold;
@@ -361,6 +365,7 @@ const CALM = () => { LW.huntT = 1e9; LW.rivT = 1e9; for (const e of enemies) e.d
       SAVE.meta.settings.loot = { c: 'trash', m: 'take', s: 'take', e: 'take', v: 0, va: 'trash' };
       const l3 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 })); updPickups(.016); updPickups(.016); o.lTrash = !pickups.some(c => c.it === l3) && !LW.pack.some(e => e.it === l3);
       SAVE.meta.settings.loot = { c: 'take', m: 'take', s: 'take', e: 'take', v: 1e6, va: 'sell' }; const g5 = P.gold, l4 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 })); updPickups(.016); o.lVSell = LW.pack.some(e => e.it === l4) && P.gold === g5;
+      SAVE.meta.settings.loot = { c: 'zer', m: 'take', s: 'take', e: 'take', v: 0, va: 'trash' }; const l5 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 })); updPickups(.016); o.lZer = LW.pack.some(e => e.it === l5);
       lAbandon('test'); SAVE.meta.settings.loot = { c: 'take', m: 'take' };
       // Einstellungen: Knopf und eigener Bildschirm
       setState('menu'); G = null; showSettings('title'); const b = panel.querySelector('[data-act="lootset"]'); b.click(); panel.querySelector('[data-act="lootopt"][data-id="c:sell"]').click();
@@ -386,7 +391,9 @@ const CALM = () => { LW.huntT = 1e9; LW.rivT = 1e9; for (const e of enemies) e.d
     ok(r.ui && r.uiBack, 'Einstellungen → Beute-Filter: umstellen, erklärt die Lande, Zurück zeigt die Wahl');
     ok(r.trash, '6.3.1 Selten wegwerfen: verschwindet beim Drüberlaufen, kein Gold, nichts im Beutel');
     ok(r.vSell && r.vTrash && r.vOff, '6.3.1 Wertgrenze: darunter verkaufen oder wegwerfen, Grenze aus = aufheben');
+    ok(r.zer && r.zerFix, 'Beute-Filter „Zerlegen“ (7.0): Beute wird gleich zu Bauteilen (Schmiede zählt mit), bleibt nach dem Laden gespeichert');
     ok(r.lTrash && r.lVSell, '6.3.1 Endlose Lande: „Wegwerfen“ gilt, „Verkaufen“ unter der Grenze kommt in den Rucksack');
+    ok(r.lZer, 'Endlose Lande: Zerlegen gilt dort nicht – die Beute kommt in den Rucksack');
     ok(r.uiV && r.uiV2 && r.uiOff && r.uiBack2, '6.3.1 Einstellungen → Beute-Filter: Grenze mit + und −, Wegwerfen und Verkaufen wählbar, Zusammenfassung am Knopf');
   }
 

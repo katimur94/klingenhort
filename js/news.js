@@ -7,6 +7,17 @@
 
 const CHANGELOG = [
   {
+    v: '7.0.0', d: '2026-12-04', t: 'Krieg der Kronen 4 – Belagerung', items: [
+      ['neu', 'Belagerungen: Tippe auf der Kriegskarte eine feindliche Festung an, an die eine Provinz deiner Seite grenzt, und belagere sie.'],
+      ['neu', 'Drei Phasen in einer Schlacht: Brich das Tor (nur du kannst es einschlagen, von der Mauer regnet es Pfeile), halte den Burghof und besiege den Feldherrn des Reichs.'],
+      ['neu', 'Feldherren als Rivalen: Seraphine, Bjarn Eisenfaust, Thalor Dornhand und Vex Aschenzunge erinnern sich an jede Begegnung und werden nach jeder Belagerung stärker.'],
+      ['neu', 'Festungen fallen nie – aber eine gewonnene Belagerung plündert sie: viel Gold, Kriegsruf und Marken, und das Reich verliert eine Provinz neben der Festung.'],
+      ['besser', 'Die Chronik der Kronen zeigt deine Bilanz gegen jeden Feldherrn.'],
+      ['besser', 'Beute-Filter: neue Möglichkeit „Zerlegen“ – Beute wird gleich zu Bauteilen für die Schmiede.'],
+      ['fix', 'Ein laufender Feldzug lässt sich nicht mehr aus Versehen durch einen zweiten ersetzen.']
+    ]
+  },
+  {
     v: '6.9.0', d: '2026-11-27', t: 'Krieg der Kronen 3 – Die Kriegskarte', items: [
       ['neu', 'Die Kriegskarte: 40 Provinzen, jede gehört einem der vier Reiche. Zu finden unter Karte → Mehr → Kriegskarte und in der Chronik der Kronen.'],
       ['neu', 'Die Fronten wandern: Alle drei Stunden ist ein Kriegstag, an dem die Reiche an ihren Grenzen angreifen – auch während du nicht spielst. Der Kriegsbericht erzählt, was passiert ist.'],
@@ -260,10 +271,10 @@ const CHANGELOG = [
 
 // Vorschau: was in den nächsten Wochen kommt (Version, Text – siehe ROADMAP.md)
 const COMING = [
-  ['7.0', 'Krieg der Kronen 4 – Belagerung: Burgen in drei Phasen, Rammbock und Mauern, Feldherren als wiederkehrende Rivalen'],
   ['7.1', 'Krieg der Kronen 5 – Verrat: das Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter und Tageszeit auf dem Schlachtfeld'],
   ['7.2', 'Krieg der Kronen 6 – Dein Banner: ein eigener Söldnertrupp, dein eigenes Banner, Trophäen und Chronik Akt 3'],
-  ['7.3', 'Krieg der Kronen 7 – Der Splitterthron: das große Finale der Chronik mit mehreren Enden']
+  ['7.3', 'Krieg der Kronen 7 – Der Splitterthron: das große Finale der Chronik mit mehreren Enden'],
+  ['7.4', 'Begleiter-Expeditionen: Schick deine Begleiter allein in die Endlosen Lande – sie bringen Beute, Eier und Artefakte mit']
 ];
 
 const NEWS_KIND = { neu: [_t('NEU'), '#79c24e'], besser: [_t('BESSER'), '#57a7d6'], fix: [_t('BEHOBEN'), '#e8b04a'] };
