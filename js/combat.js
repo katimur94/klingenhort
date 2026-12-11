@@ -805,7 +805,7 @@ function updPickups(dt) {
         const r = lootRule(c.it);
         if (r === 'leave') { c.got = false; if (!c.lt) { c.lt = 1; txt(c.x, c.y - 14, _t('liegen gelassen'), '#a8997e'); } continue; }
         if (r === 'sell') { const g = itemPrice(c.it); P.gold += g; stat('autoSold'); txt(P.x, P.y - 24, _t('+{n} G', { n: g }), '#e8b04a'); sfx('coin'); }
-        else if (r === 'zer' && typeof salvage === 'function') { P.bag.push(c.it); const R = salvage(c.it); if (R) { const n = Object.values(R.parts).reduce((a, b) => a + b, 0); stat('autoSalv'); txt(P.x, P.y - 24, _t('+{n} Bauteile', { n }), '#c8a8ff'); sfx('craft'); } else { const i = P.bag.indexOf(c.it); if (i >= 0) P.bag.splice(i, 1); pickItem(c.it); } }
+        else if (r === 'zer' && typeof salvage === 'function') { P.bag.push(c.it); const R = salvage(c.it); if (R) { const n = Object.values(R.parts).reduce((a, b) => a + b, 0); stat('autoSalv'); txt(P.x, P.y - 24, n === 1 ? _t('+1 Bauteil') : _t('+{n} Bauteile', { n }), '#c8a8ff'); sfx('craft'); } else { const i = P.bag.indexOf(c.it); if (i >= 0) P.bag.splice(i, 1); pickItem(c.it); } }
         else if (r === 'trash') { stat('autoTrash'); dust(c.x, c.y, 5); txt(c.x, c.y - 14, _t('weggeworfen'), '#a8997e'); }   // Beute-Filter: verschwindet, kein Gold
         else pickItem(c.it);
       }

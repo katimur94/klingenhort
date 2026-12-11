@@ -33,7 +33,7 @@ Dynamisches Licht (Fackeln, Feuer, Zauber werfen Licht), weiche Schatten unter a
 - ✅ **6.8 Kapitel 2 – Fünf Kronen**: Nordmark und Sylvara an der Front (Einheiten, Hauptleute Ragna und Eryn, Balliste als neuer Beschuss 'bolzen'), Fronten je Kriegsgebiet (`KR_FRONT`, `krFront`), Seite wählen und wechseln (Kriegsruf-Verlust beim Gegner, `KR_VERRAT`), Rang-Vorteile (`KR_VORTEIL`), Chronik Akt 1 je Reich (`KR_AKT1`, gelesen in `ch`). Noch offen aus dem Plan: Reichs-Sets (Ausrüstung je Reich) – kommen mit Kapitel 6 „Dein Banner“; das Schattenkonzil kämpft ab 7.1.
 - **6.9 Kapitel 3 – Die Kriegskarte** ✅: Provinzen, wandernde Fronten (auch offline), Feldzüge, Kriegsjahre (endlos).
 - **7.0 Kapitel 4 – Belagerung** ✅: Burgen in drei Phasen, Mauern, Feldherren als Rivalen (Rammbock noch offen).
-- **7.1 Kapitel 5 – Verrat**: das Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter/Tageszeit.
+- **7.1 Kapitel 5 – Verrat** ✅: das Schattenkonzil als Hinterhalt, Entscheidung mit Folgen, Chronik Akt 2, Wetter/Tageszeit (Feldzug gegen das Konzil noch offen).
 - **7.2 Kapitel 6 – Dein Banner**: Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3.
 - **7.3 Kapitel 7 – Der Splitterthron**: großes Finale der geschriebenen Chronik (mehrere Enden), danach Kriegsjahre+.
 Die bisher geplanten Themen (Saison, Begleiter-Expeditionen, Abgrund, Nekromant …) rücken dahinter.
@@ -76,3 +76,11 @@ Alles in `js/belagerung.js` (Kopfkommentar = Schnittstelle), Test `tools/test/be
 - Feldherren `FELDHERR[reich]`, Spielstand `krM().fh[reich] = { lv, sg, nl }` (`belFix`), +1 Stufe nach jeder Belagerung. 7.1 kann eigene Sprüche und Sonderangriffe je Feldherr ergänzen (`BEL_RUF`).
 - Kriegskarte: Feldzug mit `auf: 2` an einer Festung (`ON.kk_bel`), Sieg → `kkBelSieg` (Festung bleibt, Nachbarprovinz wechselt, Bericht `bel`).
 - Ehrlich offen: kein Rammbock (das Tor schlägt nur der Held), der Burghof steht auf demselben Feld wie die Mauer (kein eigener Innenhof-Raum), Feldherren kämpfen mit den Sonderangriffen ihres Hauptmanns.
+
+## Stand nach Kapitel 5 (7.1)
+Alles in `js/verrat.js` (Kopfkommentar = Schnittstelle), Test `tools/test/verrat.js`.
+- `REICHE.konzil`: `schatten: 1`, `aktiv` bleibt 0 (keine Seitenwahl, kein Feldzug, keine Kasse, kein Feldherr). Einheiten `kr_z_assassine`, `kr_z_beschwoerer`, `kr_z_schleier` (Hauptmann „Der Schleier“).
+- Hinterhalt: `VR_CHANCE` je normaler Schlacht (nicht Belagerung), sobald Akt 2 offen ist; eigenes Team `'konzil'` – `krTarget`/`krImpact` unterscheiden nur nach Team, so kämpfen alle drei Seiten gegeneinander. `KR_CAP` gilt.
+- Chronik `KR_AKT2` (ein gemeinsamer Akt, drei Kapitel nach `krM().sg`), Entscheidung `krM().ch.a2_wahl` (1 Gnade, 2 Urteil). 7.2 kann sie wieder aufgreifen.
+- Wetter `VR_WETTER`, Tageszeit `VR_ZEIT` je Schlacht (`VR.w`, `VR.z`).
+- Ehrlich offen: kein Feldzug gegen die Konzil-Provinzen (das Konzil müsste dafür Gegner-Reich werden), keine eigene Beschuss-Art „Schattenriss“ (der Schleier nutzt den Flammenring), das Konzil ist auf der Karte schon vor Akt 2 zu sehen; Schatten zählen in der Schlacht als feindliche Soldaten (bei „Linie halten“ auch als Durchbruch).

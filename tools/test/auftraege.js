@@ -355,7 +355,7 @@ const CALM = () => { LW.huntT = 1e9; LW.rivT = 1e9; for (const e of enemies) e.d
       SAVE.meta.settings.loot.v = 0; const cv3 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 1 })); step(); o.vOff = P.bag.includes(cv3);
       // 7.0: Zerlegen – Bauteile statt Beutel, Schmiede bekommt Erfahrung; nie, was besser ist als das Angelegte
       SAVE.meta.settings.loot = { c: 'zer', m: 'take', s: 'take', e: 'take', v: 0, va: 'trash' }; const pc0 = pcount(), sx0 = SAVE.meta.smith.salv, z1 = put(makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 })); step();
-      o.zer = !P.bag.includes(z1) && !pickups.some(c => c.it === z1) && pcount() > pc0 && SAVE.meta.smith.salv === sx0 + 1 && texts.some(t => /Bauteile/.test(t.s));
+      o.zer = !P.bag.includes(z1) && !pickups.some(c => c.it === z1) && pcount() > pc0 && SAVE.meta.smith.salv === sx0 + 1 && texts.some(t => /^\+\d+ Bauteile?$/.test(t.s));
       o.zerFix = fixMeta(Object.assign({}, SAVE.meta, { settings: Object.assign({}, SAVE.meta.settings, { loot: { c: 'zer', m: 'quatsch', va: 'zer' } }) })).settings.loot.c === 'zer';
       // Endlose Lande: liegen lassen gilt, Verkaufen nicht (Rucksack)
       G = null; lBegin(); lTeleport(LOFF + 384, LOFF + 420); CALM(); P.inv = 1e9; LW.pack = []; pickups.length = 0;

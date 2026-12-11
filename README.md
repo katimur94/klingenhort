@@ -7,7 +7,7 @@ Vier Klassen, frei gestaltbare Helden, **Begleiter, die mit dir wachsen**, sechs
 
 ### ▶ [Jetzt spielen: katimur94.github.io/klingenhort](https://katimur94.github.io/klingenhort/)
 
-Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.0 · jede Woche neue Inhalte
+Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.1 · jede Woche neue Inhalte
 
 🌐 Deutsch · English · Türkçe · Español · Italiano · Français – *the game starts in your device language*
 
@@ -85,6 +85,16 @@ Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Vers
 ## Neuigkeiten & Wochenplan
 
 Klingenhort wird jede Woche erweitert. Im Spiel zeigt **Neuigkeiten** (Titelmenü, Einstellungen oder Weltkarte → Mehr) alle Updates und was als Nächstes kommt; nach einem Update öffnet sich die Seite einmal von selbst.
+
+**Neu in 7.1 – Krieg der Kronen 5: Verrat**
+
+| System | Was es kann |
+|---|---|
+| **Schattenkonzil** | Die Hohle Krone greift ein – kein spielbares Reich, aber ein Gegner für alle: Assassine, Beschwörer und „Der Schleier“. Auf der Kriegskarte liegen zwei Provinzen in ihrem Schatten |
+| **Hinterhalt** | Ab Akt 2 der Chronik: in einer von vier normalen Kriegsschlachten (nicht bei Belagerungen) erscheinen nach 25–40 Sekunden 3–5 Schatten per Portal am Feldrand und kämpfen gegen beide Heere und den Helden. Ab Kapitel 3 führt der Schleier sie an |
+| **Chronik Akt 2 „Verrat“** | Drei Kapitel für alle Reiche, ab 8, 12 und 16 Kriegssiegen |
+| **Entscheidung** | Am Ende von Kapitel 2: Gnade oder Urteil für die gefangene Maske. Gnade: ein Flüstern warnt 3 Sekunden vor jedem Hinterhalt, ein Schatten weniger. Urteil: +15 Kriegsruf für jeden abgewehrten Hinterhalt. Kapitel 3 erzählt je nach Wahl anders |
+| **Wetter & Tageszeit** | Jede Kriegsschlacht: klar, Regen, Nebel oder Ascheregen – am Tag, am Abend oder in der Nacht. Fast nur Optik (Regen löscht brennenden Boden schneller); Ankündigungen von Beschuss bleiben immer sichtbar. Leistungs-Modus: ohne Wetter-Teilchen |
 
 **Neu in 7.0 – Krieg der Kronen 4: Belagerung**
 

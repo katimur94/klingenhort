@@ -5,7 +5,7 @@
    Neue Klassen, Gegner, Talente, Rezepte: hier ergänzen.
    ========================================================= */
 
-const VERSION = '7.0.0';
+const VERSION = '7.1.0';
 const SAVE_KEY = 'klingenhort.v3';
 const WALL = 32;
 
@@ -568,7 +568,10 @@ const EN = {
   kr_s_hauptmann:{name:'Waldmeisterin der Dornenkrone',sp:'elff',tint:'rgba(90,216,168,.45)',body:'elf_f',dye:'jade',hp:130,atk:15,spd:56,r:6,sc:1.25,mass:4,xp:60,gold:45,ai:'krieg',kr:['sylvara','hauptmann'],wind:.6,cd:1.5,wpn:'bow',hand:[3,-5],cost:99,from:15,blood:'#b8302a',drop:{kriegseisen:3,bannerstoff:2},desc:'Befehligt Sylvaras Waldläufer. Ruft Pfeilhagel auf dich und legt einen Dornenring um sich.'},
   kr_maschine:{name:'Kriegsmaschine',sp:'ogre',hp:170,atk:0,spd:0,r:11,mass:60,xp:30,gold:25,ai:'krmach',hidden:1,cost:99,from:99,blood:'#8a5a32',drop:{kriegseisen:2,holz:2},desc:''},
   kr_tor:{name:'Burgtor',sp:'ogre',hp:170,atk:0,spd:0,r:12,mass:99,xp:60,gold:60,ai:'krmach',hidden:1,cost:99,from:99,blood:'#8a5a32',drop:{kriegseisen:3,holz:4},desc:''},
-  dummy:{name:'Trainingspuppe',sp:'skelet',hp:500,atk:0,spd:0,r:7,xp:0,gold:0,ai:'dummy',hidden:1,cost:99,from:99,blood:'#c8a878',drop:{},desc:''}
+  dummy:{name:'Trainingspuppe',sp:'skelet',hp:500,atk:0,spd:0,r:7,xp:0,gold:0,ai:'dummy',hidden:1,cost:99,from:99,blood:'#c8a878',drop:{},desc:''},
+  kr_z_assassine:{name:'Assassine des Schattenkonzils',sp:'lizardf',tint:'rgba(160,112,240,.42)',body:'lizard_f',dye:'purpur',hp:34,atk:12,spd:74,r:5,xp:12,gold:7,ai:'krieg',kr:['konzil','nah'],reach:15,wind:.34,cd:.9,wpn:'knife',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:.2,bannerstoff:.1},desc:'Kommt aus dem Schatten am Feldrand. Greift beide Heere an – und dich.'},
+  kr_z_beschwoerer:{name:'Beschwörer des Schattenkonzils',sp:'doc',tint:'rgba(160,112,240,.42)',body:'doc',dye:'purpur',hp:28,atk:11,spd:46,r:5,xp:13,gold:8,ai:'krieg',kr:['konzil','magier'],wind:.65,cd:2.2,wpn:'green_staff',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:.14,bannerstoff:.14},desc:'Wirft Zauber aus der zweiten Reihe der Schatten. Fällt schnell, wenn man ihn erreicht.'},
+  kr_z_schleier:{name:'Der Schleier',sp:'wizf',tint:'rgba(60,40,90,.5)',body:'wizard_f',dye:'schatten',hp:150,atk:15,spd:60,r:6,sc:1.25,mass:4,xp:60,gold:45,ai:'krieg',kr:['konzil','hauptmann'],reach:18,wind:.45,cd:1.1,wpn:'anime_sword',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:3,bannerstoff:2},desc:'Führt die Hinterhalte des Schattenkonzils an. Niemand hat das Gesicht hinter der Maske gesehen. Legt einen Schattenring um sich.'}
 };
 const BOSSES = [
   {type:'ogre',name:'Ogerhäuptling Grausch',sc:1.6,hpMul:4.5,tint:'rgba(255,60,40,.3)'},

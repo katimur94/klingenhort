@@ -7,6 +7,16 @@
 
 const CHANGELOG = [
   {
+    v: '7.1.0', d: '2026-12-11', t: 'Krieg der Kronen 5 – Verrat', items: [
+      ['neu', 'Das Schattenkonzil greift ein: In Schlachten kann ein Hinterhalt kommen – Assassinen und Beschwörer der Hohlen Krone fallen über beide Heere her, und über dich.'],
+      ['neu', 'Chronik der Kronen, Akt 2 „Verrat“: drei neue Kapitel für alle Reiche, freigeschaltet durch deine Kriegssiege.'],
+      ['neu', 'Deine Entscheidung zählt: Gnade oder Urteil für die gefangene Maske – je nach Wahl warnt dich ein Flüstern vor Hinterhalten, oder jeder abgewehrte Hinterhalt bringt Kriegsruf. Auch das letzte Kapitel erzählt anders.'],
+      ['neu', 'Wetter und Tageszeit auf dem Schlachtfeld: Regen, Nebel oder Ascheregen, am Tag, am Abend oder in der Nacht. Angekündigter Beschuss bleibt immer gut sichtbar.'],
+      ['besser', 'Die Kriegskarte zeigt das Gebiet des Schattenkonzils.'],
+      ['fix', 'Beim Auto-Zerlegen heißt es jetzt „+1 Bauteil“ statt „+1 Bauteile“.']
+    ]
+  },
+  {
     v: '7.0.0', d: '2026-12-04', t: 'Krieg der Kronen 4 – Belagerung', items: [
       ['neu', 'Belagerungen: Tippe auf der Kriegskarte eine feindliche Festung an, an die eine Provinz deiner Seite grenzt, und belagere sie.'],
       ['neu', 'Drei Phasen in einer Schlacht: Brich das Tor (nur du kannst es einschlagen, von der Mauer regnet es Pfeile), halte den Burghof und besiege den Feldherrn des Reichs.'],
@@ -271,10 +281,10 @@ const CHANGELOG = [
 
 // Vorschau: was in den nächsten Wochen kommt (Version, Text – siehe ROADMAP.md)
 const COMING = [
-  ['7.1', 'Krieg der Kronen 5 – Verrat: das Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter und Tageszeit auf dem Schlachtfeld'],
   ['7.2', 'Krieg der Kronen 6 – Dein Banner: ein eigener Söldnertrupp, dein eigenes Banner, Trophäen und Chronik Akt 3'],
   ['7.3', 'Krieg der Kronen 7 – Der Splitterthron: das große Finale der Chronik mit mehreren Enden'],
-  ['7.4', 'Begleiter-Expeditionen: Schick deine Begleiter allein in die Endlosen Lande – sie bringen Beute, Eier und Artefakte mit']
+  ['7.4', 'Begleiter-Expeditionen: Schick deine Begleiter allein in die Endlosen Lande – sie bringen Beute, Eier und Artefakte mit'],
+  ['7.5', 'Der Abgrund: ein endloser Turm mit Bestwert für jede Klasse']
 ];
 
 const NEWS_KIND = { neu: [_t('NEU'), '#79c24e'], besser: [_t('BESSER'), '#57a7d6'], fix: [_t('BEHOBEN'), '#e8b04a'] };

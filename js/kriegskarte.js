@@ -53,6 +53,8 @@ const KK_NB = (() => {
   return A;
 })();
 const kkJetzt = () => Math.floor(Date.now() / KK_TICK);
+// 7.1: die Nebel-Provinzen ('') zeigen das Schattenkonzil (js/verrat.js). Im Spielstand bleiben sie '' – das Konzil erobert nicht mit (kkTag übergeht sie).
+const kkKonzil = () => !!(REICHE.konzil && REICHE.konzil.schatten);
 
 /* ---------- Spielstand ---------- */
 function kkDef() { return { v: 1, o: KK_START.slice(), t: kkJetzt(), tag: 0, fz: null, fest: {}, log: [], nb: [] }; }
@@ -168,6 +170,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .kkmap{position:relative;display:grid;grid-template-columns:repeat(${KK_COLS * 2 + 1},minmax(0,1fr));gap:3px 0;margin:8px 0;max-width:560px;margin-inline:auto}
 .kkp{position:relative;grid-column:span 2;min-height:44px;margin:0 1.5px;padding:0;border:0;background:var(--c);color:#120e18;cursor:pointer;clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%);display:grid;place-items:center;font-family:var(--f-display);font-size:8px}
 .kkp.nebel{background:repeating-linear-gradient(45deg,#2a2038 0 4px,#3a2c52 4px 8px);color:#a070f0;cursor:default}
+.kkp.konzil{background:repeating-linear-gradient(45deg,#3e2470 0 4px,#5a3a90 4px 8px)}
 .kkp.sel{outline:none;filter:brightness(1.25);box-shadow:inset 0 0 0 4px #fff}.kkp.neu{animation:kkneu 1s steps(2) 3}
 .kkp.ziel::after{content:'';position:absolute;inset:6px;border:3px dashed #120e18;clip-path:inherit}
 .kkp img{width:22px;height:22px;image-rendering:pixelated}.kkp .bef{position:absolute;bottom:4px;font-size:7px}
@@ -193,9 +196,9 @@ function kkOpen(von) {
   for (let p = 0; p < KK_N; p++) {
     const r = Math.floor(p / KK_COLS), c = p % KK_COLS, k = K.o[p], R = REICHE[k], col = c * 2 + 1 + (r % 2);
     map += k ? `<button class="kkp${KKV.sel === p ? ' sel' : ''}${neu.includes(p) ? ' neu' : ''}${F && F.p === p ? ' ziel' : ''}" style="--c:${R.c};grid-column:${col} / span 2;grid-row:${r + 1}" data-act="kk_sel" data-id="${p}" aria-label="${esc(KK_NAMEN[p])}">${KK_IST_FEST(p) ? `<img src="${iconURL(['pa', 'kr_w_' + k])}" alt="">` : ''}${(K.fest[p] || 0) > K.tag ? '<span class="bef">■</span>' : ''}</button>`
-      : `<button class="kkp nebel" style="grid-column:${col} / span 2;grid-row:${r + 1}" data-act="kk_sel" data-id="${p}" aria-label="${esc(KK_NAMEN[p])}">?</button>`;
+      : `<button class="kkp nebel${kkKonzil() ? ' konzil' : ''}" style="grid-column:${col} / span 2;grid-row:${r + 1}" data-act="kk_sel" data-id="${p}" aria-label="${esc(KK_NAMEN[p])}">${kkKonzil() ? `<img src="${iconURL(['pa', 'kr_w_konzil'])}" alt="">` : '?'}</button>`;
   }
-  const leg = KR_AKTIV.map(k => `<span style="--c:${REICHE[k].c}"><i></i>${esc(REICHE[k].n)} ${kkZahl(K, k)}</span>`).join('') + `<span style="--c:#3a2c52"><i></i>${_t('Nebel')}</span>`;
+  const leg = KR_AKTIV.map(k => `<span style="--c:${REICHE[k].c}"><i></i>${esc(REICHE[k].n)} ${kkZahl(K, k)}</span>`).join('') + (kkKonzil() ? `<span style="--c:${REICHE.konzil.c}"><i></i>${esc(REICHE.konzil.n)} ${kkZahl(K, '')}</span>` : `<span style="--c:#3a2c52"><i></i>${_t('Nebel')}</span>`);
   // Feldzug
   let fz = '';
   if (F && F.auf === 2) { const S = REICHE[F.s]; fz = `<div class="kkfz" style="--c:${S.c}"><b>${_t('BELAGERUNG')} · ${esc(KK_NAMEN[F.p]).toLocaleUpperCase(LOCALE)}</b>${_t('{reich} belagert die Festung {p} von {feind}. Drei Phasen: Tor, Burghof, Feldherr.', { reich: esc(S.n), p: esc(KK_NAMEN[F.p]), feind: esc(REICHE[F.f].n) })} ${typeof FELDHERR !== 'undefined' ? _t('Es wartet: {name} (Stufe {n}).', { name: esc(FELDHERR[F.f].n()), n: belFh(F.f).lv + 1 }) : ''}
@@ -207,7 +210,7 @@ function kkOpen(von) {
   const p = KKV.sel;
   if (p >= 0 && p < KK_N) {
     const k = K.o[p], R = REICHE[k];
-    if (!k) det = `<div class="kkfz" style="--c:#a070f0"><b>${esc(KK_NAMEN[p]).toLocaleUpperCase(LOCALE)}</b>${_t('Im Nebel. Niemand weiß, wer hier herrscht – und niemand, der hineinging, hat es erzählt.')}</div>`;
+    if (!k) det = `<div class="kkfz" style="--c:#a070f0"><b>${esc(KK_NAMEN[p]).toLocaleUpperCase(LOCALE)}${kkKonzil() ? ' · ' + esc(REICHE.konzil.n).toLocaleUpperCase(LOCALE) : ''}</b>${kkKonzil() ? _t('Hier sitzt das Schattenkonzil. Es führt keinen Krieg um Provinzen – es wartet, bis die vier Kronen sich gegenseitig zerreiben, und greift aus dem Hinterhalt an.') : _t('Im Nebel. Niemand weiß, wer hier herrscht – und niemand, der hineinging, hat es erzählt.')}</div>`;
     else {
       const feinde = gr.filter(g => g[0] === p).map(g => g[1]), bef = (K.fest[p] || 0) > K.tag;
       let txt = KK_IST_FEST(p) ? _t('Festung von {reich}. Sie fällt nie – solange sie steht, gibt dieses Reich nicht auf.', { reich: esc(R.n) })

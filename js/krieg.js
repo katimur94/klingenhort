@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================
-   KLINGENHORT – Krieg der Kronen, Kapitel 1 „Die Front“ (6.6) und Kapitel 2 „Fünf Kronen“ (6.8). Kapitel 3 „Die Kriegskarte“ (6.9) in js/kriegskarte.js, Kapitel 4 „Belagerung“ (7.0) in js/belagerung.js. Bauplan: docs/KRIEG-DER-KRONEN.md
+   KLINGENHORT – Krieg der Kronen, Kapitel 1 „Die Front“ (6.6) und Kapitel 2 „Fünf Kronen“ (6.8). Kapitel 3 „Die Kriegskarte“ (6.9) in js/kriegskarte.js, Kapitel 4 „Belagerung“ (7.0) in js/belagerung.js, Kapitel 5 „Verrat“ (7.1) in js/verrat.js. Bauplan: docs/KRIEG-DER-KRONEN.md
    Hängt sich über HOOK/ON (js/core.js) ein.
    - Kriegsgebiet: Raumart 'krieg' auf der Weltkarte ab Akt 3 (kriegMap) und drei Kriegs-Biome in den Endlosen Landen (KR_LANDE, js/lande.js).
    - Zwei Heere kämpfen wirklich: Soldaten sind Gegner mit KI 'krieg' (EN.kr_*, js/data.js) – feindliche stehen in enemies (alle Waffen und
@@ -41,7 +41,9 @@ const REICHE = {
   karth: { n: _t('Karth'), krone: _t('Aschekrone'), c: '#ff5a3a', c2: '#2a2028', dk: '#7a1e18', aktiv: 1, sp: 'wizard', who: () => _t('Aschefürst Varn'), stil: _t('Feuermagier und Söldner, Meteore'),
     einh: ['kr_k_soeldner', 'kr_k_klinge', 'kr_k_pyro', 'kr_k_soeldner'], hpt: 'kr_k_hauptmann', hptN: _t('Hauptfrau Sareth'), hptK: 'Sareth', masch: ['magie', 'pfeil'], mk: _t('Aschemarken'),
     ruft: _t('Karth fragt nicht, wem du gestern gedient hast. Nur, ob du heute triffst.'), lohn: _t('+2 Kriegseisen für den Sieg'), heer: _t('Aschesöldner, Brandklingen, Flammenrufer – und ein eigener Glutwerfer') },
-  konzil: { n: _t('Das Schattenkonzil'), krone: _t('Hohle Krone'), c: '#a070f0', c2: '#1e1630', dk: '#3e2470', aktiv: 0, sp: 'doc', who: () => _t('niemand, den man kennt'), stil: _t('Assassinen und Beschwörer, Schattenrisse'), einh: [], masch: ['riss'], mk: _t('Hohle Marken') }
+  konzil: { n: _t('Das Schattenkonzil'), krone: _t('Hohle Krone'), c: '#a070f0', c2: '#1e1630', dk: '#3e2470', aktiv: 0, sp: 'doc', who: () => _t('niemand, den man kennt'), stil: _t('Assassinen und Beschwörer, Hinterhalte'), mk: _t('Hohle Marken'),
+    // 7.1 (js/verrat.js): kein spielbares Reich (aktiv bleibt 0) – schatten = greift aus dem Hinterhalt beide Heere an. Keine Kriegsmaschinen.
+    einh: ['kr_z_assassine', 'kr_z_assassine', 'kr_z_beschwoerer'], hpt: 'kr_z_schleier', hptN: _t('Der Schleier'), hptK: 'Schleier', masch: [], schatten: 1 }
 };
 const REICH_ORDER = ['aurelien', 'nordmark', 'sylvara', 'karth', 'konzil'];
 const KR_RAENGE = [[0, _t('Söldner')], [150, _t('Hauptmann')], [600, _t('Marschall')], [1500, _t('Kronfeldherr')]];
@@ -482,6 +484,7 @@ function krSonderStart(u) {
   if ((A || N) && k.n % 2) { const s = krShot('bahn', u.x, u.y, { team: k.team, ang: a, src: u, t: .9 }); if (!s) return; k.sp = { art: 'bahn', t: s.max, s, bis: T + s.max + .25 }; u.aim = a; krRuf2(u, A ? _t('Schildstoß!') : _t('Für die Eisenkrone!')); }
   else if (N) { krShot('ballista', P.x, P.y, { team: k.team, sx: u.x, sy: u.y, src: u }); k.sp = { art: 'ruf', t: .7 }; krRuf2(u, _t('Balliste – zielt!')); }
   else if (r === 'sylvara') { if (k.n % 2) { krShot('pfeil', P.x, P.y, { team: k.team }); krRuf2(u, _t('Dornenregen!')); } else { krShot('ring', u.x, u.y, { team: k.team, src: u }); krRuf2(u, _t('Dornen!')); } k.sp = { art: 'ruf', t: k.n % 2 ? .7 : 1.1 }; }
+  else if (r === 'konzil') { krShot('ring', u.x, u.y, { team: k.team, src: u, r: 40 }); k.sp = { art: 'ring', t: 1.1 }; krRuf2(u, _t('Schatten!')); }   // 7.1: der Schleier
   else if (A) { krShot('pfeil', P.x, P.y, { team: k.team }); k.sp = { art: 'ruf', t: .7 }; for (const o of KR.list) if (!o.dead && o.kr.team === k.team && Math.hypot(o.x - u.x, o.y - u.y) < 80) { o.hp = Math.min(o.maxHp, o.hp + o.maxHp * .15); } rings.push({ x: u.x, y: u.y, r: 4, max: 80, life: .5, max2: .5, col: '#ffe08a' }); krRuf2(u, _t('Schützen – Feuer!')); }
   else if (k.n % 2) { krShot('ring', u.x, u.y, { team: k.team, src: u }); k.sp = { art: 'ring', t: 1.1 }; krRuf2(u, _t('Brennt!')); }
   else { krShot('magie', P.x, P.y, { team: k.team, n: u.hp < u.maxHp * .5 ? 4 : 3 }); k.sp = { art: 'ruf', t: .7 }; krRuf2(u, _t('Asche zu Asche!')); }
@@ -694,6 +697,7 @@ function krEnd(win, grund) {
     banner(_t('NIEDERLAGE'), grund === 'banner' ? _t('Der Bannerträger ist gefallen') : _t('Die Moral ist gebrochen')); sfx('fail');
   }
   if (typeof belEnd === 'function') KR.lohn.bel = belEnd(win);   // Feldherr merkt es sich (7.0)
+  if (typeof vrEnd === 'function') KR.lohn.vr = vrEnd(win);   // Hinterhalt, Chronik Akt 2 (7.1)
   if (typeof kkSchlacht === 'function') KR.lohn.fz = kkSchlacht(win);   // Feldzug der Kriegskarte (6.9)
   P.buffs = P.buffs.filter(b => b.rooms > 0); computeStats(); setMusic(biomeOf(P.act).root, false);
   saveChar(); persist(); checkAch();
@@ -711,7 +715,8 @@ function krResult() {
   const ruf = `<div class="krlohn"><div class="st" style="font-size:17px">${_t('Kriegsruf bei {reich}: +{n}', { reich: esc(S.n), n: L.ruf })}${L.mk ? ' · ' + _t('+{n} {marken}', { n: L.mk, marken: esc(S.mk) }) : ''}</div>${krRufBar(KR.side, L.ruf0)}${auf ? `<p class="sub" style="color:${S.c};margin:6px 0 0">${_t('Neuer Rang: {rang}', { rang: esc(KR_RAENGE[rgN][1]) })}${KR_VORTEIL[rgN] ? ' · ' + esc(KR_VORTEIL[rgN]()) : ''}</p>` : ''}${L.verrat ? `<p class="sub" style="margin:4px 0 0">${_t('Kriegsruf bei {reich}: −{n}', { reich: esc(F.n), n: L.verrat })}</p>` : ''}</div>`
     + (L.fz ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('KRIEGSKARTE')}</b>${esc(L.fz.t)}</div>` : '')
     + (L.bel ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${F.c}"><b>${_t('FELDHERR')}</b>${esc(L.bel)}</div>` : '')
-    + (ak ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('NEUES KAPITEL IN DER CHRONIK')}</b>${esc(ak.t())}<div class="krks"><button class="btn" data-act="kr_akt" data-id="${KR.side}:${L.akt}:res">${_t('Jetzt lesen')}</button></div></div>` : '');
+    + (ak ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('NEUES KAPITEL IN DER CHRONIK')}</b>${esc(ak.t())}<div class="krks"><button class="btn" data-act="kr_akt" data-id="${KR.side}:${L.akt}:res">${_t('Jetzt lesen')}</button></div></div>` : '')
+    + (L.vr && typeof vrResHTML === 'function' ? vrResHTML(L.vr) : '');
   if (L.win) showOverlay(`<div class="center">${kopf}<p class="sub">${_t('{ziel} · {zeit} min · {n} Feinde gefallen', { ziel: esc(KR_ZIEL[KR.ziel].n), zeit, n: KR.gef })}${KR.caps ? ' · ' + (KR.caps === 1 ? _t('1 Maschine erobert') : _t('{n} Maschinen erobert', { n: KR.caps })) : ''}</p>
     <h3>${_t('KRIEGSBEUTE')}</h3><div class="krlohn">${L.got.map((e, i) => rwRow(e, i)).join('')}</div>${ruf}
     <div class="menu foot"><button class="btn" data-act="kr_weiter">${_t('Weiter')}</button></div></div>`);
@@ -929,7 +934,7 @@ function kriegChronik(von) {
   const M = krM(), K = krKasseWoche();
   const reich = s => {
     const R = REICHE[s], D = M.r[s];
-    if (!R.aktiv) return `<div class="row krrow aus" style="cursor:default"><div class="ic"><img src="${iconURL(['pa', 'kr_w_' + s])}" alt=""></div><div><div class="nm" style="color:${R.c}">${esc(R.n)} · ${esc(R.krone)}</div><div class="st">${esc(R.stil)} · ${_t('Ihre Heere sind noch nicht an der Front.')}</div></div></div>`;
+    if (!R.aktiv) return `<div class="row krrow aus" style="cursor:default"><div class="ic"><img src="${iconURL(['pa', 'kr_w_' + s])}" alt=""></div><div><div class="nm" style="color:${R.c}">${esc(R.n)} · ${esc(R.krone)}</div><div class="st">${esc(R.stil)} · ${_t('Ihre Heere sind noch nicht an der Front.')}${R.schatten ? ' ' + _t('Ab Akt 2 der Chronik greifen sie aus dem Hinterhalt an – beide Heere zugleich.') : ''}</div></div></div>`;
     const kasse = KR_KASSE.map(o => { const e = o.e(s), n = K.b[s + ':' + o.id] || 0, ok = n < o.max && D.mk >= o.mk && (!o.m || hasMats(o.m)); return `<button class="btn alt sm" data-act="kr_kasse" data-id="${s}:${o.id}"${ok ? '' : ' disabled'}>${rwChip(e)} ${_t('für {n} Marken', { n: o.mk })}${o.m ? Object.keys(o.m).map(k => ` + ${o.m[k]} ${esc(MATS[k].n)}`).join('') : ''} <small>(${n}/${o.max})</small></button>`; }).join('');
     const rg = krRang(s), vt = rg ? `<div class="st" style="margin-top:4px;color:${R.c}">${_t('Rang-Vorteil: {v}', { v: KR_VORTEIL.slice(1, rg + 1).map(f => esc(f())).join(' · ') })}</div>` : '';
     return `<div class="row krrow" style="cursor:default;align-items:start"><div class="ic"><img src="${iconURL(['pa', 'kr_w_' + s])}" alt=""></div><div><div class="nm" style="color:${R.c}">${esc(R.n)} · ${esc(R.krone)}</div><div class="st">${esc(R.stil)}</div>${krRufBar(s)}<div class="st" style="margin-top:4px">${_t('{mk}: {n} · Siege {sg} · Niederlagen {nl}', { mk: esc(R.mk), n: D.mk, sg: D.sg, nl: D.nl })}</div>${vt}<div class="krks">${kasse}</div></div></div>`;
@@ -946,6 +951,7 @@ function kriegChronik(von) {
   <h3>${_t('DIE GESCHICHTE')}</h3>
   <div class="row" style="cursor:default"><div class="ic"><img src="${iconURL(['pa', 'kr_banner'])}" alt=""></div><div><div class="nm">${_t('Prolog: Der Splitterthron')}</div><div class="st">${M.pro ? _t('Wie der Thron zersprang und zwei Werber um deine Klinge stritten.') : _t('Beginnt, wenn du dein erstes Kriegsgebiet betrittst (Weltkarte ab Akt 3).')}</div></div>${M.pro ? `<button class="btn alt sm" data-act="kr_prolog">${_t('Lesen')}</button>` : '<span></span>'}</div>
   ${KR_AKTIV.map(akt).join('')}
+  ${typeof vrChronikHTML === 'function' ? vrChronikHTML() : ''}
   ${typeof belRivalenHTML === 'function' ? `<h3>${_t('DIE FELDHERREN')}</h3>${belRivalenHTML()}` : ''}
   <h3>${_t('DIE FÜNF REICHE')}</h3>${REICH_ORDER.map(reich).join('')}
   <p class="sub">${_t('Kriegsruf und Marken bekommst du für Schlachten. Die Kriegskasse jedes Reichs tauscht jede Woche neu.')}</p>`, true);
@@ -983,8 +989,8 @@ function hbKrieg() {
     b: () => hRows(KR_ZIELE.map(k => ({ ic: ['pa', 'kr_banner'], t: esc(KR_ZIEL[k].n), d: esc(KR_ZIEL[k].d) })))
       + hH(_t('MORAL')) + hUl([_t('Der Balken MORAL zeigt, wie es um dein Heer steht. Fällt er auf null, ist die Schlacht verloren.'), _t('Moral sinkt, wenn Verbündete fallen, wenn dich Beschuss trifft und wenn die Schlacht sich hinzieht. Sie steigt mit jedem besiegten Feind – am meisten, wenn du ihn selbst besiegst.'), _t('Hauptleute kündigen ihre Sonderangriffe an: Aureliens Hauptmann stürmt entlang einer Bahn am Boden und ruft Pfeilhagel, Karths Hauptfrau legt einen Flammenring um sich und ruft Meteore.'), _t('Nordmarks Schildbrecherin stürmt ebenfalls entlang einer Bahn und lässt die Balliste auf dich zielen. Sylvaras Waldmeisterin ruft Pfeilhagel und legt einen Dornenring um sich.')]) });
   E('krieg:reiche', _t('Die fünf Reiche'), { ic: ['pa', 'kr_w_aurelien'], kw: 'reich reiche krone kronen aurelien nordmark sylvara karth schattenkonzil splitterthron sonnenkrone eisenkrone dornenkrone aschekrone hohle krone', see: ['krieg:beute', 'krieg:gebiete'], go: ['krchronik'],
-    s: _t('Fünf Kronen streiten um den Splitterthron. Vier stehen an der Front, die fünfte zeigt sich noch nicht.'),
-    b: () => hRows(REICH_ORDER.map(k => { const R = REICHE[k]; return { ic: ['pa', 'kr_w_' + k], t: esc(R.n) + ' · ' + esc(R.krone), d: esc(R.stil) + (R.aktiv ? '' : ' · ' + _t('noch nicht an der Front')) }; })) });
+    s: _t('Fünf Kronen streiten um den Splitterthron. Vier stehen an der Front, die fünfte kämpft aus dem Schatten.'),
+    b: () => hRows(REICH_ORDER.map(k => { const R = REICHE[k]; return { ic: ['pa', 'kr_w_' + k], t: esc(R.n) + ' · ' + esc(R.krone), d: esc(R.stil) + (R.aktiv ? '' : R.schatten ? ' · ' + _t('kein Reich, dem du dienen kannst – greift ab Akt 2 der Chronik aus dem Hinterhalt an') : ' · ' + _t('noch nicht an der Front')) }; })) });
   E('krieg:beute', _t('Kriegsbeute, Kriegsruf und Marken'), { ic: ['mat', 'kriegseisen'], kw: 'kriegsbeute kriegseisen bannerstoff kriegsruf marken sonnenmarken aschemarken kriegskasse lohn rang söldner', see: ['krieg:reiche', 'mat:kriegseisen', 'mat:bannerstoff'], go: ['krchronik'],
     s: _t('Für einen Sieg gibt es Gold, Kriegseisen, Bannerstoff, Marken und Kriegsruf.'),
     b: () => hUl([_t('Kriegseisen und Bannerstoff lassen auch die Soldaten fallen, die du selbst besiegst.'), _t('Kriegsruf zählt je Reich – für das, für das du gekämpft hast. Auch eine Niederlage bringt ein wenig.'), _t('Marken tauschst du in der Kriegskasse des Reichs: Karte → Mehr → Chronik der Kronen. Jede Woche gibt es jedes Angebot nur ein paarmal.'), _t('Aurelien zahlt mehr Gold, Karth legt Kriegseisen drauf, die Nordmark gibt mehr Kriegsruf und Sylvara mehr Bannerstoff.')])
