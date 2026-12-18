@@ -115,7 +115,7 @@ function readInput() {
   if (keys.KeyW || keys.ArrowUp) my -= 1; if (keys.KeyS || keys.ArrowDown) my += 1;
   if (stick.id !== null) { mx += stick.x; my += stick.y; }
   const l = Math.hypot(mx, my); if (l > 1) { mx /= l; my /= l; }
-  return { mx, my, attack: !!(keys.KeyJ || keys.Space || mouse.down || touchAtk) };
+  return { mx, my, attack: !!(keys.KeyJ || keys.Space || mouse.down || touchAtk || (typeof einhandAuto === 'function' && einhandAuto())) };   // Einhand-Modus: js/controls.js
 }
 function nearestEnemy(range, from) {
   from = from || P; let t = null, b = range;

@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================
-   KLINGENHORT – Krieg der Kronen, Kapitel 1 „Die Front“ (6.6) und Kapitel 2 „Fünf Kronen“ (6.8). Kapitel 3 „Die Kriegskarte“ (6.9) in js/kriegskarte.js, Kapitel 4 „Belagerung“ (7.0) in js/belagerung.js, Kapitel 5 „Verrat“ (7.1) in js/verrat.js. Bauplan: docs/KRIEG-DER-KRONEN.md
+   KLINGENHORT – Krieg der Kronen, Kapitel 1 „Die Front“ (6.6) und Kapitel 2 „Fünf Kronen“ (6.8). Kapitel 3 „Die Kriegskarte“ (6.9) in js/kriegskarte.js, Kapitel 4 „Belagerung“ (7.0) in js/belagerung.js, Kapitel 5 „Verrat“ (7.1) in js/verrat.js, Kapitel 6 „Dein Banner“ (7.2) in js/banner.js. Bauplan: docs/KRIEG-DER-KRONEN.md
    Hängt sich über HOOK/ON (js/core.js) ein.
    - Kriegsgebiet: Raumart 'krieg' auf der Weltkarte ab Akt 3 (kriegMap) und drei Kriegs-Biome in den Endlosen Landen (KR_LANDE, js/lande.js).
    - Zwei Heere kämpfen wirklich: Soldaten sind Gegner mit KI 'krieg' (EN.kr_*, js/data.js) – feindliche stehen in enemies (alle Waffen und
@@ -17,6 +17,7 @@
    - Balliste (6.8): Bolzen entlang einer angekündigten Linie (Beschuss-Art 'bolzen', wie die Sturmbahn ohne Läufer).
    Spielstand: SAVE.meta.krieg = { v, r: { Reich: { ruf (Kriegsruf), mk (Marken), sg (Siege), nl (Niederlagen) } }, n: Schlachten begonnen, sg: Siege,
      pro: Prolog gesehen, seite: zuletzt gewählt, kasse: { w: Woche, b: { 'reich:id': gekauft } }, ch: { 'a1_<reich>_<i>': 1 = Kapitel gelesen } }
+     7.2 (js/banner.js, über krFix → bnFix): bn = eigenes Banner, tr = Söldnertrupp, tp = Trophäen je Reich
    Karte: P.map.kr = 1 (Kriegsgebiete eingetragen), Knoten t: 'krieg'. Raum: startRoom('krieg', reihe, { krSeite, krZiel })
    Schnittstelle: REICHE, REICH_ORDER, KR (laufende Schlacht), kriegOffen(), kriegMap(M, saat), kriegEnter(reihe), krShot(art, x, y, o), krCover(x, y),
      krRuf(reich), krRang(reich), krGain(reich, ruf, marken), krEnd(sieg, grund), kriegChronik(von)
@@ -120,7 +121,7 @@ function krDef() { const r = {}; for (const k of REICH_ORDER) r[k] = { ruf: 0, m
 // Alte und kaputte Spielstände: fehlende Felder ergänzen, Unsinn auf gültige Werte bringen
 function krFix(d) {
   const o = krDef(), num = (v, max) => clamp(Math.floor(+v) || 0, 0, max);
-  if (!d || typeof d !== 'object') return o;
+  if (!d || typeof d !== 'object') { if (typeof bnFix === 'function') bnFix(o, null); return o; }
   for (const k of REICH_ORDER) { const s = d.r && typeof d.r === 'object' && d.r[k] && typeof d.r[k] === 'object' ? d.r[k] : {}; o.r[k] = { ruf: num(s.ruf, 1e7), mk: num(s.mk, 99999), sg: num(s.sg, 1e7), nl: num(s.nl, 1e7) }; }
   o.n = num(d.n, 1e7); o.sg = num(d.sg, 1e7); o.pro = d.pro ? 1 : 0; o.seite = KR_AKTIV.includes(d.seite) ? d.seite : '';
   const ks = d.kasse && typeof d.kasse === 'object' ? d.kasse : {}; o.kasse.w = num(ks.w, 1e6);
@@ -128,6 +129,7 @@ function krFix(d) {
   if (d.karte && typeof d.karte === 'object') o.karte = d.karte;
   if (d.fh && typeof d.fh === 'object') o.fh = d.fh;   // Feldherren (7.0): geprüft in js/belagerung.js (belFix)   // Kriegskarte (6.9): geprüft in js/kriegskarte.js (kkFix)
   if (d.ch && typeof d.ch === 'object' && !Array.isArray(d.ch)) for (const k in d.ch) if (/^[a-z0-9_]{1,24}$/.test(k) && Object.keys(o.ch).length < 200) o.ch[k] = num(d.ch[k], 1e6);
+  if (typeof bnFix === 'function') bnFix(o, d);   // 7.2: Banner bn, Söldnertrupp tr, Trophäen tp (js/banner.js)
   return o;
 }
 HOOK.meta.push(m => { try { m.krieg = krFix(m.krieg); } catch (e) { m.krieg = krDef(); } });
@@ -230,7 +232,8 @@ function krWahl(row) {
   <div class="krziel"><b>${_t('ZIEL DIESER SCHLACHT')} · ${esc(Z.n).toLocaleUpperCase(LOCALE)}</b>${esc(Z.d)}</div>
   <p class="sub" style="margin:8px 0 0">${_t('An dieser Front stehen {a} und {b} gegeneinander. Du bist Söldner – wähle für diese Schlacht eine Seite.', { a: esc(REICHE[FR[0]].n), b: esc(REICHE[FR[1]].n) })} ${_t('Wer gegen ein Reich gewinnt, verliert dort {n} Kriegsruf.', { n: KR_VERRAT })}</p>
   ${typeof kkKarte === 'function' && kkKarte().fz ? `<p class="sub" style="margin:4px 0 0;color:${REICHE[kkKarte().fz.s].c}">${_t('Dein Feldzug: Siege für {reich} zählen ({n} von {m}).', { reich: esc(REICHE[kkKarte().fz.s].n), n: kkKarte().fz.n, m: KK_FZ })}</p>` : ''}
-  <div class="krsides">${FR.map(card).join('')}</div>`, true);
+  <div class="krsides">${FR.map(card).join('')}</div>
+  ${typeof bnWahlHTML === 'function' ? bnWahlHTML() : ''}`, true);
 }
 ON.kr_seite = id => { if (!REICHE[id] || !REICHE[id].aktiv) return; const FR = KR.front || [id, krGegner(id)]; krM().seite = id; sfx('spec'); startRoom('krieg', KR.row, { krSeite: id, krFeind: FR.includes(id) ? FR.find(k => k !== id) : krGegner(id) }); };
 ON.kr_zurueck = () => { undoRoomEntry(); saveChar(); openMap(); };
@@ -698,6 +701,7 @@ function krEnd(win, grund) {
   }
   if (typeof belEnd === 'function') KR.lohn.bel = belEnd(win);   // Feldherr merkt es sich (7.0)
   if (typeof vrEnd === 'function') KR.lohn.vr = vrEnd(win);   // Hinterhalt, Chronik Akt 2 (7.1)
+  if (typeof bnEnd === 'function') KR.lohn.bn = bnEnd(win);   // Söldnertrupp, Trophäe, Chronik Akt 3 (7.2)
   if (typeof kkSchlacht === 'function') KR.lohn.fz = kkSchlacht(win);   // Feldzug der Kriegskarte (6.9)
   P.buffs = P.buffs.filter(b => b.rooms > 0); computeStats(); setMusic(biomeOf(P.act).root, false);
   saveChar(); persist(); checkAch();
@@ -716,7 +720,8 @@ function krResult() {
     + (L.fz ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('KRIEGSKARTE')}</b>${esc(L.fz.t)}</div>` : '')
     + (L.bel ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${F.c}"><b>${_t('FELDHERR')}</b>${esc(L.bel)}</div>` : '')
     + (ak ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('NEUES KAPITEL IN DER CHRONIK')}</b>${esc(ak.t())}<div class="krks"><button class="btn" data-act="kr_akt" data-id="${KR.side}:${L.akt}:res">${_t('Jetzt lesen')}</button></div></div>` : '')
-    + (L.vr && typeof vrResHTML === 'function' ? vrResHTML(L.vr) : '');
+    + (L.vr && typeof vrResHTML === 'function' ? vrResHTML(L.vr) : '')
+    + (L.bn && typeof bnResHTML === 'function' ? bnResHTML(L.bn) : '');
   if (L.win) showOverlay(`<div class="center">${kopf}<p class="sub">${_t('{ziel} · {zeit} min · {n} Feinde gefallen', { ziel: esc(KR_ZIEL[KR.ziel].n), zeit, n: KR.gef })}${KR.caps ? ' · ' + (KR.caps === 1 ? _t('1 Maschine erobert') : _t('{n} Maschinen erobert', { n: KR.caps })) : ''}</p>
     <h3>${_t('KRIEGSBEUTE')}</h3><div class="krlohn">${L.got.map((e, i) => rwRow(e, i)).join('')}</div>${ruf}
     <div class="menu foot"><button class="btn" data-act="kr_weiter">${_t('Weiter')}</button></div></div>`);
@@ -952,6 +957,7 @@ function kriegChronik(von) {
   <div class="row" style="cursor:default"><div class="ic"><img src="${iconURL(['pa', 'kr_banner'])}" alt=""></div><div><div class="nm">${_t('Prolog: Der Splitterthron')}</div><div class="st">${M.pro ? _t('Wie der Thron zersprang und zwei Werber um deine Klinge stritten.') : _t('Beginnt, wenn du dein erstes Kriegsgebiet betrittst (Weltkarte ab Akt 3).')}</div></div>${M.pro ? `<button class="btn alt sm" data-act="kr_prolog">${_t('Lesen')}</button>` : '<span></span>'}</div>
   ${KR_AKTIV.map(akt).join('')}
   ${typeof vrChronikHTML === 'function' ? vrChronikHTML() : ''}
+  ${typeof bnChronikHTML === 'function' ? bnChronikHTML() : ''}
   ${typeof belRivalenHTML === 'function' ? `<h3>${_t('DIE FELDHERREN')}</h3>${belRivalenHTML()}` : ''}
   <h3>${_t('DIE FÜNF REICHE')}</h3>${REICH_ORDER.map(reich).join('')}
   <p class="sub">${_t('Kriegsruf und Marken bekommst du für Schlachten. Die Kriegskasse jedes Reichs tauscht jede Woche neu.')}</p>`, true);

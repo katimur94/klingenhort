@@ -86,6 +86,16 @@ Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Vers
 
 Klingenhort wird jede Woche erweitert. Im Spiel zeigt **Neuigkeiten** (Titelmenü, Einstellungen oder Weltkarte → Mehr) alle Updates und was als Nächstes kommt; nach einem Update öffnet sich die Seite einmal von selbst.
 
+**Neu in 7.2 – Krieg der Kronen 6: Dein Banner**
+
+| System | Was es kann |
+|---|---|
+| **Eigenes Banner** | Grundfarbe und Saum aus 10 Farben, dazu eines von 8 Wappenzeichen (Schwert, Krone, Turm, Stern, Mond, Schädel, Flamme, Baum). Der Held trägt es in jeder Kriegsschlacht auf dem Rücken; gestaltet wird in der Chronik oder bei der Seitenwahl |
+| **Söldnertrupp** | Bis zu zwei Kämpfer der eigenen Seite (Klinge = stärkster Nahkämpfer, Schütze = Schütze/Magier) für Gold anwerben – 30 % des Grund-Siegeslohns je Kämpfer. Sie kämpfen in der nächsten Kriegsschlacht (auch Feldzug und Belagerung) mit 2,5-fachem Leben und 1,3-fachem Schaden und tragen ein Fähnchen in deinen Farben. Entlassen vor der Schlacht gibt das Gold zurück |
+| **Trophäen** | Sieg mit dem Ziel „Hauptmann besiegen“, „Bannerträger schützen“ oder in einer Belagerung erobert das Banner des Feindes, den Schleier zu besiegen das Banner des Konzils. Je Reich mit Trophäe +3 % Kriegsruf auf jeden Sieg, höchstens +15 % |
+| **Chronik Akt 3** | Drei Kapitel ab 20, 24 und 28 Kriegssiegen, erst nach der Entscheidung in Akt 2 – Gnade und Urteil erzählen eigene Wege. Neue Figur: Grauhand, Söldnerführer |
+| **Einhand-Modus** | Einstellung in der Steuerung (Standard aus): Der Held greift überall von selbst an, sobald ein Gegner in Reichweite ist |
+
 **Neu in 7.1 – Krieg der Kronen 5: Verrat**
 
 | System | Was es kann |

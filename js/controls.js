@@ -2,11 +2,11 @@
 /* =========================================================
    KLINGENHORT – Touch-Steuerung
    Frei verschiebbare und skalierbare Knöpfe, Joystick (schwebend
-   oder fest), Trank-Modi, Zielen per Wischen, Vibration.
+   oder fest), Trank-Modi, Zielen per Wischen, Vibration, Einhand-Modus (7.2).
    Einstellungen liegen in SAVE.meta.settings.ctl
    ========================================================= */
 
-const CTL_DEF = { scale: 1, alpha: .9, stick: 'float', stickSize: 1, pot: 'tap', haptics: true, hapK: 1, aim: true, aimDrag: true, layout: {}, layoutP: {} };
+const CTL_DEF = { scale: 1, alpha: .9, stick: 'float', stickSize: 1, pot: 'tap', haptics: true, hapK: 1, aim: true, aimDrag: true, one: false, layout: {}, layoutP: {} };
 // Mittelpunkt je Knopf, gemessen von der Ecke (ax/ay: l/r/c, t/b) bei Größe 1
 const LAYOUT_DEF = {
   bAtk: { ax: 'r', ay: 'b', dx: 66, dy: 66, s: 88 },
@@ -41,6 +41,22 @@ function ctlSet() {
   const s = SAVE.meta.settings; if (!s.ctl) s.ctl = {};
   for (const k in CTL_DEF) if (s.ctl[k] === undefined) s.ctl[k] = k === 'layout' || k === 'layoutP' ? {} : CTL_DEF[k];
   return s.ctl;
+}
+/* Einhand-Modus (ctl.one, Standard aus): der Held greift von selbst an, sobald ein Gegner in Reichweite ist – überall, nicht nur im Krieg.
+   Man braucht nur Joystick und Fähigkeiten. Reichweite: Nahkampf Waffenreichweite + Körper des Gegners (+EH_NAH), Fernkampf EH_FERN Pixel
+   und im Bild. Abgefragt in readInput (js/combat.js): attack wird wahr, als hielte man den Angriffsknopf. */
+const EH_NAH = 6, EH_FERN = 120;
+function einhandAuto() {
+  if (!SAVE || !P || state !== 'play' || !ctlSet().one || busy() || P.roll > 0) return false;
+  const W = P.gear && P.gear.weapon && WT[P.gear.weapon.base]; if (!W) return false;
+  const ranged = !!W.ranged, rg = ranged ? EH_FERN : (P.st.range || W.range) + EH_NAH;
+  for (const e of enemies) {
+    if (e.dead || e.st === 'spawn' || e.under > 0 || e.fade > .6 || e.hp <= 0) continue;
+    const d = Math.hypot(e.x - P.x, e.y - P.y); if (d > rg + (ranged ? 0 : e.r * (e.sc || 1))) continue;
+    if (ranged && (e.x < CX - 4 || e.x > CX + VW + 4 || e.y < CY - 4 || e.y > CY + VH + 4)) continue;   // Fernkampf: nur, was man sieht
+    return true;
+  }
+  return false;
 }
 function layoutOf(k) { return Object.assign({}, (portrait() ? LAYOUT_DEF_P : LAYOUT_DEF)[k], myLayout()[k] || {}); }
 function ctlScale() { return clamp(Math.min(innerWidth, innerHeight) / 400, .72, 1.15) * ctlSet().scale; }

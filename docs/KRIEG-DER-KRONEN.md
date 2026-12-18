@@ -34,7 +34,7 @@ Dynamisches Licht (Fackeln, Feuer, Zauber werfen Licht), weiche Schatten unter a
 - **6.9 Kapitel 3 – Die Kriegskarte** ✅: Provinzen, wandernde Fronten (auch offline), Feldzüge, Kriegsjahre (endlos).
 - **7.0 Kapitel 4 – Belagerung** ✅: Burgen in drei Phasen, Mauern, Feldherren als Rivalen (Rammbock noch offen).
 - **7.1 Kapitel 5 – Verrat** ✅: das Schattenkonzil als Hinterhalt, Entscheidung mit Folgen, Chronik Akt 2, Wetter/Tageszeit (Feldzug gegen das Konzil noch offen).
-- **7.2 Kapitel 6 – Dein Banner**: Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3.
+- ✅ **7.2 Kapitel 6 – Dein Banner**: Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3.
 - **7.3 Kapitel 7 – Der Splitterthron**: großes Finale der geschriebenen Chronik (mehrere Enden), danach Kriegsjahre+.
 Die bisher geplanten Themen (Saison, Begleiter-Expeditionen, Abgrund, Nekromant …) rücken dahinter.
 
@@ -84,3 +84,11 @@ Alles in `js/verrat.js` (Kopfkommentar = Schnittstelle), Test `tools/test/verrat
 - Chronik `KR_AKT2` (ein gemeinsamer Akt, drei Kapitel nach `krM().sg`), Entscheidung `krM().ch.a2_wahl` (1 Gnade, 2 Urteil). 7.2 kann sie wieder aufgreifen.
 - Wetter `VR_WETTER`, Tageszeit `VR_ZEIT` je Schlacht (`VR.w`, `VR.z`).
 - Ehrlich offen: kein Feldzug gegen die Konzil-Provinzen (das Konzil müsste dafür Gegner-Reich werden), keine eigene Beschuss-Art „Schattenriss“ (der Schleier nutzt den Flammenring), das Konzil ist auf der Karte schon vor Akt 2 zu sehen; Schatten zählen in der Schlacht als feindliche Soldaten (bei „Linie halten“ auch als Durchbruch).
+
+## Stand nach Kapitel 6 (7.2)
+Alles in `js/banner.js` (Kopfkommentar = Schnittstelle), Test `tools/test/banner.js`; Einhand-Modus in `js/controls.js` (`einhandAuto`, `CTL_DEF.one`).
+- Spielstand in `krM()`: `bn = {a, b, z}` (Indizes in `BN_FARBEN`/`BN_ZEICHEN`), `tr = {h: ['klinge'|'schuetze'], g}` (höchstens `BN_MAX` = 2, bezahltes Gold), `tp = {reich: n}` (eroberte Banner), `ch.a3_<i>`. `krFix` → `bnFix` füllt alte Stände auf.
+- Söldner: Preis `bnPreis()` = 30 % des Grund-Siegeslohns, `BN_HP` 2,5 / `BN_ATK` 1,3, `KR_CAP` gilt (kein Platz → Gold anteilig zurück); der Hinterhalt (`vrPlatz`) verdrängt nie den Trupp.
+- Trophäen bei den Zielen `BN_TP_ZIELE` (hauptmann, banner, belagerung) und für den Schleier; Bonus `BN_TP` 3 % je Reich, Deckel `BN_TP_MAX` 15 %.
+- Chronik `KR_AKT3`: ab 20/24/28 Siegen, erst nach `a2_wahl`; Gnade/Urteil mit eigenen Textzweigen. 7.3 (Splitterthron) kann Banner, Trupp und Trophäen fürs Finale aufgreifen.
+- Ehrlich offen: Der Bannerträger im Ziel „Bannerträger schützen“ trägt weiter das Reichsbanner; „Schlacht wiederholen“ nach einer Niederlage geht ohne Trupp los (er ist verbraucht); der Trupp ist kontoweit gespeichert, bezahlt wird vom aktiven Helden; Söldner ohne eigene Namen/Bilder; keine Trophäenhalle (kommt mit 8.0); Einhand-Modus ohne HUD-Anzeige.

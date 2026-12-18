@@ -127,7 +127,7 @@ function vrOrte(n) {
 function vrPlatz(n) {
   let frei = KR_CAP - krCount(); if (frei >= n) return frei;
   const fern = (a, b) => Math.hypot(b.x - P.x, b.y - P.y) - Math.hypot(a.x - P.x, a.y - P.y);
-  const F = enemies.filter(e => e.kr && !e.dead && e.kr.team === KR.foe && !e.kr.wache && e !== KR.hpt).sort(fern), A = KR.al.filter(u => !u.dead && u !== KR.traeger).sort(fern);
+  const F = enemies.filter(e => e.kr && !e.dead && e.kr.team === KR.foe && !e.kr.wache && e !== KR.hpt).sort(fern), A = KR.al.filter(u => !u.dead && u !== KR.traeger && !u.bnS).sort(fern);   // nie dein Söldnertrupp (js/banner.js)
   for (const u of F.concat(A)) { if (frei >= n) break; u.dead = true; frei++; }
   return frei;
 }
