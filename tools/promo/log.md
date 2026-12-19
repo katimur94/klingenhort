@@ -55,4 +55,4 @@
 | 2026-12-17 | Challenge „Wie viele Gegner in 10 Sekunden?“ (Magier LV 50 in der Knochengruft, Akt 3: 300 Bilder = 10 s Echtzeit, Stoppuhr + echter Zähler → 107 Gegner; Frage „Schaffst du mehr?“) | 6b2418d370280e4670d1b4ba | 0 | 0 | 0 | 0 | Tages-Clip 14,0 s; Held unverwundbar, Gegner nachgefüllt; erster Versuch mit __keep verworfen (verkürzt Abklingzeiten) – im Clip nur echte Abklingzeiten, Meteorhagel kommt so oft, weil Wut durch Kills schnell voll wird |
 | 2026-12-18 | Update 7.2 „Dein Banner“ (Banner gestalten, Söldnertrupp, Trophäe von Hauptfrau Sareth, 14 s) | 6b2563c353027834cdece341 | – | – | – | – | Wochen-Update; echtes Gameplay, Faxen „Totenkopf? Zu düster …“ |
 
-Follower 18.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 52 Videos laut TikTok · keine Kommentare · Clips 05.–17.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 19.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 53 Videos laut TikTok · keine Kommentare · Clips 05.–18.12. (auch Update 7.2) laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
