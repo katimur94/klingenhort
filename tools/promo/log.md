@@ -57,4 +57,4 @@
 | 2026-12-19 | Meme „Ich: nur kurz mein Banner ändern … / 2 Stunden später“ (echter Banner-Editor aus 7.2: 30 echte Klicks, Zähler „Versuch 1–30“, am Ende wieder Rot/Gold/Schwert; zeitloses Format passend zur „Meme Reset“-Welle) | 6b27038bc8b7cd42a26058f9 | – | – | – | – | wegen Limit erst abends nachgeholt (22:22 UTC) |
 | 2026-12-20 | Mini-Tutorial „Nur eine Hand frei? Einhand-Modus“ (neu in 7.2: echter Knopf in der Steuerung, dann Ritterin LV 60 im Frostgipfel, nur gelaufen, Angriffstaste nie gedrückt, keine Fähigkeiten; echter Zähler 7 Gegner) | 6b280d5825ff1bdd5e61bea5 | – | – | – | – | erstmals Einhand-Modus gezeigt |
 
-Follower 20.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 54 Videos laut TikTok · keine Kommentare · Clips 05.–19.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 21.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 55 Videos laut TikTok · keine Kommentare · Clips 05.–20.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
