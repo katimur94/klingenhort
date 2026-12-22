@@ -58,4 +58,4 @@
 | 2026-12-20 | Mini-Tutorial „Nur eine Hand frei? Einhand-Modus“ (neu in 7.2: echter Knopf in der Steuerung, dann Ritterin LV 60 im Frostgipfel, nur gelaufen, Angriffstaste nie gedrückt, keine Fähigkeiten; echter Zähler 7 Gegner) | 6b280d5825ff1bdd5e61bea5 | – | – | – | – | erstmals Einhand-Modus gezeigt |
 | 2026-12-21 | Frage „Wen wirbst du an? 1 Schwertkämpfer · 2 Fernkämpfer“ (Söldnertrupp aus 7.2: echte Seitenwahl mit 305 Gold pro Kopf, dann je eine Kriegsschlacht Aurelien gegen Karth mit zwei Sonnenrittern bzw. zwei Kronschützen) | 6b295f8f46c7e58063aa5b67 | – | – | – | – | Kommentar-Frage 1/2 |
 
-Follower 21.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 55 Videos laut TikTok · keine Kommentare · Clips 05.–20.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 22.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 56 Videos laut TikTok · keine Kommentare · Clips 05.–21.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
