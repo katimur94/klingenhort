@@ -59,4 +59,4 @@
 | 2026-12-21 | Frage „Wen wirbst du an? 1 Schwertkämpfer · 2 Fernkämpfer“ (Söldnertrupp aus 7.2: echte Seitenwahl mit 305 Gold pro Kopf, dann je eine Kriegsschlacht Aurelien gegen Karth mit zwei Sonnenrittern bzw. zwei Kronschützen) | 6b295f8f46c7e58063aa5b67 | – | – | – | – | Kommentar-Frage 1/2 |
 | 2026-12-22 | Winter/Begleiter „Weiße Weihnacht? Hier schon!“ (Schneefeld und Ewiges Eis in den Endlosen Landen, Pinguinküken LV 60 wirft Schneebälle in echtem Takt, Bauchrutscher; Heldin steht nur da) | 6b2ab08e91cf409dfc02b076 | – | – | – | – | jahreszeitlich, Frage „Wie heißt dein Pinguin?“ |
 
-Follower 22.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 56 Videos laut TikTok · keine Kommentare · Clips 05.–21.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 23.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 57 Videos laut TikTok · keine Kommentare · Clips 05.–22.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
