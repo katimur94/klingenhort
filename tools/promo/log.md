@@ -60,4 +60,4 @@
 | 2026-12-22 | Winter/Begleiter „Weiße Weihnacht? Hier schon!“ (Schneefeld und Ewiges Eis in den Endlosen Landen, Pinguinküken LV 60 wirft Schneebälle in echtem Takt, Bauchrutscher; Heldin steht nur da) | 6b2ab08e91cf409dfc02b076 | – | – | – | – | jahreszeitlich, Frage „Wie heißt dein Pinguin?“ |
 | 2026-12-23 | Meme „Andere sammeln Sticker … / Ich:“ (Trophäen aus 7.2: Ritterin LV 60 besiegt nacheinander Sareth, Ragna, Eryn und Leoric in echten Kriegsschlachten, am Ende echte Liste 4 von 5; das Banner des Schattenkonzils fehlt) | 6b2c0228607bcc34776447e4 | – | – | – | – | Frage „Welches Banner holst du dir zuerst?“ |
 
-Follower 23.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 57 Videos laut TikTok · keine Kommentare · Clips 05.–22.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 24.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 58 Videos laut TikTok · keine Kommentare · Clips 05.–23.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
