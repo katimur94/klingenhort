@@ -7,7 +7,7 @@ Vier Klassen, frei gestaltbare Helden, **Begleiter, die mit dir wachsen**, sechs
 
 ### ▶ [Jetzt spielen: katimur94.github.io/klingenhort](https://katimur94.github.io/klingenhort/)
 
-Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.1 · jede Woche neue Inhalte
+Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.3 · jede Woche neue Inhalte
 
 🌐 Deutsch · English · Türkçe · Español · Italiano · Français – *the game starts in your device language*
 
@@ -85,6 +85,16 @@ Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Vers
 ## Neuigkeiten & Wochenplan
 
 Klingenhort wird jede Woche erweitert. Im Spiel zeigt **Neuigkeiten** (Titelmenü, Einstellungen oder Weltkarte → Mehr) alle Updates und was als Nächstes kommt; nach einem Update öffnet sich die Seite einmal von selbst.
+
+**Neu in 7.3 – Krieg der Kronen 7: Der Splitterthron**
+
+| System | Was es kann |
+|---|---|
+| **Chronik Akt 4** | Das Finale der geschriebenen Chronik: zwei Kapitel ab 32 und 36 Kriegssiegen, wenn Akt 2 entschieden und Akt 3 ganz offen ist |
+| **Schlacht um den Splitterthron** | Drei Phasen, beliebig wiederholbar: das Schattenheer (34 Schatten), der Schleier mit Trugbildern (nach Gnade zeigt die Maske den echten, nach Urteil hilft je ein Kämpfer der vier Reiche), der Hohle König mit den vier Kronen und ihren Waffen – jeder Beschuss ist angekündigt. Bei halbem Leben schützt ihn der Thron, bis zwei Thronsplitter zerschlagen sind |
+| **Acht Enden** | Besteigen (+10 % Gold je Kriegssieg), zerschlagen (kein Kriegsruf-Verlust beim besiegten Reich), einem der vier Reiche geben (+10 % Kriegsruf bei Siegen für dieses Reich; ab Rang Marschall, das beste Reich immer), nur nach Gnade: die Schuld der Maske (+1 Kriegseisen und Bannerstoff), nur nach Urteil: der Bund (+1 Marke). Es wirkt immer das zuletzt gewählte |
+| **Kriegsjahre+** | Nach dem ersten Ende: Stufe 0–10 für alle Kriegsschlachten. Je Stufe +12 % Leben und +6 % Schaden der Feinde, dafür +10 % Gold und Kriegsruf und +1 Marke je zwei Stufen. Ein Thron-Sieg auf der höchsten offenen Stufe öffnet die nächste |
+| **Wisch-Gesten** | In allen Menüs mit Reitern nach links oder rechts wischen (Einstellungen → Steuerung, Standard an) |
 
 **Neu in 7.2 – Krieg der Kronen 6: Dein Banner**
 

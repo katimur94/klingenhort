@@ -35,7 +35,7 @@ Dynamisches Licht (Fackeln, Feuer, Zauber werfen Licht), weiche Schatten unter a
 - **7.0 Kapitel 4 – Belagerung** ✅: Burgen in drei Phasen, Mauern, Feldherren als Rivalen (Rammbock noch offen).
 - **7.1 Kapitel 5 – Verrat** ✅: das Schattenkonzil als Hinterhalt, Entscheidung mit Folgen, Chronik Akt 2, Wetter/Tageszeit (Feldzug gegen das Konzil noch offen).
 - ✅ **7.2 Kapitel 6 – Dein Banner**: Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3.
-- **7.3 Kapitel 7 – Der Splitterthron**: großes Finale der geschriebenen Chronik (mehrere Enden), danach Kriegsjahre+.
+- ✅ **7.3 Kapitel 7 – Der Splitterthron**: großes Finale der geschriebenen Chronik (acht Enden), danach Kriegsjahre+.
 Die bisher geplanten Themen (Saison, Begleiter-Expeditionen, Abgrund, Nekromant …) rücken dahinter.
 
 ## Qualitätsregeln (kritisch bleiben)
@@ -92,3 +92,10 @@ Alles in `js/banner.js` (Kopfkommentar = Schnittstelle), Test `tools/test/banner
 - Trophäen bei den Zielen `BN_TP_ZIELE` (hauptmann, banner, belagerung) und für den Schleier; Bonus `BN_TP` 3 % je Reich, Deckel `BN_TP_MAX` 15 %.
 - Chronik `KR_AKT3`: ab 20/24/28 Siegen, erst nach `a2_wahl`; Gnade/Urteil mit eigenen Textzweigen. 7.3 (Splitterthron) kann Banner, Trupp und Trophäen fürs Finale aufgreifen.
 - Ehrlich offen: Der Bannerträger im Ziel „Bannerträger schützen“ trägt weiter das Reichsbanner; „Schlacht wiederholen“ nach einer Niederlage geht ohne Trupp los (er ist verbraucht); der Trupp ist kontoweit gespeichert, bezahlt wird vom aktiven Helden; Söldner ohne eigene Namen/Bilder; keine Trophäenhalle (kommt mit 8.0); Einhand-Modus ohne HUD-Anzeige.
+
+## Stand nach Kapitel 7 (7.3) – die Erweiterung ist vollständig
+Alles in `js/thron.js` (Kopfkommentar = Schnittstelle), Test `tools/test/thron.js`; Einheit `kr_z_koenig` in `js/data.js`.
+- Chronik `KR_AKT4` (32/36 Siege, `thOffen`), Schlacht-Ziel `thron` (`ON.th_los`, `thPhase(n)` springt für Tests und Clips), Enden `TH_ENDE`/`thWirk`, Kriegsjahre+ `thStufe()` (0–`TH_MAX`), Spielstand `krM().th = {e, g, w, sg, nl, st, mx}`.
+- Gemessen (Bot, Level 30, alle Punkte verteilt): Ritter gut 3 Minuten, Magier und Bogenschütze gut 2, Assassine nur gut 1 Minute (Schattenklone). Helden ohne verteilte Talentpunkte verlieren teils.
+- Rückkehr nach jeder Schlacht: `krHeim(fz)` (Thron → Entscheidung/Chronik, Feldzug → Kriegskarte, sonst Weltkarte).
+- Ehrlich offen: kein eigener Raum und keine eigene Musik am Thron; im Getümmel verdecken Soldaten den König teils; weiter kein Feldzug gegen das Konzil, kein Rammbock, keine Reichs-Sets.

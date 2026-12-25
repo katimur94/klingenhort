@@ -5,7 +5,7 @@
    Neue Klassen, Gegner, Talente, Rezepte: hier ergänzen.
    ========================================================= */
 
-const VERSION = '7.2.0';
+const VERSION = '7.3.0';
 const SAVE_KEY = 'klingenhort.v3';
 const WALL = 32;
 
@@ -571,7 +571,9 @@ const EN = {
   dummy:{name:'Trainingspuppe',sp:'skelet',hp:500,atk:0,spd:0,r:7,xp:0,gold:0,ai:'dummy',hidden:1,cost:99,from:99,blood:'#c8a878',drop:{},desc:''},
   kr_z_assassine:{name:'Assassine des Schattenkonzils',sp:'lizardf',tint:'rgba(160,112,240,.42)',body:'lizard_f',dye:'purpur',hp:34,atk:12,spd:74,r:5,xp:12,gold:7,ai:'krieg',kr:['konzil','nah'],reach:15,wind:.34,cd:.9,wpn:'knife',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:.2,bannerstoff:.1},desc:'Kommt aus dem Schatten am Feldrand. Greift beide Heere an – und dich.'},
   kr_z_beschwoerer:{name:'Beschwörer des Schattenkonzils',sp:'doc',tint:'rgba(160,112,240,.42)',body:'doc',dye:'purpur',hp:28,atk:11,spd:46,r:5,xp:13,gold:8,ai:'krieg',kr:['konzil','magier'],wind:.65,cd:2.2,wpn:'green_staff',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:.14,bannerstoff:.14},desc:'Wirft Zauber aus der zweiten Reihe der Schatten. Fällt schnell, wenn man ihn erreicht.'},
-  kr_z_schleier:{name:'Der Schleier',sp:'wizf',tint:'rgba(60,40,90,.5)',body:'wizard_f',dye:'schatten',hp:150,atk:15,spd:60,r:6,sc:1.25,mass:4,xp:60,gold:45,ai:'krieg',kr:['konzil','hauptmann'],reach:18,wind:.45,cd:1.1,wpn:'anime_sword',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:3,bannerstoff:2},desc:'Führt die Hinterhalte des Schattenkonzils an. Niemand hat das Gesicht hinter der Maske gesehen. Legt einen Schattenring um sich.'}
+  kr_z_schleier:{name:'Der Schleier',sp:'wizf',tint:'rgba(60,40,90,.5)',body:'wizard_f',dye:'schatten',hp:150,atk:15,spd:60,r:6,sc:1.25,mass:4,xp:60,gold:45,ai:'krieg',kr:['konzil','hauptmann'],reach:18,wind:.45,cd:1.1,wpn:'anime_sword',hand:[4,-9],cost:99,from:15,blood:'#6a3aa8',drop:{kriegseisen:3,bannerstoff:2},desc:'Führt die Hinterhalte des Schattenkonzils an. Niemand hat das Gesicht hinter der Maske gesehen. Legt einen Schattenring um sich.'},
+  // 7.3 Der Splitterthron (js/thron.js): Endgegner der Chronik, nur in der Schlacht um den Thron. Angriffsmuster dort (TH_KRONE), die Krone über dem Kopf wird gezeichnet
+  kr_z_koenig:{name:'Der Hohle König',sp:'knight',tint:'rgba(70,40,120,.5)',body:'knight_m',dye:'schatten',hp:190,atk:16,spd:40,r:7,sc:1.9,mass:8,xp:150,gold:120,ai:'krieg',kr:['konzil','hauptmann'],reach:20,wind:.65,cd:1.6,wpn:'lavish_sword',hand:[4,-9],cost:99,from:15,blood:'#a070f0',drop:{kriegseisen:5,bannerstoff:4},desc:'Der letzte König des alten Reichs – oder das, was von ihm übrig ist. Sitzt auf dem Splitterthron und trägt reihum die Kronen aller vier Reiche. Jede schießt anders.'}
 };
 const BOSSES = [
   {type:'ogre',name:'Ogerhäuptling Grausch',sc:1.6,hpMul:4.5,tint:'rgba(255,60,40,.3)'},

@@ -6,7 +6,7 @@
    Einstellungen liegen in SAVE.meta.settings.ctl
    ========================================================= */
 
-const CTL_DEF = { scale: 1, alpha: .9, stick: 'float', stickSize: 1, pot: 'tap', haptics: true, hapK: 1, aim: true, aimDrag: true, one: false, layout: {}, layoutP: {} };
+const CTL_DEF = { scale: 1, alpha: .9, stick: 'float', stickSize: 1, pot: 'tap', haptics: true, hapK: 1, aim: true, aimDrag: true, one: false, wisch: true, layout: {}, layoutP: {} };
 // Mittelpunkt je Knopf, gemessen von der Ecke (ax/ay: l/r/c, t/b) bei Größe 1
 const LAYOUT_DEF = {
   bAtk: { ax: 'r', ay: 'b', dx: 66, dy: 66, s: 88 },
@@ -180,3 +180,32 @@ function edMove(e) {
 }
 function edEnd(e) { if (edDrag && e.pointerId === edDrag.id) { edDrag = null; persist(); } }
 $('touch').addEventListener('pointerdown', edStart, true); addEventListener('pointermove', edMove); addEventListener('pointerup', edEnd); addEventListener('pointercancel', edEnd);
+
+/* Wisch-Gesten in Menüs (ctl.wisch, Standard an): mit einem Finger nach links oder rechts wischen wechselt den Reiter – überall, wo ein Menü
+   Reiter hat (.tabs mit role="tablist": Charakter, Händler, Basar, Schmiede, Chronik …). Es wird einfach der Nachbar-Reiter angetippt.
+   Kein Wischen am Bildschirmrand (Zurück-Geste des Handys), auf Karten, Reglern und Textfeldern und in Leisten, die selbst seitlich scrollen. */
+const WI_WEG = 56, WI_ZEIT = 700, WI_RAND = 20;   // Mindestweg (px) · höchstens so lange (ms) · Rand, der dem Handy gehört (px)
+let WI = null;
+function wischSperre(el) {
+  if (!el || !el.closest || el.closest('canvas,input,textarea,select')) return true;
+  for (let n = el; n && n !== document.body; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+  return false;
+}
+function wischReiter(d) {   // d = 1: nächster Reiter, -1: voriger; am Ende passiert nichts
+  const L = [...panel.querySelectorAll('.tabs[role="tablist"]')].find(t => t.offsetParent); if (!L) return false;
+  const R = [...L.querySelectorAll('[role="tab"]')].filter(b => !b.disabled && b.offsetParent), i = R.findIndex(b => b.getAttribute('aria-selected') === 'true'), z = R[i + d];
+  if (i < 0 || !z) return false;
+  z.click(); buzz(8); return true;
+}
+panel.addEventListener('touchstart', e => {
+  const t = e.touches[0]; WI = null;
+  if (e.touches.length !== 1 || !ctlSet().wisch || t.clientX < WI_RAND || t.clientX > innerWidth - WI_RAND || wischSperre(e.target)) return;
+  WI = { x: t.clientX, y: t.clientY, t: performance.now() };
+}, { passive: true });
+panel.addEventListener('touchmove', e => { if (e.touches.length !== 1) WI = null; }, { passive: true });
+panel.addEventListener('touchcancel', () => { WI = null; }, { passive: true });
+panel.addEventListener('touchend', e => {
+  const w = WI, t = e.changedTouches[0]; WI = null; if (!w || !t || performance.now() - w.t > WI_ZEIT) return;
+  const dx = t.clientX - w.x, dy = t.clientY - w.y; if (Math.abs(dx) < WI_WEG || Math.abs(dx) < Math.abs(dy) * 2) return;
+  wischReiter(dx < 0 ? 1 : -1);
+}, { passive: true });

@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================
-   KLINGENHORT – Krieg der Kronen, Kapitel 1 „Die Front“ (6.6) und Kapitel 2 „Fünf Kronen“ (6.8). Kapitel 3 „Die Kriegskarte“ (6.9) in js/kriegskarte.js, Kapitel 4 „Belagerung“ (7.0) in js/belagerung.js, Kapitel 5 „Verrat“ (7.1) in js/verrat.js, Kapitel 6 „Dein Banner“ (7.2) in js/banner.js. Bauplan: docs/KRIEG-DER-KRONEN.md
+   KLINGENHORT – Krieg der Kronen, Kapitel 1 „Die Front“ (6.6) und Kapitel 2 „Fünf Kronen“ (6.8). Kapitel 3 „Die Kriegskarte“ (6.9) in js/kriegskarte.js, Kapitel 4 „Belagerung“ (7.0) in js/belagerung.js, Kapitel 5 „Verrat“ (7.1) in js/verrat.js, Kapitel 6 „Dein Banner“ (7.2) in js/banner.js, Kapitel 7 „Der Splitterthron“ (7.3) in js/thron.js. Bauplan: docs/KRIEG-DER-KRONEN.md
    Hängt sich über HOOK/ON (js/core.js) ein.
    - Kriegsgebiet: Raumart 'krieg' auf der Weltkarte ab Akt 3 (kriegMap) und drei Kriegs-Biome in den Endlosen Landen (KR_LANDE, js/lande.js).
    - Zwei Heere kämpfen wirklich: Soldaten sind Gegner mit KI 'krieg' (EN.kr_*, js/data.js) – feindliche stehen in enemies (alle Waffen und
@@ -17,7 +17,7 @@
    - Balliste (6.8): Bolzen entlang einer angekündigten Linie (Beschuss-Art 'bolzen', wie die Sturmbahn ohne Läufer).
    Spielstand: SAVE.meta.krieg = { v, r: { Reich: { ruf (Kriegsruf), mk (Marken), sg (Siege), nl (Niederlagen) } }, n: Schlachten begonnen, sg: Siege,
      pro: Prolog gesehen, seite: zuletzt gewählt, kasse: { w: Woche, b: { 'reich:id': gekauft } }, ch: { 'a1_<reich>_<i>': 1 = Kapitel gelesen } }
-     7.2 (js/banner.js, über krFix → bnFix): bn = eigenes Banner, tr = Söldnertrupp, tp = Trophäen je Reich
+     7.2 (js/banner.js, über krFix → bnFix): bn = eigenes Banner, tr = Söldnertrupp, tp = Trophäen je Reich · 7.3 (js/thron.js, krFix → thFix): th = Splitterthron, Enden, Kriegsjahre+
    Karte: P.map.kr = 1 (Kriegsgebiete eingetragen), Knoten t: 'krieg'. Raum: startRoom('krieg', reihe, { krSeite, krZiel })
    Schnittstelle: REICHE, REICH_ORDER, KR (laufende Schlacht), kriegOffen(), kriegMap(M, saat), kriegEnter(reihe), krShot(art, x, y, o), krCover(x, y),
      krRuf(reich), krRang(reich), krGain(reich, ruf, marken), krEnd(sieg, grund), kriegChronik(von)
@@ -44,7 +44,7 @@ const REICHE = {
     ruft: _t('Karth fragt nicht, wem du gestern gedient hast. Nur, ob du heute triffst.'), lohn: _t('+2 Kriegseisen für den Sieg'), heer: _t('Aschesöldner, Brandklingen, Flammenrufer – und ein eigener Glutwerfer') },
   konzil: { n: _t('Das Schattenkonzil'), krone: _t('Hohle Krone'), c: '#a070f0', c2: '#1e1630', dk: '#3e2470', aktiv: 0, sp: 'doc', who: () => _t('niemand, den man kennt'), stil: _t('Assassinen und Beschwörer, Hinterhalte'), mk: _t('Hohle Marken'),
     // 7.1 (js/verrat.js): kein spielbares Reich (aktiv bleibt 0) – schatten = greift aus dem Hinterhalt beide Heere an. Keine Kriegsmaschinen.
-    einh: ['kr_z_assassine', 'kr_z_assassine', 'kr_z_beschwoerer'], hpt: 'kr_z_schleier', hptN: _t('Der Schleier'), hptK: 'Schleier', masch: [], schatten: 1 }
+    einh: ['kr_z_assassine', 'kr_z_assassine', 'kr_z_beschwoerer'], hpt: 'kr_z_schleier', hptN: _t('Der Schleier'), hptK: _t('Schleier'), masch: [], schatten: 1 }
 };
 const REICH_ORDER = ['aurelien', 'nordmark', 'sylvara', 'karth', 'konzil'];
 const KR_RAENGE = [[0, _t('Söldner')], [150, _t('Hauptmann')], [600, _t('Marschall')], [1500, _t('Kronfeldherr')]];
@@ -121,7 +121,7 @@ function krDef() { const r = {}; for (const k of REICH_ORDER) r[k] = { ruf: 0, m
 // Alte und kaputte Spielstände: fehlende Felder ergänzen, Unsinn auf gültige Werte bringen
 function krFix(d) {
   const o = krDef(), num = (v, max) => clamp(Math.floor(+v) || 0, 0, max);
-  if (!d || typeof d !== 'object') { if (typeof bnFix === 'function') bnFix(o, null); return o; }
+  if (!d || typeof d !== 'object') { if (typeof bnFix === 'function') bnFix(o, null); if (typeof thFix === 'function') thFix(o, null); return o; }
   for (const k of REICH_ORDER) { const s = d.r && typeof d.r === 'object' && d.r[k] && typeof d.r[k] === 'object' ? d.r[k] : {}; o.r[k] = { ruf: num(s.ruf, 1e7), mk: num(s.mk, 99999), sg: num(s.sg, 1e7), nl: num(s.nl, 1e7) }; }
   o.n = num(d.n, 1e7); o.sg = num(d.sg, 1e7); o.pro = d.pro ? 1 : 0; o.seite = KR_AKTIV.includes(d.seite) ? d.seite : '';
   const ks = d.kasse && typeof d.kasse === 'object' ? d.kasse : {}; o.kasse.w = num(ks.w, 1e6);
@@ -130,6 +130,7 @@ function krFix(d) {
   if (d.fh && typeof d.fh === 'object') o.fh = d.fh;   // Feldherren (7.0): geprüft in js/belagerung.js (belFix)   // Kriegskarte (6.9): geprüft in js/kriegskarte.js (kkFix)
   if (d.ch && typeof d.ch === 'object' && !Array.isArray(d.ch)) for (const k in d.ch) if (/^[a-z0-9_]{1,24}$/.test(k) && Object.keys(o.ch).length < 200) o.ch[k] = num(d.ch[k], 1e6);
   if (typeof bnFix === 'function') bnFix(o, d);   // 7.2: Banner bn, Söldnertrupp tr, Trophäen tp (js/banner.js)
+  if (typeof thFix === 'function') thFix(o, d);   // 7.3: Splitterthron, Enden, Kriegsjahre+ (js/thron.js)
   return o;
 }
 HOOK.meta.push(m => { try { m.krieg = krFix(m.krieg); } catch (e) { m.krieg = krDef(); } });
@@ -230,7 +231,7 @@ function krWahl(row) {
   };
   showOverlay(`<div class="head"><h2>${_t('KRIEGSGEBIET')}</h2><div class="hbtns"><button class="btn alt sm" data-act="kr_zurueck">${_t('Zurück')}</button></div></div>
   <div class="krziel"><b>${_t('ZIEL DIESER SCHLACHT')} · ${esc(Z.n).toLocaleUpperCase(LOCALE)}</b>${esc(Z.d)}</div>
-  <p class="sub" style="margin:8px 0 0">${_t('An dieser Front stehen {a} und {b} gegeneinander. Du bist Söldner – wähle für diese Schlacht eine Seite.', { a: esc(REICHE[FR[0]].n), b: esc(REICHE[FR[1]].n) })} ${_t('Wer gegen ein Reich gewinnt, verliert dort {n} Kriegsruf.', { n: KR_VERRAT })}</p>
+  <p class="sub" style="margin:8px 0 0">${_t('An dieser Front stehen {a} und {b} gegeneinander. Du bist Söldner – wähle für diese Schlacht eine Seite.', { a: esc(REICHE[FR[0]].n), b: esc(REICHE[FR[1]].n) })} ${typeof thFrei === 'function' && thFrei() ? '' : _t('Wer gegen ein Reich gewinnt, verliert dort {n} Kriegsruf.', { n: KR_VERRAT })}</p>${typeof thWahlTxt === 'function' ? thWahlTxt() : ''}
   ${typeof kkKarte === 'function' && kkKarte().fz ? `<p class="sub" style="margin:4px 0 0;color:${REICHE[kkKarte().fz.s].c}">${_t('Dein Feldzug: Siege für {reich} zählen ({n} von {m}).', { reich: esc(REICHE[kkKarte().fz.s].n), n: kkKarte().fz.n, m: KK_FZ })}</p>` : ''}
   <div class="krsides">${FR.map(card).join('')}</div>
   ${typeof bnWahlHTML === 'function' ? bnWahlHTML() : ''}`, true);
@@ -351,11 +352,13 @@ function krLeer() { }
 function krStart() {
   krReset();
   const side = G.extra && REICHE[G.extra.krSeite] && REICHE[G.extra.krSeite].aktiv ? G.extra.krSeite : krM().seite || 'aurelien', M = krM();
-  const fe = G.extra && G.extra.krFeind; KR.on = true; KR.side = side; KR.foe = fe && fe !== side && REICHE[fe] && REICHE[fe].aktiv ? fe : krGegner(side); KR.ziel = G.extra && KR_ZIEL[G.extra.krZiel] ? G.extra.krZiel : krZielNext(); KR.moral = 60; KR.log = [];
+  const fe = G.extra && G.extra.krFeind; KR.on = true; KR.side = side; KR.foe = fe && fe !== side && REICHE[fe] && REICHE[fe].aktiv ? fe : krGegner(side); KR.ziel = G.extra && KR_ZIEL[G.extra.krZiel] ? G.extra.krZiel : krZielNext(); if (KR.ziel === 'thron') KR.foe = 'konzil'; KR.moral = 60;   // 7.3: am Splitterthron steht das Schattenkonzil
+  KR.log = [];
   if (!(G.extra && G.extra.krProbe)) { M.n++; M.seite = side; }
   if (G.extra) { G.extra.krSeite = side; G.extra.krFeind = KR.foe; G.extra.krZiel = KR.ziel; }   // „Raum wiederholen“ nach dem Tod: gleiche Seite, gleiches Ziel
   krFeld();
   const p0 = krPos(.16, .5); P.x = p0.x; P.y = p0.y; cam.x = clamp(P.x - VW / 2, 0, Math.max(0, AW - VW)); cam.y = clamp(P.y - VH / 2, 0, Math.max(0, AH - VH));
+  if (KR.ziel === 'thron' && typeof thStart === 'function') { thStart(); $('objective').textContent = ''; $('bossbar').hidden = true; return; }   // 7.3: eigene Aufstellung (js/thron.js)
   // Maschinen: eigene am eigenen Ende, zwei feindliche am anderen (die erste ist das Wahrzeichen)
   const S = REICHE[side], F = REICHE[KR.foe];
   krMasch(S.masch[0], side, .04, .32);
@@ -398,7 +401,8 @@ function krTarget(u) {
 }
 // Schaden zwischen Soldaten und durch Beschuss (nicht durch den Helden): ohne Zahlen, Erfahrung und Beute
 function krDmg(t, dmg, nx, ny) {
-  if (t.dead) return; t.hp -= Math.max(1, Math.round(dmg)); t.flash = .1; t.squash = .15;
+  if (t.dead) return; if (t.kr && t.kr.zaeh) dmg = Math.min(dmg * t.kr.zaeh, t.maxHp * .01);   // 7.3: Schleier und Hohler König am Thron – Soldaten und Beschuss kratzen nur, den Kampf entscheidet der Held
+  t.hp -= Math.max(1, Math.round(dmg)); t.flash = .1; t.squash = .15;
   const m = t.mass || 1; t.kbx += (nx || 0) * 50 / m; t.kby += (ny || 0) * 50 / m;
   if (KR.fx > 0 && krVis(t.x, t.y)) { KR.fx--; for (let i = 0; i < 3; i++) part(t.x, t.y, 8 * t.sc, (nx || 0) * rnd(20, 60) + rnd(-15, 15), (ny || 0) * rnd(10, 30) + rnd(-8, 8), rnd(20, 60), t.def.blood || '#b8302a', rnd(.25, .5), 1); }
   if (t.hp <= 0) krFall(t, nx, ny);
@@ -553,7 +557,7 @@ function krIn(s, x, y) {
   const dx = (x - s.x) / s.r, dy = (y - s.y) / (s.r * .6); return dx * dx + dy * dy < 1;
 }
 function krShot(art, x, y, o) {
-  o = o || {}; const team = o.team || KR.foe || 'x', own = KR.on && team === KR.side, base = krDmgBase();
+  o = o || {}; const team = o.team || KR.foe || 'x', own = KR.on && team === KR.side, base = krDmgBase() * (!own && typeof thSchaden === 'function' ? thSchaden() : 1);   // 7.3: Kriegsjahre+ macht auch feindlichen Beschuss stärker
   if (!bg || bg.draw == null) { x = clamp(x, BD.x0 + 6, BD.x1 - 6); y = clamp(y, BD.y0 + 4, BD.y1 - 4); }
   const mkS = (k, px_, py_, r, t, m, ex) => { const s = Object.assign({ k, x: px_, y: py_, r, t: Math.max(KR_WARN_MIN, t), dmg: base * m, team, own, hit: 0 }, ex); s.max = s.t; KR.shots.push(s); return s; };
   if (KR.shots.length > 14) return null;
@@ -660,6 +664,7 @@ function krUpd(dt) {
   if ((KR.at -= dt) <= 0) { KR.at = KR.ar * rnd(.8, 1.2); if (KR.nA < KR_SIDE - 2) { const p = krPos(.02, rnd(.1, .9)), u = krAlly(pick(S.einh), p.x, p.y); if (u) u.kr.hold = KR.ziel === 'maschine' || KR.ziel === 'hauptmann' ? .6 : .46; } }
   const Z = KR.ziel;
   if (Z === 'belagerung') { if (typeof belUpd === 'function') belUpd(dt, L); }
+  else if (Z === 'thron') { if (typeof thUpd === 'function') thUpd(dt); }
   else if (Z === 'linie') {
     KR.zt -= dt; let durch = 0; for (const e of L) if (!e.ally && krU(e.x, e.y) < .3) durch++;
     krMoral(-(.7 + Math.min(3, durch) * 1.5) * dt);   // der Druck auf die Linie: ohne Siege im Feld bröckelt sie
@@ -688,10 +693,10 @@ function krEnd(win, grund) {
       ruf = Math.round((25 + KR.caps * 5 + (KR.moral >= 80 ? 5 : 0)) * (KR.side === 'nordmark' ? 1.25 : 1) * rv);
     P.gold += gold; stat('goldTotal', gold); gainMat('kriegseisen', eisen); gainMat('bannerstoff', stoff); krGain(KR.side, ruf, mk);
     // Wer gegen ein Reich gewinnt, verliert dort etwas Kriegsruf
-    const FD = M.r[KR.foe], verrat = FD ? Math.min(FD.ruf, KR_VERRAT) : 0; if (FD) FD.ruf -= verrat;
+    const FD = M.r[KR.foe], verrat = FD && !(typeof thFrei === 'function' && thFrei()) ? Math.min(FD.ruf, KR_VERRAT) : 0; if (FD) FD.ruf -= verrat;
     R.sg++; M.sg++; stat('krWin'); stat('krW_' + KR.side); P.stats.rooms++; SAVE.meta.hide.rooms++;
     const ak = (KR_AKT1[KR.side] || []).findIndex(c => c.ab === R.sg);
-    dropLoot(P.x + rnd(-14, 14), P.y + 10, 1); if (KR.ziel === 'hauptmann' || KR.ziel === 'belagerung' || KR.caps) dropLoot(P.x + rnd(-14, 14), P.y + 14, 2);
+    dropLoot(P.x + rnd(-14, 14), P.y + 10, 1); if (KR.ziel === 'hauptmann' || KR.ziel === 'belagerung' || KR.ziel === 'thron' || KR.caps) dropLoot(P.x + rnd(-14, 14), P.y + 14, 2);
     KR.lohn = { win: 1, got: [{ t: 'gold', n: gold }, { t: 'mat', k: 'kriegseisen', n: eisen }, { t: 'mat', k: 'bannerstoff', n: stoff }], mk, ruf, ruf0, rang0, verrat, akt: ak >= 0 ? ak : -1 };
     banner(_t('SIEG'), _t('{reich} behauptet das Feld', { reich: S.n })); sfx('clear'); slowmo = .5; if (!(G.extra && G.extra.fz)) markNodeDone();
   } else {
@@ -701,6 +706,7 @@ function krEnd(win, grund) {
   }
   if (typeof belEnd === 'function') KR.lohn.bel = belEnd(win);   // Feldherr merkt es sich (7.0)
   if (typeof vrEnd === 'function') KR.lohn.vr = vrEnd(win);   // Hinterhalt, Chronik Akt 2 (7.1)
+  if (typeof thEnd === 'function') KR.lohn.th = thEnd(win);   // Splitterthron, Wirkung des Endes, Kriegsjahre+, Chronik Akt 4 (7.3) – vor dem Trophäen-Bonus
   if (typeof bnEnd === 'function') KR.lohn.bn = bnEnd(win);   // Söldnertrupp, Trophäe, Chronik Akt 3 (7.2)
   if (typeof kkSchlacht === 'function') KR.lohn.fz = kkSchlacht(win);   // Feldzug der Kriegskarte (6.9)
   P.buffs = P.buffs.filter(b => b.rooms > 0); computeStats(); setMusic(biomeOf(P.act).root, false);
@@ -714,19 +720,21 @@ function krResult() {
   const L = KR.lohn, S = REICHE[KR.side], F = REICHE[KR.foe]; if (!L) return;
   setState('menu'); showHud(false); $('krhud').hidden = true; KRH.on = false;
   const zeit = Math.floor(KR.t / 60) + ':' + String(Math.floor(KR.t % 60)).padStart(2, '0'), auf = krRang(KR.side) > L.rang0;
-  const kopf = `<div class="hd" style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:6px"><img src="${iconURL(['pa', 'kr_w_' + KR.side])}" alt="" style="width:40px;height:40px;image-rendering:pixelated"><h2 style="margin:0;color:${L.win ? S.c : 'var(--blood)'}">${L.win ? _t('SIEG FÜR {reich}', { reich: esc(S.n).toLocaleUpperCase(LOCALE) }) : _t('DIE SCHLACHT IST VERLOREN')}</h2></div>`;
+  const am = typeof thAmThron === 'function' && thAmThron(L);   // Schlacht um den Splitterthron (js/thron.js)
+  const kopf = `<div class="hd" style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:6px"><img src="${iconURL(['pa', am ? 'th_thron' : 'kr_w_' + KR.side])}" alt="" style="width:40px;height:40px;image-rendering:pixelated"><h2 style="margin:0;color:${L.win ? (am ? '#c8a8ff' : S.c) : 'var(--blood)'}">${am ? thResKopf(L.win) : L.win ? _t('SIEG FÜR {reich}', { reich: esc(S.n).toLocaleUpperCase(LOCALE) }) : _t('DIE SCHLACHT IST VERLOREN')}</h2></div>`;
   const rgN = krRang(KR.side), ak = L.akt >= 0 ? KR_AKT1[KR.side][L.akt] : null;
   const ruf = `<div class="krlohn"><div class="st" style="font-size:17px">${_t('Kriegsruf bei {reich}: +{n}', { reich: esc(S.n), n: L.ruf })}${L.mk ? ' · ' + _t('+{n} {marken}', { n: L.mk, marken: esc(S.mk) }) : ''}</div>${krRufBar(KR.side, L.ruf0)}${auf ? `<p class="sub" style="color:${S.c};margin:6px 0 0">${_t('Neuer Rang: {rang}', { rang: esc(KR_RAENGE[rgN][1]) })}${KR_VORTEIL[rgN] ? ' · ' + esc(KR_VORTEIL[rgN]()) : ''}</p>` : ''}${L.verrat ? `<p class="sub" style="margin:4px 0 0">${_t('Kriegsruf bei {reich}: −{n}', { reich: esc(F.n), n: L.verrat })}</p>` : ''}</div>`
     + (L.fz ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('KRIEGSKARTE')}</b>${esc(L.fz.t)}</div>` : '')
     + (L.bel ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${F.c}"><b>${_t('FELDHERR')}</b>${esc(L.bel)}</div>` : '')
     + (ak ? `<div class="krziel krlohn" style="box-shadow:inset 3px 0 0 ${S.c}"><b>${_t('NEUES KAPITEL IN DER CHRONIK')}</b>${esc(ak.t())}<div class="krks"><button class="btn" data-act="kr_akt" data-id="${KR.side}:${L.akt}:res">${_t('Jetzt lesen')}</button></div></div>` : '')
     + (L.vr && typeof vrResHTML === 'function' ? vrResHTML(L.vr) : '')
+    + (L.th && typeof thResHTML === 'function' ? thResHTML(L.th) : '')
     + (L.bn && typeof bnResHTML === 'function' ? bnResHTML(L.bn) : '');
   if (L.win) showOverlay(`<div class="center">${kopf}<p class="sub">${_t('{ziel} · {zeit} min · {n} Feinde gefallen', { ziel: esc(KR_ZIEL[KR.ziel].n), zeit, n: KR.gef })}${KR.caps ? ' · ' + (KR.caps === 1 ? _t('1 Maschine erobert') : _t('{n} Maschinen erobert', { n: KR.caps })) : ''}</p>
     <h3>${_t('KRIEGSBEUTE')}</h3><div class="krlohn">${L.got.map((e, i) => rwRow(e, i)).join('')}</div>${ruf}
-    <div class="menu foot"><button class="btn" data-act="kr_weiter">${_t('Weiter')}</button></div></div>`);
-  else showOverlay(`<div class="center">${kopf}<p class="sub">${KR.grund === 'banner' ? _t('Der Bannerträger ist gefallen – {reich} nimmt das Feld.', { reich: esc(F.n) }) : _t('Die Moral deines Heeres ist gebrochen – {reich} nimmt das Feld.', { reich: esc(F.n) })} ${_t('Für deinen Einsatz gibt es trotzdem etwas Kriegsruf.')}</p>${ruf}
-    <div class="menu foot"><button class="btn" data-act="kr_nochmal">${_t('Schlacht wiederholen')}</button><button class="btn alt" data-act="kr_rueckzug">${_t('Rückzug zur Karte')}</button></div></div>`);
+    <div class="menu foot"><button class="btn" data-act="kr_weiter">${am ? _t('Vor den Thron treten') : _t('Weiter')}</button></div></div>`);
+  else showOverlay(`<div class="center">${kopf}<p class="sub">${am ? thResText() : KR.grund === 'banner' ? _t('Der Bannerträger ist gefallen – {reich} nimmt das Feld.', { reich: esc(F.n) }) : _t('Die Moral deines Heeres ist gebrochen – {reich} nimmt das Feld.', { reich: esc(F.n) })} ${_t('Für deinen Einsatz gibt es trotzdem etwas Kriegsruf.')}</p>${ruf}
+    <div class="menu foot"><button class="btn" data-act="kr_nochmal">${_t('Schlacht wiederholen')}</button><button class="btn alt" data-act="kr_rueckzug">${am ? _t('Rückzug zur Chronik') : _t('Rückzug zur Karte')}</button></div></div>`);
 }
 ON.kr_akt = id => {
   const [r, i, von] = String(id).split(':'), C = KR_AKT1[r] && KR_AKT1[r][+i], M = krM(); if (!C || !M.r[r] || M.r[r].sg < C.ab) { sfx('deny'); return; }
@@ -734,9 +742,14 @@ ON.kr_akt = id => {
   dialog(C.L(), () => { if (von === 'res' && KR.lohn) krResult(); else kriegChronik(); }, _t('Chronik der Kronen · Akt 1 · {reich}', { reich: REICHE[r].n }));
 };
 const krFz = () => !!(G && G.extra && G.extra.fz);   // Schlacht eines Feldzugs, direkt von der Kriegskarte (kein Ort der Weltkarte)
-ON.kr_weiter = () => { const h = DIFFS[P.diff].heal, fz = krFz(); P.hp = Math.min(P.st.hp, P.hp + P.st.hp * h); KR.on = false; saveChar(); if (fz && typeof kkOpen === 'function') { G = null; kkOpen(); } else openMap(); };
+// Nach der Schlacht: Weltkarte, bei einem Feldzug die Kriegskarte, vom Splitterthron zur Entscheidung oder in die Chronik
+function krHeim(fz) {
+  if (KR.ziel === 'thron' && typeof thWahlZeigen === 'function') { G = null; if (KR.lohn && KR.lohn.win && thM().w) thWahlZeigen(); else kriegChronik('map'); }
+  else if (fz && typeof kkOpen === 'function') { G = null; kkOpen(); } else openMap();
+}
+ON.kr_weiter = () => { const h = DIFFS[P.diff].heal, fz = krFz(); P.hp = Math.min(P.st.hp, P.hp + P.st.hp * h); KR.on = false; saveChar(); krHeim(fz); };
 ON.kr_nochmal = () => { P.hp = Math.max(P.hp, P.st.hp * .7); startRoom('krieg', G.row, { krSeite: KR.side, krFeind: KR.foe, krZiel: KR.ziel, fz: krFz() ? 1 : 0 }); };
-ON.kr_rueckzug = () => { const fz = krFz(); P.hp = Math.max(P.hp, P.st.hp * .5); KR.on = false; if (!fz) markNodeDone(); saveChar(); if (fz && typeof kkOpen === 'function') { G = null; kkOpen(); } else openMap(); };
+ON.kr_rueckzug = () => { const fz = krFz(); P.hp = Math.max(P.hp, P.st.hp * .5); KR.on = false; if (!fz) markNodeDone(); saveChar(); krHeim(fz); };
 
 /* ---------- Endlose Lande: Beschuss in den Kriegs-Biomen ---------- */
 function krLande(dt) {
@@ -765,7 +778,7 @@ function krDrawUnit(u) {
     if (spr.bow) drawWeapon(spr, h.x, h.y, u.st === 'kwind' || u.st === 'act' ? u.aim : (u.face > 0 ? .35 : Math.PI - .35), h.sc); else drawWeapon(spr, h.x, h.y, (u.kr.tg ? u.aim : (u.face > 0 ? 0 : Math.PI)) + off * sgn, h.sc);
   }
   // Verbündete: Wimpel in der Farbe des Reichs, Leben nur wenn verletzt
-  const R = REICHE[u.kr.team], top = sy - Math.round(h.top) - 4;
+  const R = REICHE[u.kr.w || u.kr.team], top = sy - Math.round(h.top) - 4;
   ctx.fillStyle = '#1a1420'; ctx.fillRect(sx - 2, top - 3, 5, 3); ctx.fillRect(sx - 1, top, 3, 1); ctx.fillStyle = R.c; ctx.fillRect(sx - 1, top - 2, 3, 2); ctx.fillRect(sx, top, 1, 1);
   if (u.hp < u.maxHp) { const w = 12; ctx.fillStyle = '#000'; ctx.fillRect(sx - w / 2 - 1, top - 7, w + 2, 3); ctx.fillStyle = '#79c24e'; ctx.fillRect(sx - w / 2, top - 6, Math.max(0, Math.round(w * u.hp / u.maxHp)), 1); }
   if (u === KR.traeger) krFahne(sx - u.turn * 5, sy - 6, u.kr.team, T * 5, 22, 1);
@@ -913,6 +926,7 @@ function krHud() {
   else if (Z === 'banner') { const u = KR.traeger, p0 = krPos(.07, .5), all = Math.hypot(KR.bz.x - p0.x, KR.bz.y - p0.y) || 1, pr = u ? clamp(1 - Math.hypot(KR.bz.x - u.x, KR.bz.y - u.y) / all, 0, 1) : 1; t = _t('SCHÜTZE DEN BANNERTRÄGER · {p} %', { p: Math.round(pr * 100) }); zl = _t('TRÄGER'); zp = u ? u.hp / u.maxHp : 0; zc = '#79c24e'; }
   else { const e = KR.hpt; t = e ? _t('BESIEGE: {name}', { name: F.hptN.toLocaleUpperCase(LOCALE) }) : _t('{name} NAHT · {n}', { name: F.hptN.toLocaleUpperCase(LOCALE), n: Math.max(0, Math.ceil(KR.ht)) }); zl = F.hptK.toLocaleUpperCase(LOCALE); zp = e ? Math.max(0, e.hp) / e.maxHp : -1; }
   if (Z === 'belagerung' && typeof belHud === 'function') ({ t, zl, zp, zc } = belHud());
+  if (Z === 'thron' && typeof thHud === 'function') ({ t, zl, zp, zc } = thHud());
   if (KR.aus) t = KR.aus > 0 ? _t('SIEG') : _t('NIEDERLAGE');
   krSet('krT', 't', t); krSet('krMl', 't', _t('MORAL')); krSet('krMf', 'w', clamp(KR.moral, 0, 100).toFixed(0) + '%'); krSet('krMb', 'low', KR.moral < 25);
   krSet('krZr', 'h', zp < 0); if (zp >= 0) { krSet('krZl', 't', zl); krSet('krZf', 'w', (clamp(zp, 0, 1) * 100).toFixed(0) + '%'); krSet('krZr', 'c', zc); }
@@ -924,7 +938,7 @@ HOOK.postRender.push(() => {
     // Schild über dem Helden: du stehst in Deckung
     if (krCover(P.x, P.y)) { const x = Math.round(P.x - CX), y = Math.round(P.y - CY - 34 + Math.sin(T * 5)), s = artIcon('kr_schild'); ctx.drawImage(s, 3, 2, 10, 12, x - 5, y - 6, 10, 12); }
     // Pfeil am Bildrand zum Ziel (Maschine, Bannerträger, Hauptmann), wenn es nicht im Bild ist
-    const z = KR.ziel === 'maschine' ? KR.zm : KR.ziel === 'banner' ? KR.traeger : KR.ziel === 'hauptmann' ? KR.hpt : null;
+    const z = KR.ziel === 'maschine' ? KR.zm : KR.ziel === 'banner' ? KR.traeger : KR.ziel === 'hauptmann' ? KR.hpt : KR.ziel === 'thron' && typeof thZiel === 'function' ? thZiel() : null;
     if (z && !KR.aus && !krVis(z.x, z.y, -10)) { const a = Math.atan2(z.y - P.y, z.x - P.x), cx = P.x - CX, cy = P.y - CY - 10, x = Math.round(cx + Math.cos(a) * 38), y = Math.round(cy + Math.sin(a) * 32); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(-4, -5); ctx.lineTo(-1, 0); ctx.lineTo(-4, 5); ctx.closePath(); ctx.lineWidth = 3; ctx.strokeStyle = '#120e18'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = '#ffd24a'; ctx.fill(); ctx.restore(); ctx.lineWidth = 1; }
     // warmes Glühen über Feuern
     if (KR.fires.length || KR.feuer.length) { ctx.globalCompositeOperation = 'lighter'; let n = HD ? 8 : 4; for (const f of KR.fires) { if (n-- <= 0) break; const x = f.x - CX, y = f.y - CY; if (x > -40 && x < VW + 40 && y > -40 && y < VH + 40) glow(x, y - 6, f.r * 1.5, '255,120,40', .3 * clamp(f.life / .6, 0, 1)); } for (const f of KR.feuer) { if (n-- <= 0) break; const x = f.x - CX, y = f.y - CY; if (x > -40 && x < VW + 40 && y > -40 && y < VH + 40) glow(x, y - 5, 20 + Math.sin(T * 9 + f.ph) * 2, '255,150,60', .22); } ctx.globalCompositeOperation = 'source-over'; }
@@ -958,6 +972,7 @@ function kriegChronik(von) {
   ${KR_AKTIV.map(akt).join('')}
   ${typeof vrChronikHTML === 'function' ? vrChronikHTML() : ''}
   ${typeof bnChronikHTML === 'function' ? bnChronikHTML() : ''}
+  ${typeof thChronikHTML === 'function' ? thChronikHTML() : ''}
   ${typeof belRivalenHTML === 'function' ? `<h3>${_t('DIE FELDHERREN')}</h3>${belRivalenHTML()}` : ''}
   <h3>${_t('DIE FÜNF REICHE')}</h3>${REICH_ORDER.map(reich).join('')}
   <p class="sub">${_t('Kriegsruf und Marken bekommst du für Schlachten. Die Kriegskasse jedes Reichs tauscht jede Woche neu.')}</p>`, true);

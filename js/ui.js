@@ -82,11 +82,11 @@ const CREDIT = '<p class="credit">' + _t('Grafik: „16x16 DungeonTileset II“ 
 
 /* ---------- Dialoge (Geschichte) ---------- */
 let DLG = null;
-function dialog(lines, done, title) {
+function dialog(lines, done, title, letzter) {   // letzter: Aufschrift des letzten Knopfs (sonst „Los geht's“)
   let i = 0;
   const show = () => {
     const [sp, text] = lines[i], S = typeof sp === 'string' ? SPEAKERS[sp] : sp, nm = (S.n || '').replace('{name}', P ? P.name : '');
-    showOverlay(`${title ? `<h2 class="center" style="margin-bottom:10px">${esc(title)}</h2>` : ''}<div class="dlg">${S.sp ? `<img class="px" src="${iconURL(['sp', S.sp])}" alt="">` : ''}<div>${nm ? `<b style="color:${S.c}">${esc(nm)}</b>` : ''}<p>${esc(text.replace(/\{name\}/g, P ? P.name : ''))}</p></div></div><div class="menu"><button class="btn" data-act="dlgnext">${i < lines.length - 1 ? _t('Weiter') : _t('Los geht\'s')}</button>${lines.length > 2 && i < lines.length - 1 ? `<button class="btn alt sm" data-act="dlgskip">${_t('Überspringen')}</button>` : ''}</div>`);
+    showOverlay(`${title ? `<h2 class="center" style="margin-bottom:10px">${esc(title)}</h2>` : ''}<div class="dlg">${S.sp ? `<img class="px" src="${iconURL(['sp', S.sp])}" alt="">` : ''}<div>${nm ? `<b style="color:${S.c}">${esc(nm)}</b>` : ''}<p>${esc(text.replace(/\{name\}/g, P ? P.name : ''))}</p></div></div><div class="menu"><button class="btn" data-act="dlgnext">${i < lines.length - 1 ? _t('Weiter') : letzter || _t('Los geht\'s')}</button>${lines.length > 2 && i < lines.length - 1 ? `<button class="btn alt sm" style="min-height:44px" data-act="dlgskip">${_t('Überspringen')}</button>` : ''}</div>`);
   };
   DLG = { next() { i++; if (i >= lines.length) { DLG = null; done(); } else show(); }, skip() { DLG = null; done(); } };
   show();
@@ -585,8 +585,9 @@ function showControls() {
   <h3>${_t('JOYSTICK')}</h3><div class="opts">${opt('ctl_stick_float', c.stick !== 'fixed', _t('FREI'), _t('Erscheint dort, wo du links hintippst, und folgt dem Daumen'))}${opt('ctl_stick_fixed', c.stick === 'fixed', _t('FEST'), _t('Immer an derselben Stelle'))}</div>
   <div class="opts"><button class="opt" data-act="ctl_ss-">${_t('Joystick kleiner')}</button><button class="opt sel" style="cursor:default">${Math.round(c.stickSize * 100)} %</button><button class="opt" data-act="ctl_ss+">${_t('Joystick größer')}</button></div>
   <h3>${_t('HEILTRANK')}</h3><div class="opts">${opt('ctl_pot_tap', c.pot === 'tap', _t('TIPPEN'), _t('Sofort trinken (gesperrt kurz nach einer Rolle)'))}${opt('ctl_pot_hold', c.pot === 'hold', _t('HALTEN'), _t('Knopf kurz gedrückt halten – nie mehr aus Versehen'))}${opt('ctl_pot_auto', c.pot === 'auto', _t('AUTO'), _t('Trinkt automatisch unter 30 % LP'))}</div>
-  <h3>${_t('ZIELEN & GEFÜHL')}</h3><div class="opts">${opt('ctl_aim', c.aim, _t('ZIELMARKIERUNG {v}', { v: c.aim ? _t('AN') : _t('AUS') }), _t('Zeigt, welchen Gegner du gerade angreifst'))}${opt('ctl_drag', c.aimDrag, _t('WISCH-ZIELEN {v}', { v: c.aimDrag ? _t('AN') : _t('AUS') }), _t('Über den Angriffsknopf wischen zielt von Hand'))}${opt('ctl_hap', c.haptics, _t('VIBRATION {v}', { v: !c.haptics ? _t('AUS') : c.hapK === .5 ? _t('LEICHT') : c.hapK === 2 ? _t('STARK') : _t('NORMAL') }), _t('Rütteln bei Treffern und Blitzen – antippen: aus, leicht, normal, stark'))}</div>
+  <h3>${_t('ZIELEN & GEFÜHL')}</h3><div class="opts zg">${opt('ctl_aim', c.aim, _t('ZIELMARKIERUNG {v}', { v: c.aim ? _t('AN') : _t('AUS') }), _t('Zeigt, welchen Gegner du gerade angreifst'))}${opt('ctl_drag', c.aimDrag, _t('WISCH-ZIELEN {v}', { v: c.aimDrag ? _t('AN') : _t('AUS') }), _t('Über den Angriffsknopf wischen zielt von Hand'))}${opt('ctl_hap', c.haptics, _t('VIBRATION {v}', { v: !c.haptics ? _t('AUS') : c.hapK === .5 ? _t('LEICHT') : c.hapK === 2 ? _t('STARK') : _t('NORMAL') }), _t('Rütteln bei Treffern und Blitzen – antippen: aus, leicht, normal, stark'))}</div>
   <h3>${_t('EINHAND-MODUS')}</h3><div class="opts">${opt('ctl_one', c.one, _t('EINHAND {v}', { v: c.one ? _t('AN') : _t('AUS') }), _t('Greift von selbst an, sobald ein Gegner in Reichweite ist – du brauchst nur Joystick und Fähigkeiten'))}</div>
+  <h3>${_t('MENÜS')}</h3><div class="opts">${opt('ctl_wisch', c.wisch, _t('WISCHEN {v}', { v: c.wisch ? _t('AN') : _t('AUS') }), _t('In Menüs mit Reitern nach links oder rechts wischen, um den Reiter zu wechseln'))}</div>
   <div class="menu"><button class="btn" data-act="ctledit" data-id="${setInGame() ? 'pause' : 'settings'}">${_t('Knöpfe verschieben & skalieren')}</button><button class="btn alt" data-act="settings">${_t('Zurück')}</button></div>`);
 }
 
@@ -595,7 +596,7 @@ panel.addEventListener('click', ev => {
   const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return; audioOn();
   const a = b.dataset.act, id = b.dataset.id, i = b.dataset.i != null ? +b.dataset.i : -1;
   if (ON[a]) { ON[a](id, b, i); return; }
-  if (a.startsWith('ctl_')) { const c = ctlSet(); if (a === 'ctl_stick_float') c.stick = 'float'; if (a === 'ctl_stick_fixed') c.stick = 'fixed'; if (a === 'ctl_ss-') c.stickSize = clamp(c.stickSize - .1, .6, 1.6); if (a === 'ctl_ss+') c.stickSize = clamp(c.stickSize + .1, .6, 1.6); if (a.startsWith('ctl_pot_')) c.pot = a.slice(8); if (a === 'ctl_aim') c.aim = !c.aim; if (a === 'ctl_drag') c.aimDrag = !c.aimDrag; if (a === 'ctl_one') c.one = !c.one; if (a === 'ctl_hap') { if (!c.haptics) { c.haptics = true; c.hapK = .5; } else if (c.hapK === .5) c.hapK = 1; else if (c.hapK === 2) { c.haptics = false; c.hapK = 1; } else c.hapK = 2; if (c.haptics) buzz(30); buzz(30); } persist(); applyLayout(); sfx('click'); showControls(); return; }
+  if (a.startsWith('ctl_')) { const c = ctlSet(); if (a === 'ctl_stick_float') c.stick = 'float'; if (a === 'ctl_stick_fixed') c.stick = 'fixed'; if (a === 'ctl_ss-') c.stickSize = clamp(c.stickSize - .1, .6, 1.6); if (a === 'ctl_ss+') c.stickSize = clamp(c.stickSize + .1, .6, 1.6); if (a.startsWith('ctl_pot_')) c.pot = a.slice(8); if (a === 'ctl_aim') c.aim = !c.aim; if (a === 'ctl_drag') c.aimDrag = !c.aimDrag; if (a === 'ctl_one') c.one = !c.one; if (a === 'ctl_wisch') c.wisch = !c.wisch; if (a === 'ctl_hap') { if (!c.haptics) { c.haptics = true; c.hapK = .5; } else if (c.hapK === .5) c.hapK = 1; else if (c.hapK === 2) { c.haptics = false; c.hapK = 1; } else c.hapK = 2; if (c.haptics) buzz(30); buzz(30); } persist(); applyLayout(); sfx('click'); showControls(); return; }
   switch (a) {
     case 'new': CS = { cls: 'knight', diff: 'normal', hc: false, name: '', look: null }; showCreate(); break;
     case 'ccls': { CS.name = ($('cname') || {}).value || ''; const was = CS.cls; CS.cls = id; if (CS.look && CS.look.body === CLASSES[was].body) CS.look.body = CLASSES[id].body; showCreate(); break; }
@@ -680,7 +681,8 @@ panel.addEventListener('click', ev => {
     case 'acthide': enterHideout(); break;
     case 'resume': setState('play'); hideOverlay(); showHud(true); break;
     case 'retry': P.gold -= Math.floor(P.gold * .2); P.hp = P.st.hp * .7; startRoom(G.type, G.row, G.extra); break;
-    case 'tomap': P.gold -= Math.floor(P.gold * .2); P.hp = P.st.hp * .5; if (P.map && P.map.prev) P.map.pos = P.map.prev; saveChar(); openMap(); break;
+    case 'tomap': P.gold -= Math.floor(P.gold * .2); P.hp = P.st.hp * .5; if (G && G.type === 'krieg' && krFz()) { KR.on = false; KR.lohn = null; saveChar(); krHeim(true); break; }   // Schlacht von der Kriegskarte oder am Thron: kein Ort der Weltkarte, also dorthin zurück
+      if (P.map && P.map.prev) P.map.pos = P.map.prev; saveChar(); openMap(); break;
     case 'hcok': P = null; titleScene(); showTitle(); break;
     case 'dailyfail': restoreFromDaily(); P.hp = P.st.hp; saveChar(); titleScene(); showTitle(); break;
     case 'dailyok': P.hp = P.st.hp; titleScene(); showTitle(); break;

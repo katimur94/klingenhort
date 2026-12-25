@@ -7,6 +7,16 @@
 
 const CHANGELOG = [
   {
+    v: '7.3.0', d: '2026-12-25', t: 'Krieg der Kronen 7 – Der Splitterthron', items: [
+      ['neu', 'Das große Finale der Chronik: Akt 4 öffnet sich ab 32 Kriegssiegen, ab 36 Siegen beginnt die Schlacht um den Splitterthron – Schattenheer, der Schleier und der Hohle König, der die Waffen aller vier Kronen trägt.'],
+      ['neu', 'Acht Enden: Besteige den Thron, zerschlag ihn, gib ihn einem der vier Reiche – oder geh einen Weg, den nur Gnade oder nur Urteil öffnet. Jedes Ende hat eine eigene Geschichte und eine kleine dauerhafte Wirkung.'],
+      ['neu', 'Kriegsjahre+: Nach deinem ersten Ende wählst du, wie hart der Krieg sein soll. Zehn Stufen – stärkere Feinde, mehr Gold, Kriegsruf und Marken. Und du kannst um den Thron neu kämpfen und ein anderes Ende erleben.'],
+      ['neu', 'Wisch-Gesten am Handy: In Menüs mit Reitern einfach nach links oder rechts wischen. Abschaltbar unter Einstellungen → Steuerung.'],
+      ['besser', 'In der Steuerung werden lange Knopf-Aufschriften am Handy nicht mehr abgeschnitten.'],
+      ['fix', 'Wer in einer Schlacht von der Kriegskarte fällt und zurückgeht, landet wieder auf der Kriegskarte und verliert keinen Schritt mehr auf der Weltkarte.']
+    ]
+  },
+  {
     v: '7.2.0', d: '2026-12-18', t: 'Krieg der Kronen 6 – Dein Banner', items: [
       ['neu', 'Dein eigenes Banner: Grundfarbe, Saum und Wappenzeichen selbst wählen – du trägst es in jeder Kriegsschlacht auf dem Rücken.'],
       ['neu', 'Söldnertrupp: Wirb vor einer Kriegsschlacht bis zu zwei Kämpfer deiner Seite an (Schwertkämpfer oder Fernkämpfer). Sie kämpfen neben dir und deinem Begleiter.'],
@@ -290,10 +300,10 @@ const CHANGELOG = [
 
 // Vorschau: was in den nächsten Wochen kommt (Version, Text – siehe ROADMAP.md)
 const COMING = [
-  ['7.3', 'Krieg der Kronen 7 – Der Splitterthron: das große Finale der Chronik mit mehreren Enden'],
   ['7.4', 'Begleiter-Expeditionen: Schick deine Begleiter allein in die Endlosen Lande – sie bringen Beute, Eier und Artefakte mit'],
   ['7.5', 'Der Abgrund: ein endloser Turm mit Bestwert für jede Klasse'],
-  ['7.6', 'Neue Klasse: Nekromant – Skelette, Knochenspeer, Leichenexplosion und die Armee der Toten']
+  ['7.6', 'Neue Klasse: Nekromant – Skelette, Knochenspeer, Leichenexplosion und die Armee der Toten'],
+  ['7.7', 'Legendäre Kräfte 2.0: neue legendäre und mythische Kräfte, die mit Resonanzen zusammenspielen']
 ];
 
 const NEWS_KIND = { neu: [_t('NEU'), '#79c24e'], besser: [_t('BESSER'), '#57a7d6'], fix: [_t('BEHOBEN'), '#e8b04a'] };

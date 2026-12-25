@@ -104,7 +104,7 @@ function vrWetter(w, z) {
 }
 function vrHudW() {
   const el = $('vrW'); if (!el) return; const hh = VR.st === 'kampf';
-  el.textContent = (VR_WETTER[VR.w].n() + ' · ' + VR_ZEIT[VR.z].n() + (hh ? ' · ' + _t('Hinterhalt!') : '')).toLocaleUpperCase(LOCALE); el.classList.toggle('hh', hh);
+  el.textContent = (VR_WETTER[VR.w].n() + ' · ' + VR_ZEIT[VR.z].n() + (typeof thKurz === 'function' ? thKurz() : '') + (hh ? ' · ' + _t('Hinterhalt!') : '')).toLocaleUpperCase(LOCALE); el.classList.toggle('hh', hh);
 }
 const vrGew = (R, L) => { let r = R * L.reduce((a, x) => a + x[1], 0); for (const x of L) if ((r -= x[1]) < 0) return x[0]; return L[0][0]; };
 HOOK.room.push(type => {
@@ -114,7 +114,7 @@ HOOK.room.push(type => {
     VR.dk0 = bg && bg.b ? bg.b.dark : .3;
     vrWetter(vrGew(Math.random(), [['klar', 4], ['regen', 2], ['nebel', 2], ['asche', 2]]), vrGew(Math.random(), [['tag', 2], ['abend', 1], ['nacht', 1]]));
     // Hinterhalt: nur in normalen Schlachten, nur mit Akt 2 – beim Start entschieden
-    if (KR.ziel !== 'belagerung' && vrAkt2() && !(G.extra && G.extra.krProbe) && Math.random() < VR_CHANCE) { VR.hh = rnd(VR_AB[0], VR_AB[1]); VR.n = 3 + Math.floor(Math.random() * 3); }
+    if (KR.ziel !== 'belagerung' && KR.ziel !== 'thron' && vrAkt2() && !(G.extra && G.extra.krProbe) && Math.random() < VR_CHANCE) { VR.hh = rnd(VR_AB[0], VR_AB[1]); VR.n = 3 + Math.floor(Math.random() * 3); }
   } catch (e) { console.error('Verrat (Aufbau):', e); VR.hh = 0; }
 });
 // Orte am Feldrand: eine Längsseite, über die Mitte verteilt

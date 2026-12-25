@@ -122,7 +122,7 @@ function kkFront(row) {
 function kkLohn() { const st = stageNum(); return { gold: Math.round((12 + st * 9) * 6 * (1 + (P ? P.st.gold : 0))), ruf: 60, mk: 6 }; }
 // nach jeder Schlacht (aus krEnd): Fortschritt des Feldzugs → Text für den Ergebnis-Bildschirm oder null
 function kkSchlacht(win) {
-  const K = kkKarte(), F = K.fz; if (!F || !win) return null;
+  const K = kkKarte(), F = K.fz; if (!F || !win || KR.ziel === 'thron') return null;   // 7.3: der Splitterthron zählt für keinen Feldzug
   if (F.auf === 2) return KR.ziel === 'belagerung' && KR.side === F.s ? kkBelSieg(K, F) : null;   // Festungen nur durch Belagerung
   if (KR.side === F.s) F.n++; else if (KR.foe === F.s) F.n = Math.max(0, F.n - 1); else return null;
   const name = KK_NAMEN[F.p], S = REICHE[F.s];
@@ -210,7 +210,7 @@ function kkOpen(von) {
   const p = KKV.sel;
   if (p >= 0 && p < KK_N) {
     const k = K.o[p], R = REICHE[k];
-    if (!k) det = `<div class="kkfz" style="--c:#a070f0"><b>${esc(KK_NAMEN[p]).toLocaleUpperCase(LOCALE)}${kkKonzil() ? ' · ' + esc(REICHE.konzil.n).toLocaleUpperCase(LOCALE) : ''}</b>${kkKonzil() ? _t('Hier sitzt das Schattenkonzil. Es führt keinen Krieg um Provinzen – es wartet, bis die vier Kronen sich gegenseitig zerreiben, und greift aus dem Hinterhalt an.') : _t('Im Nebel. Niemand weiß, wer hier herrscht – und niemand, der hineinging, hat es erzählt.')}</div>`;
+    if (!k) det = `<div class="kkfz" style="--c:#a070f0"><b>${esc(KK_NAMEN[p]).toLocaleUpperCase(LOCALE)}${kkKonzil() ? ' · ' + esc(REICHE.konzil.n).toLocaleUpperCase(LOCALE) : ''}</b>${kkKonzil() ? _t('Hier sitzt das Schattenkonzil. Es führt keinen Krieg um Provinzen – es wartet, bis die vier Kronen sich gegenseitig zerreiben, und greift aus dem Hinterhalt an.') : _t('Im Nebel. Niemand weiß, wer hier herrscht – und niemand, der hineinging, hat es erzählt.')}${typeof thKarteHTML === 'function' ? thKarteHTML() : ''}</div>`;
     else {
       const feinde = gr.filter(g => g[0] === p).map(g => g[1]), bef = (K.fest[p] || 0) > K.tag;
       let txt = KK_IST_FEST(p) ? _t('Festung von {reich}. Sie fällt nie – solange sie steht, gibt dieses Reich nicht auf.', { reich: esc(R.n) })
@@ -223,7 +223,7 @@ function kkOpen(von) {
   }
   const log = K.log.slice(-6).reverse().map(e => `<li>${esc(kkLogTxt(e))}</li>`).join('');
   showOverlay(`<div class="head"><h2>${_t('KRIEGSKARTE')}</h2><div class="hbtns"><button class="btn alt sm" data-act="kk_zu">${_t('Zurück')}</button></div></div>
-  <p class="sub" style="margin:0">${_t('Kriegsjahr {j} · Tag {t}', { j: kkJahr(K), t: K.tag % KK_JAHR + 1 })} · ${_t('Alle drei Stunden ein Kriegstag – die Fronten wandern auch, wenn du nicht spielst.')}</p>
+  <p class="sub" style="margin:0">${_t('Kriegsjahr {j} · Tag {t}', { j: kkJahr(K), t: K.tag % KK_JAHR + 1 })}${typeof thKurz === 'function' ? thKurz() : ''} · ${_t('Alle drei Stunden ein Kriegstag – die Fronten wandern auch, wenn du nicht spielst.')}</p>
   ${fz}<div class="kkmap">${map}</div><div class="kkleg">${leg}</div>${det}
   ${log ? `<h3>${_t('KRIEGSBERICHT')}</h3><ul class="kklog">${log}</ul>` : ''}`, true);
 }

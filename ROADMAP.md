@@ -52,7 +52,7 @@ Ausführlich für den automatischen Lauf: [`tools/WOCHENUPDATE.md`](tools/WOCHEN
 | – | 7.0 | **Krieg der Kronen 4 – Belagerung** | Burgen in drei Phasen, Feldherren als Rivalen | groß | ✅ 7.0 |
 | – | 7.1 | **Krieg der Kronen 5 – Verrat** | Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter | groß | ✅ 7.1 |
 | – | 7.2 | **Krieg der Kronen 6 – Dein Banner** | Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3 | groß | ✅ 7.2 |
-| – | 7.3 | **Krieg der Kronen 7 – Der Splitterthron** | Finale der Chronik mit mehreren Enden, Kriegsjahre+ | groß | offen |
+| – | 7.3 | **Krieg der Kronen 7 – Der Splitterthron** | Finale der Chronik mit mehreren Enden, Kriegsjahre+ | groß | ✅ 7.3 |
 | 5 | 7.4 | **Begleiter-Expeditionen** | Begleiter allein in die Endlosen Lande schicken (läuft auch offline), bringen Beute, Eier und Artefakte mit | mittel | offen |
 | 6 | 7.5 | **Der Abgrund** | Endlos-Turm mit Bestwert pro Klasse | mittel | offen |
 | 7 | 7.6 | **Neue Klasse: Nekromant** | Skelette, Knochenspeer, Leichenexplosion, *Armee der Toten* | groß | offen |
@@ -76,7 +76,7 @@ Schon erledigt in 4.1: Hochformat, klebende Kopf- und Fußleisten, Liste neben D
 - ✅ **Schnell-Ausrüsten:** „Bestes anlegen“-Knopf im Charakter und „Alles Schlechtere verkaufen“ – 6.3
 - ✅ **Beute-Filter:** Gewöhnliche Gegenstände automatisch verkaufen oder liegen lassen – 6.3; bis Episch, Wegwerfen und Grenze nach Marktwert – 6.3.1
 - **Lange drücken für Infos** auf Fähigkeiten, Materialien und Talente statt Text zu suchen
-- **Wisch-Gesten** zwischen den Reitern (Ausrüstung → Talente → Vorrat)
+- ✅ **Wisch-Gesten** zwischen den Reitern – in allen Menüs mit Reitern, abschaltbar – 7.3
 - **Farbenblind-Modus** für Seltenheitsfarben (zusätzliche Symbole)
 - ✅ **Bildschirm-Wackeln und Blitzen** abschaltbar – 4.2
 - ✅ **Haptik-Stärke** einstellbar (aus, leicht, normal, stark) – 6.5
