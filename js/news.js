@@ -13,6 +13,8 @@ const CHANGELOG = [
       ['neu', 'Kriegsjahre+: Nach deinem ersten Ende wählst du, wie hart der Krieg sein soll. Zehn Stufen – stärkere Feinde, mehr Gold, Kriegsruf und Marken. Und du kannst um den Thron neu kämpfen und ein anderes Ende erleben.'],
       ['neu', 'Wisch-Gesten am Handy: In Menüs mit Reitern einfach nach links oder rechts wischen. Abschaltbar unter Einstellungen → Steuerung.'],
       ['besser', 'In der Steuerung werden lange Knopf-Aufschriften am Handy nicht mehr abgeschnitten.'],
+      ['neu', 'Saison 2 läuft: „Wintermantel der Zweiten Saison“ bei Stufe 15 und „Aura der Zweiten Saison“ bei Stufe 30.'],
+      ['fix', 'Der Saison-Pass zeigte seit Beginn von Saison 2 bei Stufe 15 und 30 keine Kosmetik. Wer die Stufen schon abgeholt hat, bekommt sie jetzt nachträglich.'],
       ['fix', 'Wer in einer Schlacht von der Kriegskarte fällt und zurückgeht, landet wieder auf der Kriegskarte und verliert keinen Schritt mehr auf der Weltkarte.']
     ]
   },

@@ -50,11 +50,11 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
   ok(r.leg < 1.5 && r.rarePlus < 25, `Beute: ${r.leg} % Legendär, ${r.rarePlus.toFixed(1)} % Selten oder besser`);
   ok(r.myth > .15 && r.myth < .8 && r.noPity, `Glücksrolle: Mythisch ${r.myth.toFixed(2)} % – reiner Zufall, keine Garantie`);
   const roll = await page.evaluate(async () => {
-    SAVE.meta.pets.starter = true; P.fate = 5; P.map = genMap(2); enterHideout(); openStation('tempel'); const free = !!freeSpin(); doSpin();
+    SAVE.meta.pets.starter = true; P.fate = 5; P.map = genMap(2); enterHideout(); openStation('tempel'); const free = !!freeSpin(), wp = wheelPick; let win = ''; wheelPick = () => (win = wp()); doSpin(); wheelPick = wp;
     const during = !!document.querySelector('#roll.spin'), fateAfter = P.fate; // Gratis-Dreh (erster im Akt, Glückswoche) kostet nichts
     ON.rollskip(); // sofort überspringen: auch dann richtig stehen
     const box = $('roll').getBoundingClientRect(), mid = box.left + box.width / 2, w = document.querySelector('#roll .tile.win'), wr = w && w.getBoundingClientRect();
-    return { during, paid: fateAfter === (free ? 5 : 4), onWin: !!wr && wr.left <= mid && wr.right >= mid, res: !!panel.querySelector('.rollres') };
+    return { during, paid: fateAfter === (free ? 5 : 4) + (win === 'coins' ? 2 : 0), onWin: !!wr && wr.left <= mid && wr.right >= mid, res: !!panel.querySelector('.rollres') };
   });
   ok(roll.during && roll.paid && roll.onWin && roll.res, 'Glücksrolle: dreht, bleibt auf dem Gewinn stehen, Gewinn wird angezeigt' + (roll.during && roll.paid && roll.onWin && roll.res ? '' : ' ' + JSON.stringify(roll)));
   // Aufträge & Ruf (6.3): Belohnungen im Rahmen, Kills zählen, Vorteile gedeckelt, Bestes anlegen, Beute-Filter
@@ -62,7 +62,7 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
     const o = {}; hideOverlay(); SAVE.meta.auf.h = {}; AUF.hid = null; P.lv = 20; computeStats();
     const H = aufSet(), g = q => (q.rw.find(e => e.t === 'gold') || { n: 0 }).n, room = 12 + 20 * 9;   // Bonus für einen geschafften Raum auf Stufe 20
     o.n = H.dq.length === 3 && H.wq.length === 3;
-    o.gold = H.dq.every(q => g(q) >= room * 2 && g(q) <= room * 8) && H.wq.every(q => g(q) >= g(H.dq[0]) * 3);
+    o.gold = H.dq.every(q => g(q) >= room * 2 && g(q) <= room * 8) && H.wq.every(q => g(q) >= H.dq.reduce((n, d) => n + g(d), 0) );   // Woche ≥ drei durchschnittliche Tagesaufträge
     o.rep = H.dq.every(q => q.rep >= 40 && q.rep <= 80 && q.tok >= 2 && q.tok <= 3) && H.wq.every(q => q.rep >= 200 && q.tok >= 8);
     H.dq[0] = aufMake('kill', 2, false, mulberry(3)); P.map = genMap(3); startRoom('kampf', 1); P.inv = 1e9;
     for (let i = 0; i < 2; i++) { const e = spawnEnemy('goblin', { x: P.x + 20, y: P.y, instant: true }); hurtEnemy(e, 1e9, 0, 0, 0); }
@@ -74,12 +74,15 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
     P.bag = [makeItem({ slot: 'weapon', base: 'sword', tier: 0, rar: 0 }), makeItem({ slot: 'weapon', base: 'staff', tier: 9, rar: 4 })]; const w = P.gear.weapon; equipBest(); o.best = P.gear.weapon === w || itemScore(P.gear.weapon) > itemScore(w);
     SAVE.meta.settings.loot = { c: 'sell', m: 'leave' }; P.gear.helm = makeItem({ slot: 'helm', base: 'helm', tier: 5, rar: 3 });
     const c0 = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 }), m0 = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 1 }), r0 = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 2 }), u0 = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 0 }); u0.up = 1;
+    for (const x of [c0, m0, r0]) x.mods = [];
     o.filter = lootRule(c0) === 'sell' && lootRule(m0) === 'leave' && lootRule(r0) === 'take' && lootRule(u0) === 'take' && lootRule(c0, true) === 'take' && lootRule(m0, true) === 'leave';
     SAVE.meta.settings.loot = { c: 'take', m: 'take' }; o.off = lootRule(c0) === 'take';
     // 6.3.1: Selten und Episch, Wegwerfen, Wertgrenze (nur wo „Aufheben“ gilt); Legendär, Aufgewertetes und Besseres nie; kaputte Einstellung repariert
     const e0 = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 3 }), l0 = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 4 }), better = makeItem({ slot: 'helm', base: 'helm', tier: 9, rar: 3 });
+    for (const x of [c0, m0, r0, e0]) x.mods = [];   // manche Funde kommen mit Mod – die hebt der Filter immer auf (eigene Prüfung)
+    const mo = makeItem({ slot: 'helm', base: 'helm', tier: 0, rar: 2 }); mo.mods = ['rune_fokus:1'];
     SAVE.meta.settings.loot = { c: 'take', m: 'take', s: 'trash', e: 'sell', v: 0, va: 'trash' };
-    o.rar = lootRule(r0) === 'trash' && lootRule(e0) === 'sell' && lootRule(l0) === 'take' && lootRule(r0, true) === 'trash' && lootRule(e0, true) === 'take';
+    o.rar = lootRule(r0) === 'trash' && lootRule(e0) === 'sell' && lootRule(l0) === 'take' && lootRule(mo) === 'take' && lootRule(r0, true) === 'trash' && lootRule(e0, true) === 'take';
     SAVE.meta.settings.loot = { c: 'take', m: 'take', s: 'take', e: 'take', v: lootVal(c0) + 1, va: 'trash' };
     o.val = lootRule(c0) === 'trash' && lootRule(l0) === 'take' && lootRule(u0) === 'take' && lootRule(c0, true) === 'trash';
     SAVE.meta.settings.loot.v = lootVal(c0); o.edge = lootRule(c0) === 'take';
@@ -91,12 +94,12 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
     G = null; setState('menu'); return o;
   });
   ok(auf.n, 'Aufträge: 3 Tages- und 3 Wochenaufträge');
-  ok(auf.gold && auf.rep, 'Aufträge: Gold je Tagesauftrag 2–8 Raum-Boni, Woche mindestens dreimal so viel; Ruf und Ruf-Marken im Rahmen');
+  ok(auf.gold && auf.rep, 'Aufträge: Gold je Tagesauftrag 2–8 Raum-Boni, Woche mindestens so viel wie drei Tagesaufträge zusammen; Ruf und Ruf-Marken im Rahmen');
   ok(auf.kill && auf.claim, 'Aufträge: Kills zählen, Abholen bringt Ruf-Marken genau einmal');
   ok(auf.cap, 'Fraktionen: Vorteile gedeckelt (Einkauf ≤ 10 % günstiger, Verkauf ≤ 10 % mehr, Gebühr ≥ 2 %, Sammeln ≤ 30 %, Erfahrung ≤ 8 %)');
   ok(auf.best, 'Bestes anlegen: nie etwas Schlechteres, nichts für andere Klassen');
   ok(auf.filter && auf.off, 'Beute-Filter: Gewöhnliches verkaufen, Magisches liegen lassen, Seltenes und Aufgewertetes immer aufheben; in den Landen nie verkaufen');
-  ok(auf.rar && auf.order, 'Beute-Filter 6.3.1: Selten wegwerfen, Episch verkaufen (in den Landen in den Rucksack), Legendär immer aufheben; die Seltenheit geht vor der Wertgrenze');
+  ok(auf.rar && auf.order, 'Beute-Filter 6.3.1: Selten wegwerfen, Episch verkaufen (in den Landen in den Rucksack), Legendär und Teile mit Mod immer aufheben; die Seltenheit geht vor der Wertgrenze');
   ok(auf.val && auf.edge && auf.keep, 'Beute-Filter 6.3.1: unter der Wertgrenze wegwerfen oder verkaufen, genau auf der Grenze aufheben; Besseres, Legendäres und Aufgewertetes nie');
   ok(auf.fix && auf.off2, 'Beute-Filter 6.3.1: kaputte Einstellungen werden repariert, Standard hebt alles auf');
   ok(!errs.length, 'keine Fehler im Spiel' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));

@@ -44,7 +44,10 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
       // Belohnungen und Abholen
       const C = await ev(() => {
         const o = {}, M = szM(); P.sz = 0; M.xp = 0; M.cl = [];
-        o.r15 = szReward(15, 20).some(e => e.t === 'cos' && e.k === 'c_saison1') && szReward(30, 20).some(e => e.t === 'cos' && e.k === 'a_saison1');
+        const nr = szNo(), ck = 'c_saison' + nr, ak = 'a_saison' + nr;   // laufende Saison (wechselt alle sechs Wochen)
+        o.r15 = szReward(15, 20).some(e => e.t === 'cos' && e.k === ck) && szReward(30, 20).some(e => e.t === 'cos' && e.k === ak);
+        o.vorrat = [nr, nr + 1].every(n => ['c_saison', 'a_saison'].every(k => COSM[k + n] && COSM[k + n].sz === n));
+        o.fehlt = szReward(15, 20, 999).every(e => e.t !== 'cos') && szReward(30, 20, 999).every(e => e.t !== 'cos');
         o.same = JSON.stringify(szReward(7, 20)) === JSON.stringify(szReward(7, 20)) && szReward(7, 80)[0].n > szReward(7, 5)[0].n;
         o.all = true; for (let s = 1; s <= 30; s++) { const E = szReward(s, 40); if (E.length < 2 || E.some(e => !e || !e.t || lvrChip(e).indexOf('undefined') >= 0)) o.all = false; }
         o.early = szClaim(1).err === 'none';
@@ -53,7 +56,7 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
         o.twice = szClaim(2).err === 'none';
         const r2 = szClaim('all'); o.rest = r2.ok === 1 && r2.n === 2 && szReady() === 0 && M.cl.length === 3;
         let sum = 0; for (let s = 1; s <= 30; s++) sum += szNeed(s); M.xp = sum; const f0 = P.fate || 0; const r3 = szClaim('all');
-        o.cos = r3.n === 27 && SAVE.meta.cos.includes('c_saison1') && SAVE.meta.cos.includes('a_saison1') && (P.fate || 0) > f0;
+        o.cos = r3.n === 27 && SAVE.meta.cos.includes(ck) && SAVE.meta.cos.includes(ak) && (P.fate || 0) > f0;
         // Kosmetik der Saison kommt nie aus dem Glückstempel
         SAVE.meta.cos = SAVE.meta.cos.filter(k => !COSM[k].sz); for (let i = 0; i < 60; i++) grantCosmetic(); o.temple = !SAVE.meta.cos.some(k => COSM[k].sz) && !SAVE.meta.cos.some(k => COSM[k].lvl);
         const a = SAVE.active; SAVE.active = -1; M.cl = []; o.nohero = szClaim(1).err === 'hero'; SAVE.active = a;
@@ -61,7 +64,11 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
       });
       ok(C.r15 && C.same && C.all, 'Jede Stufe hat eine feste Belohnung, sie wächst mit dem Level; Kosmetik bei Stufe 15 und 30');
       ok(C.early && C.ready && C.one && C.twice && C.rest, 'Abholen: erst ab erreichter Stufe, jede Stufe genau einmal, „Alle abholen“');
-      ok(C.cos, 'Stufe 15 und 30 geben Sturmmantel und Aura der Ersten Saison');
+      ok(C.cos, 'Stufe 15 und 30 geben Mantel und Aura der laufenden Saison');
+      ok(C.vorrat, 'Kosmetik für die laufende und die nächste Saison ist da (sonst in COSM, js/data.js, ergänzen)');
+      ok(C.fehlt, 'fehlt die Kosmetik einer Saison, gibt es Glücksmünzen statt einer leeren Karte');
+      const nach = await ev(() => { const z = szNo; szNo = () => 2; try { const M = szM(); SAVE.meta.cos = SAVE.meta.cos.filter(k => !COSM[k].sz); M.no = 2; M.cl = []; szM(); const a = !SAVE.meta.cos.includes('c_saison2'); M.cl = [15]; szM(); szM(); return a && SAVE.meta.cos.filter(k => k === 'c_saison2').length === 1 && !SAVE.meta.cos.includes('a_saison2'); } finally { szNo = z; } });
+      ok(nach, 'Saison 2: schon abgeholte Stufe 15/30 → Kosmetik kommt nachträglich, genau einmal');
       ok(C.temple, 'Saison-Kosmetik kommt nie aus dem Glückstempel');
       ok(C.nohero, 'Ohne aktiven Helden lässt sich nichts abholen');
       // Saison-Wechsel

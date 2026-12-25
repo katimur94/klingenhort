@@ -429,7 +429,11 @@ const COSM = {
   a_hundert:{n:'Aura der Hundert',k:'aura',c:['#ffe08a','#ffffff'],ring:1,lvl:100},
   // Saison-Pass (6.6, js/saison.js): sz = nur in dieser Saison (Stufe 15 und 30), nie aus dem Glückstempel
   c_saison1:{n:'Sturmmantel der Ersten Saison',k:'cape',c:['#2a6a9a','#123048'],trim:'#8ee6ff',sz:1},
-  a_saison1:{n:'Aura der Ersten Saison',k:'aura',c:['#8ee6ff','#ffffff'],ring:1,sz:1}
+  a_saison1:{n:'Aura der Ersten Saison',k:'aura',c:['#8ee6ff','#ffffff'],ring:1,sz:1},
+  c_saison2:{n:'Wintermantel der Zweiten Saison',k:'cape',c:['#e8f0f8','#93a9bf'],trim:'#d8343c',sz:2},
+  a_saison2:{n:'Aura der Zweiten Saison',k:'aura',c:['#ff6a5a','#ffffff'],ring:1,sz:2},
+  c_saison3:{n:'Sonnenmantel der Dritten Saison',k:'cape',c:['#e08a2a','#7a3a10'],trim:'#fff3c0',sz:3},
+  a_saison3:{n:'Aura der Dritten Saison',k:'aura',c:['#ffc24a','#fff8dc'],ring:1,sz:3}
 };
 
 /* ---------- Materialien, Edelsteine, Rezepte ---------- */

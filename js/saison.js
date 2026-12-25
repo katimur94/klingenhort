@@ -55,6 +55,8 @@ function szM() {
     if (M.no < no && M.xp > 0) { const best = SAVE.chars.filter(c => c.sz === M.no).reduce((a, c) => Math.max(a, c.lv), 0); M.hist.push({ no: M.no, st: szLevel(M.xp).st, lv: best }); M.hist = M.hist.slice(-20); }
     M.no = no; M.xp = 0; M.cl = []; persist();
   }
+  // Saison 2 lief ein paar Tage ohne eigene Kosmetik (bis 7.3): wer Stufe 15 oder 30 schon abgeholt hat, bekommt sie nachträglich
+  if (no === 2) for (const [st, k] of [[15, 'c_saison2'], [30, 'a_saison2']]) if (M.cl.includes(st) && !SAVE.meta.cos.includes(k)) SAVE.meta.cos.push(k);
   return M;
 }
 
@@ -62,14 +64,15 @@ function szM() {
 function szNeed(st) { return 100 + st * 50; }   // Punkte von Stufe st − 1 auf st (1 … 30), zusammen 26 250
 function szLevel(xp) { let st = 0, x = xp || 0; while (st < SZ_N && x >= szNeed(st + 1)) { x -= szNeed(st + 1); st++; } return { st, in: st >= SZ_N ? 0 : x, need: st >= SZ_N ? 0 : szNeed(st + 1) }; }
 const szNice = v => { v = Math.max(10, v); const s = v < 200 ? 10 : v < 2000 ? 50 : 500; return Math.round(v / s) * s; };
+const szCos = k => (COSM[k] ? { t: 'cos', k } : { t: 'fate', n: 5 });   // Kosmetik der Saison steht in COSM (js/data.js) – fehlt sie noch, gibt es Glücksmünzen
 // Belohnung der Stufe für einen Helden auf Level lv – je Saison und Stufe fest
 function szReward(st, lv, no) {
   no = no || szNo(); lv = clamp(lv || 1, 1, 100);
   const R = mulberry(hashStr('sz' + no + ':' + st)), E = [{ t: 'gold', n: szNice((100 + lv * 35) * (1 + st / 15)) }];
-  if (st === 30) E.push({ t: 'cos', k: 'a_saison' + no }, { t: 'fate', n: 10 });
+  if (st === 30) E.push(szCos('a_saison' + no), { t: 'fate', n: 10 });
   else if (st === 25) E.push({ t: 'myth' });
   else if (st === 20) E.push({ t: 'egg', tier: 3 }, { t: 'fate', n: 5 });
-  else if (st === 15) E.push({ t: 'cos', k: 'c_saison' + no }, { t: 'fate', n: 3 });
+  else if (st === 15) E.push(szCos('c_saison' + no), { t: 'fate', n: 3 });
   else if (st === 10) E.push({ t: 'leg' });
   else if (st === 5) E.push({ t: 'egg', tier: 2 });
   else if (st % 4 === 3) E.push({ t: 'fate', n: 1 + (st > 15 ? 1 : 0) });
