@@ -62,4 +62,4 @@
 | 2026-12-24 | Fund-Clip zu Heiligabend „Bescherung! Welche Truhe ist deine? 1–5“ (die fünf Truhenarten der Endlosen Lande im Schneefeld, für die Aufnahme in einer Reihe aufgestellt; Beute echt gewürfelt, bester von vier Zufallsstarts: Phönixpanzer aus der Holztruhe; verfluchte Truhe = Falle) | 6b2d55a5107192683aa413ea | – | – | – | – | Kommentar-Frage 1–5, jahreszeitlich |
 | 2026-12-25 | Update 7.3 „Der Splitterthron“ (Schattenheer, der Hohle König wechselt die Kronen und Waffen, echter Sieg, Entscheidung über den Thron, 8 Enden; 14,5 s) | 6b2e8c3a90ba60cf852e7886 | – | – | – | – | Wochen-Update; Frage „Thron besteigen oder zerschlagen?“ |
 
-Follower 25.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 59 Videos laut TikTok · keine Kommentare · Clips 05.–24.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 26.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 60 Videos laut TikTok · keine Kommentare · Clips 05.–25.12. (auch Update 7.3) laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
