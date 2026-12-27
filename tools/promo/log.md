@@ -63,4 +63,4 @@
 | 2026-12-25 | Update 7.3 „Der Splitterthron“ (Schattenheer, der Hohle König wechselt die Kronen und Waffen, echter Sieg, Entscheidung über den Thron, 8 Enden; 14,5 s) | 6b2e8c3a90ba60cf852e7886 | – | – | – | – | Wochen-Update; Frage „Thron besteigen oder zerschlagen?“ |
 | 2026-12-26 | Rätsel „Wer ist echt: 1, 2 oder 3?“ (neu in 7.3: der Schleier teilt sich vor dem Splitterthron, Countdown, dann echte Schläge – Trugbilder werden zu Rauch, Nr. 1 ist echt; Soldaten für freie Sicht vom Platz genommen) | 6b2ff65256e30d5a5b5888a9 | – | – | – | – | erstes Rätsel-Format mit 3-Sekunden-Countdown |
 
-Follower 26.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 60 Videos laut TikTok · keine Kommentare · Clips 05.–25.12. (auch Update 7.3) laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
+Follower 27.12.: 3 (unverändert) · Gesamt-Likes 43 (unverändert) · 61 Videos laut TikTok · keine Kommentare · Clips 05.–26.12. laut Zernio weiter ohne Aufrufe/Likes; Top-Post weiter Update 7.0 (1 Aufruf, 1 Like).
