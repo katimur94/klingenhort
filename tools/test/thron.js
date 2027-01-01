@@ -78,7 +78,7 @@ const TOOLS = () => {
       o.t1 = schritte(150, () => { schutz(); max = Math.max(max, krCount()); if (TH.ph === 2) return false; }); o.ph2 = TH.ph === 2 && thGefallen() === TH_HEER; o.warn1 = min >= KR_WARN_MIN - .001 && n > 2; o.max = max;
       schritte(3, schutz); const S = TH.schl; o.schleier = !!S && S.def === EN.kr_z_schleier && enemies.includes(S);
       // Trugbilder: zwei, gleicher Name und gleicher Lebensbalken, bringen nichts
-      S.st = 'move'; hurtEnemy(S, S.hp - S.maxHp * .6, 0, 0, 0); schritte(.05, schutz); o.teil = TH.split === 1 && TH.bilder.length === 2 && TH.bilder.every(e => e.name === S.name && Math.abs(e.hp / e.maxHp - S.hp / S.maxHp) < .05 && e.hp < S.hp * .3 && e.def !== EN.kr_z_schleier && !e.xp && !e.gold);
+      S.st = 'move'; hurtEnemy(S, S.hp - S.maxHp * .6, 0, 0, 0); schritte(.05, schutz); o.teil = TH.split === 1 && TH.bilder.length === 2 && TH.bilder.every(e => e.name === S.name && e.hp / e.maxHp < S.hp / S.maxHp + .05 && e.hp / e.maxHp > S.hp / S.maxHp - .2 /* ein Verbündeter darf schon getroffen haben */ && e.hp < S.hp * .3 && e.def !== EN.kr_z_schleier && !e.xp && !e.gold);
       o.gnade = thZiel() === S && !KR.al.some(u => u.thb); const tp0 = M.tp.konzil;
       schritte(.8, schutz); toete(TH.bilder[0]); schritte(.05, schutz); o.bild = M.tp.konzil === tp0 && TH.ph === 2 && TH.split === 1;
       hurtEnemy(S, S.hp - S.maxHp * .3, 0, 0, 0); schritte(.8, schutz); o.teil2 = TH.teil === 2 && TH.bilder.length === 2;

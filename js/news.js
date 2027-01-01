@@ -12,7 +12,8 @@ const CHANGELOG = [
       ['neu', 'Fünf Routen mit echten Zielen, die jeden Tag wechseln. Fühlt sich dein Begleiter in der Gegend wohl, hat er bessere Chancen und mehr Glück. Große Beutel bringen mehr Fundstücke.'],
       ['neu', 'Reisetagebuch: Lies mit, was dein Begleiter unterwegs anstellt.'],
       ['neu', 'Andenken: zwölf völlig nutzlose, aber liebevoll ausgesuchte Mitbringsel zum Sammeln – vom linken Stiefel bis zur Gurke mit Hut.'],
-      ['neu', 'Seltenheits-Zeichen (Einstellungen): Jede Seltenheit hat auf Wunsch auch eine eigene Form, nicht nur eine Farbe – hilfreich bei Farbenblindheit.']
+      ['neu', 'Seltenheits-Zeichen (Einstellungen): Jede Seltenheit hat auf Wunsch auch eine eigene Form, nicht nur eine Farbe – hilfreich bei Farbenblindheit.'],
+      ['fix', 'Krieg der Kronen: Soldaten und Söldner bleiben nicht mehr an Hindernissen hängen, sondern gehen außen herum.']
     ]
   },
   {

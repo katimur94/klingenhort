@@ -90,7 +90,14 @@ const TOOLS = () => {
       schritte(14, () => { schutz(); P.stealth = 99; for (const u of L) if (!u.dead) u.hp = u.maxHp; }); window.krStrike = ks; o.hiebe = hiebe;
       // ohne Ziel beim Helden
       P.stealth = 0; for (const e of enemies) if (e.kr) e.dead = true; KR.vt = KR.at = 1e9; KR.vres = 0; for (const m of KR.machs) m.cd = 1e9; const hp = krPos(.4, .5); P.x = hp.x; P.y = hp.y;
-      schritte(6, schutz); o.nah = L.every(u => u.dead || Math.hypot(u.x - P.x, u.y - P.y) < 60);
+      schritte(10, schutz); o.nah = L.every(u => u.dead || Math.hypot(u.x - P.x, u.y - P.y) < 60);
+      // steht genau hinter einem Hindernis: geht außen herum, statt ewig dagegen zu laufen (bis 7.3 blieb etwa 1 von 100 hängen)
+      const obs0 = obs.slice(), kl = L[0], fix = () => { schutz(); P.x = hp.x; P.y = hp.y; }; o.umweg = [];
+      if (!kl.dead) for (const [ax, ay] of [[-1, 0], [1, 0], [0, -1], [0, 1], [.7, .7]]) {
+        schritte(1 / 60, fix); const z = krPos(kl.kr.hold, kl.kr.slot);
+        obs.length = 0; obs.push({ k: 'fels', solid: 1, x: z.x + ax * 45, y: z.y + ay * 45, r: 16 }); kl.x = z.x + ax * 90; kl.y = z.y + ay * 90; kl.kr.tg = null; kl.kr.um = kl.kr.hg = 0; schritte(6, fix); o.umweg.push(Math.round(Math.hypot(kl.x - z.x, kl.y - z.y)));
+      }
+      obs.length = 0; obs.push(...obs0);
       // Tod und Raum wiederholen: Trupp kommt wieder mit (noch nicht verbraucht)
       startRoom('krieg', 3, G.extra); o.wieder = BN.list.length === 2 && M.tr.h.length === 2;
       // Probe-Schlacht: kein Trupp, nichts verbraucht
@@ -109,6 +116,7 @@ const TOOLS = () => {
     ok(B.typen && B.wahl && B.wahl2, 'Söldner sind Einheiten der eigenen Seite (Klinge = stärkster Nahkämpfer, Schütze = Schütze/Magier); Anwerben auch in der Seitenwahl');
     ok(B.da && B.stark && B.cap, 'Schlacht: beide Söldner stehen bei den Verbündeten deiner Seite, mit mehr Leben; Obergrenze hält');
     ok(B.hiebe > 0 && B.nah, `Der Trupp kämpft (${B.hiebe} Hiebe/Schüsse) und hält sich ohne Ziel beim Helden`);
+    ok(B.umweg.length === 5 && B.umweg.every(d => d < 30), `Hindernis genau im Weg: Söldner gehen außen herum und kommen an (Rest ${B.umweg.join(', ')})`);
     ok(B.wieder && B.probe && B.weg && B.leer, 'Raum wiederholen: Trupp kommt wieder mit; Probe-Schlacht ohne Trupp; nach dem Ende der Schlacht verbraucht (im Ergebnis genannt)');
     ok(B.hh, 'Ein Hinterhalt macht Platz auf dem Feld, nimmt aber nie den Söldnertrupp');
 

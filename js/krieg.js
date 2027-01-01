@@ -464,9 +464,16 @@ function krAI(u, dt) {
     else if (u.st === 'act') { u.stT -= dt; if (u.stT <= 0) { u.st = 'move'; u.cd = (D.cd || 1.1) * rnd(.8, 1.2); if (Math.random() < .4) k.str *= -1; } }
     else u.st = 'move';
   }
+  // Unterwegs ohne Ziel (Marsch, Flucht, Bannerträger) an einem Hindernis hängen geblieben: kurz seitlich ausweichen, sonst stünde er ewig dort
+  const weg = !k.sp && (!k.tg || k.flucht || k.rolle === 'banner') ? Math.hypot(mvx, mvy) : 0, wx = weg ? mvx / weg : 0, wy = weg ? mvy / weg : 0;
+  if (weg > 5 && k.um > 0) { k.um -= dt; mvx = (wx * .25 - wy * k.us) * weg; mvy = (wy * .25 + wx * k.us) * weg; }
   u.x += mvx * dt; u.y += mvy * dt; u.moving = Math.hypot(mvx, mvy) > 5; if (u.moving) { u.phase += dt * (8 + u.spd / 10); if (!k.tg || k.flucht || k.rolle === 'banner') k.fx = mvx; }
   u.face = (k.fx || 0) >= 0 ? 1 : -1; k.turn = approach(k.turn, u.face, dt * 7); u.turn = k.turn; u.lean = -clamp(mvx / 120, -1, 1) * .12;
   clampE(u);
+  // alle 0,4 s prüfen, ob er vorangekommen ist (über die Zeit, weil ihn Hindernisse und Nachbarn auch hin und her schieben)
+  if (!(weg > 5) || k.um > 0) k.hg = 0;
+  else if (!k.hg) { k.hg = dt; k.hx = u.x; k.hy = u.y; }
+  else if ((k.hg += dt) > .4) { if ((u.x - k.hx) * wx + (u.y - k.hy) * wy < weg * k.hg * .2) { k.us = -(k.us || k.str || 1); k.um = .9; } k.hg = 0; }
 }
 function krStrike(u, t) {
   if (!t || krGone(t)) return;
