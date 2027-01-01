@@ -53,7 +53,8 @@ const fails = [], ok = (c, msg) => { if (!c) fails.push(msg); console.log((c ? '
     // Schalter
     await ev(() => showControls()); const b = page.locator('[data-act="ctl_wisch"]'); await b.scrollIntoViewIfNeeded();
     ok(/WISCHEN AN/.test(await b.textContent()), 'Steuerung: Schalter „Wischen“, Standard an'); await page.screenshot({ path: `${OUT}/${name}-steuerung.png` });
-    await page.waitForTimeout(400);   // der Browser verschluckt einen Tipp direkt nach einem Schwung (auch ohne unsere Gesten)
+    // nach einem Schwung rollt der Browser noch aus: der erste Tipp hält das nur an und wird nie ein Klick – deshalb erst neutral auf die Überschrift tippen
+    await page.locator('#panel h2').first().tap(); await page.waitForTimeout(400);
     await b.tap(); await page.waitForTimeout(60); ok(await ev(() => ctlSet().wisch === false && /WISCHEN AUS/.test(panel.querySelector('[data-act="ctl_wisch"]').textContent)), 'antippen → aus');
     await ev(() => openChar('gear')); await wisch(-150, 0); ok(await tab() === R[0], 'ausgeschaltet: Wischen tut nichts');
     await ev(() => { const s = SAVE.meta.settings.ctl; delete s.wisch; ctlSet(); }); ok(await ev(() => ctlSet().wisch === true), 'alter Spielstand ohne das Feld: an');

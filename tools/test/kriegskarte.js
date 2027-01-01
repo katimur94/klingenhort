@@ -139,7 +139,7 @@ const TOOLS = () => { window.ende = win => { krEnd(win); KR.endT = 0; for (let i
     if (!mehr) await ev(() => showMapMore());
     ok(await ev(() => !!panel.querySelector('[data-act="kk_open"]')), 'Karte → Mehr: Knopf „Kriegskarte“');
     await tap('[data-act="kk_open"]'); await page.waitForTimeout(300);
-    ok(await ev(() => /KRIEGSKARTE/.test(panel.querySelector('.head').textContent) && panel.querySelectorAll('.kkp').length === 40 && /Kriegsjahr 1 · Tag 7/.test(panel.textContent)), 'Kriegskarte öffnet sich: 40 Provinzen, Kriegsjahr und Tag (sechs Kriegstage nachgerechnet)');
+    ok(await ev(() => /KRIEGSKARTE/.test(panel.querySelector('.head').textContent) && panel.querySelectorAll('.kkp').length === 40 && /Kriegsjahr 1 · Tag [78]/.test(panel.textContent)   /* 8: der Kriegstag (alle 3 h) ist gerade während des Tests weitergerückt */), 'Kriegskarte öffnet sich: 40 Provinzen, Kriegsjahr und Tag (sechs Kriegstage nachgerechnet)');
     ok(await ev(() => panel.querySelectorAll('.kklog li').length >= 1), 'Kriegsbericht zeigt, was offline passiert ist');
     await shot('1-karte');
     let ln = await layout(); ok(!ln.length, 'Kriegskarte passt aufs Bild, Waben groß genug' + (ln.length ? ': ' + ln.join('; ') : ''));

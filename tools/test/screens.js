@@ -100,7 +100,7 @@ const PC = process.argv[5] === 'pc', BASE = (process.env.BASE || 'http://localho
   // 5.0: Begleiter, Bauteile, Meisterschmiede, Tauschen, Aussehen
   await shot('38_brutnest', () => { activateChar(0); SAVE.meta.pets.eggs = []; eggGive('maus', true); eggGive('drache', true); eggGive('wal', true); const E = SAVE.meta.pets.eggs; Object.assign(E[0], { got: E[0].need * .6, w: 1, f: .8, z: .9 }); E[2].got = E[2].need; openNest('title'); }, 500);
   await shot('39_pet', () => { SAVE.meta.pets.starter = true; petGive('drache', { nm: 'Funki', lv: 52 }); eggGive('eule', true); activateChar(0); openChar('pet', 'map'); }, 500);
-  await shot('39b_expedition', () => { exM().n = 20; for (const [sp, lv] of [['pinguin', 70], ['eule', 30], ['wal', 95]]) petGive(sp, { lv }); openExpo('map'); ON.ex_r(null, null, 2); }, 400);
+  await shot('39b_expedition', () => { exM().n = 20; for (const [sp, lv, nm] of [['pinguin', 70, 'Frosti'], ['eule', 30, 'Uhu'], ['wal', 95, 'Wali']]) petGive(sp, { lv, nm });   /* eigene Namen: spanisch „Pingüinito“ hat ein echtes ü */ openExpo('map'); ON.ex_r(null, null, 2); }, 400);
   await shot('39c_expedition_zurueck', () => { const L = petM().list.slice(-3); L.forEach((p, i) => exSend(p.id, [2, 0, 4][i])); const X = exM().l; X[0].t0 -= 3.5 * 3600e3; X[0].t1 -= 3.5 * 3600e3; for (const e of X.slice(1)) { e.t0 -= 99 * 3600e3; e.t1 -= 99 * 3600e3; } for (const e of X) exResolve(e); openExpo(); panel.scrollTop = 0; }, 400);
   await shot('39d_expedition_unten', () => { ON.ex_an(null, null, 4); panel.scrollTop = 9999; }, 300);
   await shot('39e_handbuch_expedition', () => { exM().l = []; openHandbuch('pet:expedition', 'map'); }, 300);
