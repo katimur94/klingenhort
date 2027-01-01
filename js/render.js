@@ -157,6 +157,7 @@ function drawLoot(c, x, y, z) {
   ctx.globalAlpha = 1;
   if (it.slot === 'weapon') drawWeapon(weaponArt(it), x, y - z - 4, -.8, 1);
   else { const a = armorSpr(it, P.cls), img = a.fr ? a.fr[Math.floor(T * 7) % a.fr.length] : a.c; ctx.drawImage(img, x - img.width / 2, y - z - img.height + 2); }
+  if (r && SAVE.meta.settings.rarz) rarZeichen(ctx, r, Math.round(x) - 3, Math.round(y - z) - 24);
   // Name nur über der besonderen Beute, die dem Helden am nächsten liegt – so überdecken sich keine Schilder
   if (lootLblT !== T) { lootLblT = T; lootLbl = null; let best = 120; for (const q of pickups) if (q.k === 'loot' && q.it.rar >= 4 && q.it.name) { const d = Math.hypot(q.x - P.x, q.y - P.y) - (q.it.rar === 6 ? 40 : 0); if (d < best) { best = d; lootLbl = q; } } }
   if (lootLbl === c) ptext(_t(it.name), x, y - z - 30, col, 6);

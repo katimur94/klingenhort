@@ -5,7 +5,7 @@
    Neue Klassen, Gegner, Talente, Rezepte: hier ergänzen.
    ========================================================= */
 
-const VERSION = '7.3.0';
+const VERSION = '7.4.0';
 const SAVE_KEY = 'klingenhort.v3';
 const WALL = 32;
 
@@ -786,7 +786,11 @@ const ACH = [
   {id:'kr10',n:'Veteran der Front',d:'Gewinne 10 Schlachten',t:s=>s.krWin>=10,r:800},
   {id:'krmach',n:'Beutegeschütz',d:'Erobere eine feindliche Kriegsmaschine',t:s=>s.krCap>=1,r:400},
   {id:'krhaupt',n:'Hauptmannsjäger',d:'Besiege 3 feindliche Hauptleute',t:s=>s.krHaupt>=3,r:600},
-  {id:'krbeide',n:'Diener zweier Herren',d:'Gewinne je eine Schlacht für Aurelien und für Karth',t:s=>s.krW_aurelien>=1&&s.krW_karth>=1,r:500}
+  {id:'krbeide',n:'Diener zweier Herren',d:'Gewinne je eine Schlacht für Aurelien und für Karth',t:s=>s.krW_aurelien>=1&&s.krW_karth>=1,r:500},
+  // 7.4 Begleiter-Expeditionen
+  {id:'exp1',n:'Gute Reise!',d:'Ein Begleiter kehrt von seiner ersten Expedition zurück',t:s=>s.expo>=1,r:150},
+  {id:'exp25',n:'Reisefieber',d:'Schließe 25 Expeditionen ab',t:s=>s.expo>=25,r:1200},
+  {id:'expan',n:'Krempelkammer',d:'Sammle 8 verschiedene Andenken',t:s=>s.exAn>=8,r:800}
 ];
 
 function pct(v){return _t('{n} %',{n:Math.round(v*100)})}

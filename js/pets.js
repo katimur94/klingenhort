@@ -410,7 +410,9 @@ function petM() {
 }
 // Ausgewählter Begleiter (auch verletzt) bzw. der, der wirklich mitkämpft (null, wenn verletzt)
 function petSel() { const M = petM(); if (!M || !M.act) return null; for (const p of M.list) if (p.id === M.act) return p; return null; }
-function petActive() { const p = petSel(); return p && !petIsHurt(p) ? p : null; }
+function petActive() { const p = petSel(); return p && !petIsHurt(p) && !petAway(p) ? p : null; }
+// Auf Expedition (js/expedition.js): kämpft nicht mit, kann nicht gezüchtet, getauscht, gefüttert oder freigelassen werden
+function petAway(p) { const X = p && SAVE && SAVE.meta.exp; return !!X && Array.isArray(X.l) && X.l.some(e => e.id === p.id); }
 function petName(p) { return p.nm ? p.nm : PET_SP[p.sp].n; }
 function petTier(sp) { return PET_TIERS[PET_SP[sp] ? PET_SP[sp].t : 0]; }
 // Beutel: Plätze nach Seltenheit, ab Uralt (LV 75) einer mehr, dazu Talent „Große Taschen“ und legendärer Talisman
@@ -1729,14 +1731,14 @@ function eggGive(sp, quiet, o) {
 // Daten eines Begleiters zum Verschicken; entfernt ihn (außer keep) → { sp, nm, lv, xp, col, c0, shiny, k, born } oder null
 // Was noch im Beutel des Begleiters steckt, bekommt vorher der Absender (ohne Helden: kein Verschicken)
 function petExport(i, keep) {
-  const M = petM(), p = M && M.list[i]; if (!p) return null;
+  const M = petM(), p = M && M.list[i]; if (!p || (!keep && petAway(p))) return null;
   if (!keep && p.bag && p.bag.length) { if (!petHero()) return null; petBagEmpty(p); }
   const d = { sp: p.sp, nm: p.nm, lv: p.lv, xp: p.xp, col: p.col, c0: p.c0, shiny: !!p.shiny, k: p.k || 0, born: p.born };
   // Kreaturen 2.0: Gene, Mutation, Talente, Ausrüstung und Zauber reisen mit (einfache Daten, passen in trPlain)
   // Aufstieg (6.4): Aura und Titel reisen mit (beim Empfänger nach Level geprüft), die Belohnungs-Marke lr nicht
   d.gn = (p.gn || petGenesOf(p.id)).slice(); if (p.mu) d.mu = p.mu; d.tl = petTlFix(p.tl, p.lv); if (p.au) d.au = p.au; if (p.ti) d.ti = p.ti; d.mg = (p.mg || []).slice(0, 3); if (p.zt) d.zt = p.zt; if (p.pa) d.pa = p.pa.slice(); if (p.ge) d.ge = p.ge;
   d.eq = {}; for (const s of PET_SLOTS) if (p.eq && p.eq[s]) d.eq[s] = JSON.parse(JSON.stringify(p.eq[s]));
-  if (!keep) { M.list.splice(i, 1); if (M.act === p.id) M.act = M.list.length ? M.list[0].id : null; if (petView === p.id) petView = null; persist(); if (P && P.st) computeStats(); }
+  if (!keep) { M.list.splice(i, 1); if (M.act === p.id) { const o = M.list.find(x => !petAway(x)); M.act = o ? o.id : null; } if (petView === p.id) petView = null; persist(); if (P && P.st) computeStats(); }
   return d;
 }
 function eggExport(i, keep) { const M = petM(), g = M && M.eggs[i]; if (!g) return null; const d = eggExtra({ egg: 1, sp: g.sp, tier: g.tier, need: g.need, got: Math.floor(g.got) }, g); if (!keep) { M.eggs.splice(i, 1); persist(); } return d; }
@@ -1963,7 +1965,7 @@ function petBreedCd(p) { return (8 + 2 * PET_SP[p.sp].t) * 3600e3; }
 function petBreedLeft(p) { return p.zt ? Math.max(0, p.zt + petBreedCd(p) - Date.now()) : 0; }
 function petBreedCost(a, b) { const t = Math.max(PET_SP[a.sp].t, PET_SP[b.sp].t); return 100 * (t + 1) * (t + 1); }
 // Warum ein Begleiter gerade nicht züchten kann (oder '')
-function petBreedWhy(p) { if (!p) return _t('Wähle zwei Begleiter.'); if (p.lv < PET_BREED_LV) return _t('Erst ab LV {lv} zuchtreif.', { lv: PET_BREED_LV }); if (petIsHurt(p)) return _t('Verletzt.'); const l = petBreedLeft(p); if (l > 0) return _t('Ruht sich noch {t} aus.', { t: petDur(l) }); return ''; }
+function petBreedWhy(p) { if (!p) return _t('Wähle zwei Begleiter.'); if (p.lv < PET_BREED_LV) return _t('Erst ab LV {lv} zuchtreif.', { lv: PET_BREED_LV }); if (petAway(p)) return _t('Auf Expedition.'); if (petIsHurt(p)) return _t('Verletzt.'); const l = petBreedLeft(p); if (l > 0) return _t('Ruht sich noch {t} aus.', { t: petDur(l) }); return ''; }
 function petMutRoll(R) { const r = R(), pool = Object.keys(PET_MUT).filter(k => PET_MUT[k].r === (r < .6 ? 1 : r < .88 ? 2 : 3)); return pool[Math.floor(R() * pool.length)]; }
 // Ergebnis einer Paarung (reine Rechnung, fester Zufall R möglich): { sp, hy, gn, mu, c0, pa, ge }
 function petBreedRoll(a, b, R) {
@@ -2025,7 +2027,7 @@ function petKill(e) {
   }
 }
 // Etwas Neues oder Wichtiges beim Begleiter (Reiter-Hinweis)
-function petNews() { const M = petM(); if (!M) return false; const A = nestAlert(); return M.list.some(p => p.nw) || (A.ready > 0 && M.list.length < PET_MAX) || A.need > 0; }
+function petNews() { const M = petM(); if (!M) return false; const A = nestAlert(); return (typeof exReady === 'function' && exReady() > 0) || M.list.some(p => p.nw) || (A.ready > 0 && M.list.length < PET_MAX) || A.need > 0; }
 
 /* ---------- Ton ---------- */
 function petSnd(k) {
@@ -2522,7 +2524,7 @@ function nestBtn(back) {
   return `<button class="btn${A.ready || A.need ? '' : ' alt'}" data-act="nestopen" data-id="${back}"${A.ready || A.need ? ' style="order:-1"' : ''}>${_t('Brutnest')}${A.ready ? `<span class="badge">${_t('BEREIT')}</span>` : A.need ? ' (!)' : ''}</button>`;
 }
 HOOK.titleBtns.push(petSafe('title', () => nestBtn('title'), ''));
-HOOK.mapMore.push(petSafe('map', () => nestBtn('map'), ''));
+HOOK.mapMore.push(petSafe('map', () => nestBtn('map') + (typeof exBtn === 'function' ? exBtn('map') : ''), ''));
 function petIntro() {
   PET_UI.introQ = false;
   const M = petM(); if (!M || M.intro !== false || !M.eggs.length || state !== 'map' || DLG) return;
@@ -2588,7 +2590,7 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '.psub{margin-top:0}' +
   '.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}.pgrid button{position:relative;height:58px;border:0;padding:0;background:var(--night);box-shadow:inset 0 -3px 0 var(--tc);cursor:pointer;display:grid;place-items:center;color:inherit}' +
   '.pgrid button.sel{box-shadow:inset 0 0 0 3px var(--gold)}.pgrid button.selb{box-shadow:inset 0 0 0 3px #ff8aa8}.pgrid button.off img{opacity:.4}.pgrid img{max-width:46px;max-height:46px;image-rendering:pixelated}' +
-  '.pgrid b{position:absolute;right:3px;bottom:4px;font-family:var(--f-display);font-weight:400;font-size:6px;color:var(--parch);text-shadow:1px 1px 0 #000}.pgrid i{position:absolute;left:4px;top:4px;width:7px;height:7px;background:var(--moss)}.pgrid i.cd{background:#ff8a7a}.pgrid u{position:absolute;right:3px;top:2px;text-decoration:none;color:#ff9af0;font-size:13px}' +
+  '.pgrid b{position:absolute;right:3px;bottom:4px;font-family:var(--f-display);font-weight:400;font-size:6px;color:var(--parch);text-shadow:1px 1px 0 #000}.pgrid i{position:absolute;left:4px;top:4px;width:7px;height:7px;background:var(--moss)}.pgrid i.cd{background:#ff8a7a}.pgrid i.ex{background:#57c7e6}.pgrid u{position:absolute;right:3px;top:2px;text-decoration:none;color:#ff9af0;font-size:13px}' +
   '.pgene{display:grid;grid-template-columns:92px minmax(0,1fr) 30px 24px;gap:2px 6px;align-items:center;font-size:17px;margin:5px 0}.pgene .pbar{margin:0}.pgene b{font-family:var(--f-display);font-weight:400;font-size:9px;text-align:center}.pgene small{grid-column:2/-1;font-size:15px;color:var(--parch-dim);line-height:1.05}' +
   '.pcards{display:grid;gap:6px}@media (min-width:640px){.pcards{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
   '.pslot{background:var(--stone-lo);padding:8px;box-shadow:inset 3px 0 0 var(--rc,var(--stone-hi));display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 8px;align-items:start;min-width:0}.pslot>img{width:40px;height:40px;image-rendering:pixelated}.pslot .nm{font-size:18px;line-height:1.05;overflow-wrap:anywhere}.pslot .st{font-size:15px;color:var(--parch-dim);line-height:1.1}.pslot .acts{grid-column:1/-1;justify-content:flex-start;margin:2px 0 0;flex-wrap:wrap}.pslot.lock{opacity:.5}' +
@@ -2718,7 +2720,7 @@ const PET_BR = { a: null, b: null };
 const PET_SUBS = [['ov', _t('ÜBERSICHT')], ['gen', _t('GENE')], ['eq', _t('AUSRÜSTUNG')], ['tal', _t('TALENTE')], ['mag', _t('MAGIE')], ['zu', _t('ZUCHT')]];
 function petSubBadge(p, k) { if (k === 'tal') { const f = petTalFree(p); return f > 0 ? f : ''; } if (k === 'mag') { const M = petM(), free = petSockets(p) - (p.mg || []).slice(0, petSockets(p)).filter(Boolean).length; return free > 0 && PET_SPELLS.some(r => M.runes[r] > 0) ? '!' : ''; } if (k === 'zu') return !petBreedWhy(p) ? '♥' : ''; if (k === 'eq') { const M = petM(); return M.gear.length && PET_SLOTS.some(s => !(p.eq && p.eq[s]) && M.gear.some(it => it.s === s)) ? '!' : ''; } return ''; }
 function petHeadHTML(p, M) {
-  const S = PET_SP[p.sp], st = petStage(p.lv), E = PET_EL[S.el], act = M.act === p.id, hurt = petIsHurt(p), sc = 4, U = petURL(p, true), need = petNeed(p.lv), nx = PET_STAGE.find(l => l > p.lv), q = p.lv >= PET_LVMAX ? 1 : p.xp / need;
+  const S = PET_SP[p.sp], st = petStage(p.lv), E = PET_EL[S.el], act = M.act === p.id, hurt = petIsHurt(p), weg = petAway(p), sc = 4, U = petURL(p, true), need = petNeed(p.lv), nx = PET_STAGE.find(l => l > p.lv), q = p.lv >= PET_LVMAX ? 1 : p.xp / need;
   const pw = Math.max(132, U.W * sc + 24), ph = Math.max(120, U.H * sc + (S.fly ? 46 : 30)), am = petMile(p.au), ac = am ? am.c : E.c;
   // Aufgestiegen: Aura um die Vorschau (Bodenring, Leuchten), Himmelsglut: Heiligenschein, Sternenstaub: Sterne, Ewiges Licht: alles im Regenbogen
   const aura = petAsc(p) && !hurt ? `<i class="paura"></i>${am && am.k !== 'stern' ? `<i class="phalo" style="bottom:${Math.min(ph - 12, (S.fly ? 30 : 14) + U.H * sc + 4)}px"></i>` : ''}${am && am.k !== 'himmel' ? [[16, 34], [84, 44], [24, 70], [78, 22]].map(([l, t], i) => `<i class="pst" style="left:${l}%;top:${t}%;animation-delay:${i * .35}s"></i>`).join('') : ''}` : '';
@@ -2726,24 +2728,24 @@ function petHeadHTML(p, M) {
   const mu = PET_MUT[p.mu] ? `<span class="pill" style="background:${PET_MUTC[PET_MUT[p.mu].r]}">${PET_MUT[p.mu].n}</span>` : '', tm = petMile(p.ti);
   const info = `<div class="petinfo"><div class="petnm">${esc(petName(p))}${p.shiny ? ' <span style="color:#ff9af0">✦</span>' : ''}</div>${tm ? `<div class="ptitle" style="color:${tm.c}">„${tm.ti}“</div>` : ''}
     <div class="st" style="font-size:17px;margin-top:5px">${p.nm ? S.n + ' · ' : ''}${PET_STN[st]} · ${tierPill(S.t)} <span class="pel" style="background:${E.c}">${E.n}</span> ${mu}</div>
-    <div class="stats" style="margin:8px 0 0"><span>${_t('LV {lv}', { lv: p.lv })}</span><span>${_t('SIEGE {n}', { n: fmt(p.k || 0) })}</span>${act && !hurt ? `<span style="color:var(--moss)">${_t('BEGLEITET DICH')}</span>` : ''}${hurt ? `<span style="color:#ff8a7a">${_t('VERLETZT')}</span>` : ''}</div>
+    <div class="stats" style="margin:8px 0 0"><span>${_t('LV {lv}', { lv: p.lv })}</span><span>${_t('SIEGE {n}', { n: fmt(p.k || 0) })}</span>${act && !hurt ? `<span style="color:var(--moss)">${_t('BEGLEITET DICH')}</span>` : ''}${hurt ? `<span style="color:#ff8a7a">${_t('VERLETZT')}</span>` : ''}${weg ? `<span style="color:var(--rune)">${_t('AUF EXPEDITION')}</span>` : ''}</div>
     ${petHurtHTML(p)}
     <div class="pbar" style="--c:${E.c}"><i style="width:${(q * 100).toFixed(1)}%"></i></div>
     <div class="st">${p.lv >= PET_LVMAX ? _t('Höchste Stufe – aufgestiegen und vollendet!') : _t('EP {a}/{b} bis LV {lv}', { a: fmt(p.xp), b: fmt(need), lv: p.lv + 1 })}</div>
     ${nx ? `<div class="pbar thin" style="--c:var(--gold)"><i style="width:${((p.lv - PET_STAGE[st]) / (nx - PET_STAGE[st]) * 100).toFixed(1)}%"></i></div><div class="st">${_t('Nächste Entwicklung: {stage} ab LV {lv}', { stage: PET_STN[petStage(nx)], lv: nx })}</div>` : ''}
-    <div class="acts" style="justify-content:flex-start;margin-top:8px">${act ? `<button class="btn alt sm" data-act="petact" data-id="${p.id}">${_t('Zurücklassen')}</button>` : `<button class="btn sm" data-act="petact" data-id="${p.id}">${_t('Mitnehmen')}</button>`}<button class="btn alt sm" data-act="petren">${_t('Umbenennen')}</button>${petRel ? `<button class="btn red sm" data-act="petrelok">${_t('Wirklich freilassen?')}</button><button class="btn alt sm" data-act="petrelno">${_t('Nein')}</button>` : `<button class="btn alt sm" data-act="petrel" ${M.list.length > 1 ? '' : 'disabled'}>${_t('Freilassen')}</button>`}</div></div>`;
+    <div class="acts" style="justify-content:flex-start;margin-top:8px">${weg ? '' : act ? `<button class="btn alt sm" data-act="petact" data-id="${p.id}">${_t('Zurücklassen')}</button>` : `<button class="btn sm" data-act="petact" data-id="${p.id}">${_t('Mitnehmen')}</button>`}<button class="btn alt sm" data-act="petren">${_t('Umbenennen')}</button>${petRel ? `<button class="btn red sm" data-act="petrelok">${_t('Wirklich freilassen?')}</button><button class="btn alt sm" data-act="petrelno">${_t('Nein')}</button>` : `<button class="btn alt sm" data-act="petrel" ${M.list.length > 1 && !weg ? '' : 'disabled'}>${_t('Freilassen')}</button>`}${typeof exBtn === 'function' ? exBtn('char', ' sm') : ''}</div></div>`;
   const ren = petRen ? `<div class="acts" style="justify-content:flex-start;flex-wrap:nowrap;margin-top:10px"><input type="text" id="petnm" maxlength="14" value="${esc(p.nm)}" placeholder="${esc(S.n)}" style="flex:1;min-width:0"><button class="btn sm" data-act="petrenok">${_t('OK')}</button></div>` : '';
   const nav = M.list.length > 1 ? `<div class="pnav" style="margin-top:8px"><button class="btn alt sm" data-act="petnav" data-i="-1" aria-label="${_t('Voriger Begleiter')}">‹</button><span class="sub" style="flex:1;text-align:center;margin:0">${_t('{n} von {max}', { n: M.list.indexOf(p) + 1, max: M.list.length })}</span><button class="btn alt sm" data-act="petnav" data-i="1" aria-label="${_t('Nächster Begleiter')}">›</button></div>` : '';
   const subs = `<div class="psub" role="tablist">${PET_SUBS.map(([k, n]) => { const bd = petSubBadge(p, k); return `<button class="opt${petSub === k ? ' sel' : ''}" role="tab" aria-selected="${petSub === k}" data-act="petsub" data-id="${k}">${n}${bd !== '' ? `<em>${bd}</em>` : ''}</button>`; }).join('')}</div>`;
   // Übersicht: große Karte; sonst eine knappe Zeile, damit der Inhalt auf dem Handy gleich zu sehen ist
   if (petSub !== 'ov') {
     const U1 = petURL(p, true), s1 = Math.max(1, Math.min(2, Math.floor(Math.min(84 / U1.W, 60 / U1.H) * 2) / 2)), nv = M.list.length > 1;
-    return `${subs}<div class="box pmini"><div class="pmi">${petSprHTML(U1, s1, false)}</div><div style="min-width:0"><div class="petnm" style="font-size:22px">${esc(petName(p))}${p.shiny ? ' <span style="color:#ff9af0">✦</span>' : ''}</div><div class="st" style="font-size:16px;margin-top:3px">${_t('LV {lv}', { lv: p.lv })} · ${tierPill(S.t)} ${mu}${hurt ? ` <span style="color:#ff8a7a">${_t('verletzt')}</span>` : ''}</div></div>${nv ? `<div class="pnav"><button class="btn alt sm" data-act="petnav" data-i="-1" aria-label="${_t('Voriger Begleiter')}">‹</button><button class="btn alt sm" data-act="petnav" data-i="1" aria-label="${_t('Nächster Begleiter')}">›</button></div>` : ''}</div>`;
+    return `${subs}<div class="box pmini"><div class="pmi">${petSprHTML(U1, s1, false)}</div><div style="min-width:0"><div class="petnm" style="font-size:22px">${esc(petName(p))}${p.shiny ? ' <span style="color:#ff9af0">✦</span>' : ''}</div><div class="st" style="font-size:16px;margin-top:3px">${_t('LV {lv}', { lv: p.lv })} · ${tierPill(S.t)} ${mu}${hurt ? ` <span style="color:#ff8a7a">${_t('verletzt')}</span>` : weg ? ` <span style="color:var(--rune)">${_t('auf Expedition')}</span>` : ''}</div></div>${nv ? `<div class="pnav"><button class="btn alt sm" data-act="petnav" data-i="-1" aria-label="${_t('Voriger Begleiter')}">‹</button><button class="btn alt sm" data-act="petnav" data-i="1" aria-label="${_t('Nächster Begleiter')}">›</button></div>` : ''}</div>`;
   }
   return `${subs}<div class="box"><div class="petcard">${prev}${info}</div>${ren}${nav}</div>`;
 }
 function petListHTML(M, p) {
-  return `<h3>${_t('DEINE BEGLEITER {n}/{max}', { n: M.list.length, max: PET_MAX })}</h3><div class="pgrid">${M.list.map(o => `<button class="${o.id === p.id ? 'sel' : ''}" style="--tc:${PET_TIERS[PET_SP[o.sp].t].c}" data-act="petsel" data-id="${o.id}" title="${esc(petName(o))}" aria-label="${esc(petName(o))}">${o.id === M.act ? '<i></i>' : petIsHurt(o) ? '<i class="cd"></i>' : ''}${o.nw ? '<u>●</u>' : ''}<img src="${petURL(o).url}" alt=""><b${petAsc(o) ? ' style="color:var(--gold)"' : ''}>${o.lv}</b></button>`).join('')}</div>`;
+  return `<h3>${_t('DEINE BEGLEITER {n}/{max}', { n: M.list.length, max: PET_MAX })}</h3><div class="pgrid">${M.list.map(o => `<button class="${o.id === p.id ? 'sel' : ''}" style="--tc:${PET_TIERS[PET_SP[o.sp].t].c}" data-act="petsel" data-id="${o.id}" title="${esc(petName(o))}" aria-label="${esc(petName(o))}">${o.id === M.act ? '<i></i>' : petIsHurt(o) ? '<i class="cd"></i>' : petAway(o) ? '<i class="ex"></i>' : ''}${o.nw ? '<u>●</u>' : ''}<img src="${petURL(o).url}" alt=""><b${petAsc(o) ? ' style="color:var(--gold)"' : ''}>${o.lv}</b></button>`).join('')}</div>`;
 }
 // Übersicht: Farbe, Beutel, Fähigkeiten | Füttern, Liste, Eier, Sammlung
 function petOvHTML(p, M) {
@@ -2922,7 +2924,7 @@ function openNest(back) {
   const tiers = PET_TIERS.map(T0 => `<div style="--tc:${T0.c}"><b>${T0.n}</b>${_t('Pflege {t} · Stärke ×{m} · Beutel {n}', { t: petDur(T0.care * 1000), m: T0.mul.toLocaleString(LOCALE), n: T0.bag })}<br>${_t('Futter: {list}', { list: T0.food.map(([k]) => k === 'gold' ? _t('Gold') : MATS[k].n).join(', ') })}</div>`).join('');
   const hurt = sel && petIsHurt(sel) ? `<div class="box" style="margin-bottom:8px;box-shadow:inset 3px 0 0 #ff8a7a"><b style="font-size:19px;font-weight:400">${esc(petName(sel))}</b>${petHurtHTML(sel)}</div>` : '';
   showOverlay(`<div class="head"><h2>${_t('BRUTNEST')}</h2><div class="hbtns"><div class="gold"><i class="coin"></i>${fmt(P.gold)}</div><button class="btn alt sm" data-act="nestback">${_t('Zurück')}</button></div></div>
-  <div class="nestscr">${NEST_BACK === 'hide' ? npcLine('brutnest') : ''}${nestSummaryHTML(eggs, A)}${hurt}
+  <div class="nestscr">${NEST_BACK === 'hide' ? npcLine('brutnest') : ''}${nestSummaryHTML(eggs, A)}${hurt}${typeof exBtn === 'function' && M.list.length ? `<div class="menu" style="margin:0 0 8px">${exBtn('nest')}</div>` : ''}
   <div class="nests">${cards}</div>
   <h3>${_t('EIERKORB {n}/{max}', { n: basket.length, max: EGG_MAX - NEST_MAX })}</h3>${brows || `<p class="sub" style="margin-top:0">${_t('Leer. Neue Eier kommen ins Nest, solange dort Platz ist.')}</p>`}
   ${petBreedHTML('nest')}
@@ -3003,14 +3005,14 @@ function hatchReveal(H) {
 
 /* ---------- Knöpfe ---------- */
 ON.petsel = id => { petView = id; petRen = petRel = false; sfx('click'); openChar('pet'); };
-ON.petact = id => { const M = petM(); M.act = M.act === id ? null : id; persist(); computeStats(); petPlace(false); sfx('click'); openChar('pet'); };
+ON.petact = id => { const M = petM(); if (petAway(M.list.find(p => p.id === id))) { sfx('deny'); return; } M.act = M.act === id ? null : id; persist(); computeStats(); petPlace(false); sfx('click'); openChar('pet'); };
 ON.petren = () => { petRen = !petRen; petRel = false; openChar('pet'); const el = $('petnm'); if (el && !isTouch) el.focus(); };
 ON.petrenok = () => { const p = petViewed(), el = $('petnm'); if (p && el) { p.nm = el.value.replace(/[<>]/g, '').trim().slice(0, 14); if (p.nm === PET_SP[p.sp].n) p.nm = ''; persist(); sfx('click'); } petRen = false; openChar('pet'); };
 ON.petcol = (id, b, i) => { const p = petViewed(); if (p && petCols(p).includes(i)) { p.col = i; persist(); sfx('click'); } openChar('pet'); };
 ON.petamt = (id, b, i) => { petAmt = [1, 10, 100].includes(i) ? i : 1; sfx('click'); openChar('pet'); };
 ON.petfeed = id => {
   const p = petViewed(); if (!p || !P || !MATS[id]) return;
-  const n = Math.min(petAmt, P.mats[id] || 0); if (n <= 0 || p.lv >= PET_LVMAX) { sfx('deny'); return; }
+  const n = Math.min(petAmt, P.mats[id] || 0); if (petAway(p)) { toast(_t('{name} ist auf Expedition und kann gerade nicht fressen.', { name: petName(p) }), '#ff6a5a'); sfx('deny'); return; } if (n <= 0 || p.lv >= PET_LVMAX) { sfx('deny'); return; }
   P.mats[id] -= n; const fav = PET_SP[p.sp].fav === id, xp = PET_FEED[id] * n * (fav ? 2 : 1), l0 = p.lv;
   PET_UI.big = false; PET_UI.rew = ''; petXP(p, xp, true); PET_UI.fed = Date.now(); petSnd('feed'); saveChar();
   // Entwicklung oder Meilenstein zeigt petXP selbst; sonst Futter, neues Level und Belohnung in einer Zeile

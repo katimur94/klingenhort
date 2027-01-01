@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Alle automatischen Tests. Aufruf aus dem Repo: bash tools/test/run.sh
 # Startet das Spiel lokal auf Port 8777, prüft Handy (hoch/quer), iPhone, TikTok-Browser,
-# PC (Maus, Tastatur, Bildschirm-Erkennung, HD), alte Spielstände, Schmiede, Begleiter, Meisterschaft, Tausch, Auren, Basar, Verlorene Lande, Taschen & Vögel, Sammeln & Bauen, Tausend Bosse, Handbuch (Suche, Pause, Einstellungen), Aufträge & Ruf (Fraktionen, Bestes anlegen, Beute-Filter), Aufstieg (Level 100, Meister-Talente, Level-Belohnungen), Sturmgipfel (Akt 9, Gewitter, Aerok, alte Qual-Helden), Krieg der Kronen (Kriegsgebiete, zwei Heere, Beschuss, Deckung, Ziele, Chronik, Kriegskarte, Belagerung, Verrat: Schattenkonzil, Hinterhalt, Wetter; Dein Banner: Banner, Söldnertrupp, Trophäen, Akt 3, Einhand-Modus; Der Splitterthron: Finale, Enden, Kriegsjahre+), Wisch-Gesten in Menüs, Saison (Saison-Pass, Saison-Helden, Leistungs-Modus), alle Sprachen und fotografiert alle Bildschirme nach /tmp/klingenhort-test/screens-*.
+# PC (Maus, Tastatur, Bildschirm-Erkennung, HD), alte Spielstände, Schmiede, Begleiter, Meisterschaft, Tausch, Auren, Basar, Verlorene Lande, Taschen & Vögel, Sammeln & Bauen, Tausend Bosse, Handbuch (Suche, Pause, Einstellungen), Aufträge & Ruf (Fraktionen, Bestes anlegen, Beute-Filter), Aufstieg (Level 100, Meister-Talente, Level-Belohnungen), Sturmgipfel (Akt 9, Gewitter, Aerok, alte Qual-Helden), Krieg der Kronen (Kriegsgebiete, zwei Heere, Beschuss, Deckung, Ziele, Chronik, Kriegskarte, Belagerung, Verrat: Schattenkonzil, Hinterhalt, Wetter; Dein Banner: Banner, Söldnertrupp, Trophäen, Akt 3, Einhand-Modus; Der Splitterthron: Finale, Enden, Kriegsjahre+), Wisch-Gesten in Menüs, Begleiter-Expeditionen & Seltenheits-Zeichen, Saison (Saison-Pass, Saison-Helden, Leistungs-Modus), alle Sprachen und fotografiert alle Bildschirme nach /tmp/klingenhort-test/screens-*.
 # Rückgabe 0 = alles grün, sonst 1.
 cd "$(dirname "$0")/../.."
 PORT=8777; export BASE="http://localhost:$PORT/"
@@ -52,6 +52,7 @@ node tools/test/verrat.js /tmp/klingenhort-test/verrat
 node tools/test/banner.js /tmp/klingenhort-test/banner
 node tools/test/thron.js /tmp/klingenhort-test/thron
 node tools/test/wisch.js /tmp/klingenhort-test/wisch
+node tools/test/expedition.js /tmp/klingenhort-test/expedition
 node tools/test/saison.js /tmp/klingenhort-test/saison
 node tools/i18n/check.js
 LISTE

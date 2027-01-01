@@ -141,11 +141,20 @@ function iconURL(spec) {
   const c = mk(sz, sz, g => g.drawImage(src, Math.floor((sz - src.width) / 2), Math.floor((sz - src.height) / 2)));
   return ICON[key] = c.toDataURL();
 }
+/* Seltenheits-Zeichen (7.4, Einstellungen): jede Seltenheit hat neben der Farbe eine eigene Form – Magisch ein Strich, Selten zwei, Episch drei,
+   Legendär Stern, Set Raute, Mythisch Krone. 7×7 Pixel, heller Kern mit dunklem Rand, damit man sie auf jedem Grund sieht. */
+const RARZ = ['', ['#####'], ['#####', '.....', '#####'], ['#####', '.....', '#####', '.....', '#####'], ['..#..', '#####', '.###.', '#...#'], ['..#..', '.#.#.', '#...#', '.#.#.', '..#..'], ['#.#.#', '#####', '#####']];
+function rarZeichen(g, r, x, y) {
+  const Z = RARZ[r]; if (!Z) return; const ox = x + 1 + Math.floor((5 - Z[0].length) / 2), oy = y + 1 + Math.floor((5 - Z.length) / 2), pt = [];
+  Z.forEach((z, j) => { for (let i = 0; i < z.length; i++) if (z[i] === '#') pt.push([ox + i, oy + j]); });
+  g.fillStyle = '#0c0a12'; for (const [a, b] of pt) g.fillRect(a - 1, b - 1, 3, 3);
+  g.fillStyle = '#ffffff'; for (const [a, b] of pt) g.fillRect(a, b, 1, 1);
+}
 function itemIconURL(it) {
-  const k = 'it' + itemArtKey(it) + (it.slot !== 'weapon' ? P.cls : '');
+  const zei = SAVE && SAVE.meta.settings.rarz ? clamp(it.rar | 0, 0, 6) : 0, k = 'it' + itemArtKey(it) + (it.slot !== 'weapon' ? P.cls : '') + (zei ? '#' + zei : '');
   if (ICON[k]) return ICON[k];
   const s = it.slot === 'weapon' ? weaponArt(it).c : armorArt(it, P.cls), sz = Math.max(s.width, s.height) + 2;
-  return ICON[k] = mk(sz, sz, g => g.drawImage(s, Math.floor((sz - s.width) / 2), Math.floor((sz - s.height) / 2))).toDataURL();
+  return ICON[k] = mk(sz, sz, g => { g.drawImage(s, Math.floor((sz - s.width) / 2), Math.floor((sz - s.height) / 2)); if (zei) rarZeichen(g, zei, 0, sz - 7); }).toDataURL();
 }
 function matIcon(id) {
   const M = MATS[id], a = M.c, b = M.c2;

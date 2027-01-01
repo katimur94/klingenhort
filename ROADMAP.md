@@ -53,7 +53,7 @@ Ausführlich für den automatischen Lauf: [`tools/WOCHENUPDATE.md`](tools/WOCHEN
 | – | 7.1 | **Krieg der Kronen 5 – Verrat** | Schattenkonzil, Entscheidungen mit Folgen, Chronik Akt 2, Wetter | groß | ✅ 7.1 |
 | – | 7.2 | **Krieg der Kronen 6 – Dein Banner** | Söldnertrupp, eigenes Banner, Trophäen, Chronik Akt 3 | groß | ✅ 7.2 |
 | – | 7.3 | **Krieg der Kronen 7 – Der Splitterthron** | Finale der Chronik mit mehreren Enden, Kriegsjahre+ | groß | ✅ 7.3 |
-| 5 | 7.4 | **Begleiter-Expeditionen** | Begleiter allein in die Endlosen Lande schicken (läuft auch offline), bringen Beute, Eier und Artefakte mit | mittel | offen |
+| 5 | 7.4 | **Begleiter-Expeditionen** | Begleiter allein in die Endlosen Lande schicken (läuft auch offline), bringen Beute, Eier und Artefakte mit; dazu Reisetagebuch und Andenken zum Sammeln | mittel | ✅ 7.4 |
 | 6 | 7.5 | **Der Abgrund** | Endlos-Turm mit Bestwert pro Klasse | mittel | offen |
 | 7 | 7.6 | **Neue Klasse: Nekromant** | Skelette, Knochenspeer, Leichenexplosion, *Armee der Toten* | groß | offen |
 | 8 | 7.7 | **Legendäre Kräfte 2.0** | Neue legendäre und mythische Kräfte, die mit Resonanzen zusammenspielen | mittel | offen |
@@ -77,7 +77,7 @@ Schon erledigt in 4.1: Hochformat, klebende Kopf- und Fußleisten, Liste neben D
 - ✅ **Beute-Filter:** Gewöhnliche Gegenstände automatisch verkaufen oder liegen lassen – 6.3; bis Episch, Wegwerfen und Grenze nach Marktwert – 6.3.1
 - **Lange drücken für Infos** auf Fähigkeiten, Materialien und Talente statt Text zu suchen
 - ✅ **Wisch-Gesten** zwischen den Reitern – in allen Menüs mit Reitern, abschaltbar – 7.3
-- **Farbenblind-Modus** für Seltenheitsfarben (zusätzliche Symbole)
+- ✅ **Farbenblind-Modus** für Seltenheitsfarben (zusätzliche Symbole, „Seltenheits-Zeichen“) – 7.4
 - ✅ **Bildschirm-Wackeln und Blitzen** abschaltbar – 4.2
 - ✅ **Haptik-Stärke** einstellbar (aus, leicht, normal, stark) – 6.5
 - **Spielstand in der Cloud** (Code per Link teilen statt kopieren)
@@ -101,6 +101,8 @@ Jedes System zeigt immer das nächste Ziel und einen Fortschrittsbalken – der 
 
 ## Ideenspeicher
 
+**Balance (gemessen 01.01.2027):** Kriegsjahre+ Stufe 10 macht die Feinde zäher, aber kaum gefährlicher – in „Linie halten“ steckt ein Held auf LV 40 in 45 s nur 1–2 Treffer mit je etwa 28 Schaden ein (1400 LP). Feinde sollten ab höheren Stufen öfter auf den Helden gehen und härter zuschlagen.
+
 **Kämpfe:** Gegner-Affixe der Woche · Mini-Bosse in normalen Räumen · Fallenräume · Escort-Räume (Gefangenen beschützen) · Kopfgeldjagd auf benannte Gegner · Combo-Finisher mit Zeitlupe
 
 **Beute:** Runen, die Fähigkeiten verändern · Uralte Gegenstände (noch seltener als Mythisch, nur in hohen Qual-Stufen) · Gegenstand der Woche beim Händler
@@ -111,7 +113,7 @@ Jedes System zeigt immer das nächste Ziel und einen Fortschrittsbalken – der 
 
 **Verlorene Lande:** Schlüssel und verschlossene Schatzkammern · Kopfgeld auf benannte Rivalen · Tageszeit und Wetter (nachts stärkere Monster, bessere Beute) · Karawanen begleiten · Ereignisse mitten in der Welt (Meteoritenfall, Händlerkarawane, Dimensionsriss) · Rangliste „größte Beute nach Hause gebracht“
 
-**Begleiter:** Expeditionen (offline) · Zucht und Mischformen · Begleiter-Arena · Begleiter-Kostüme · zweiter Begleiter-Platz ab Paragon 100
+**Begleiter:** Begleiter-Arena · Begleiter-Kostüme · zweiter Begleiter-Platz ab Paragon 100
 
 **Berufe:** Bergbau, Kräuterkunde und Angeln im Versteck · Kochen (Mahlzeiten als Buffs) · Erbstücke, die mit dem Helden mitwachsen
 

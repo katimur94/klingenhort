@@ -7,6 +7,15 @@
 
 const CHANGELOG = [
   {
+    v: '7.4.0', d: '2027-01-01', t: 'Begleiter-Expeditionen', items: [
+      ['neu', 'Expeditionen: Schick deine Begleiter allein in die Endlosen Lande – von 30 Minuten bis 12 Stunden. Sie sind auch unterwegs, wenn das Spiel zu ist, und bringen Gold, Material, Ausrüstung, Eier und sogar Artefakte mit. Du findest sie auf der Weltkarte unter „Mehr“.'],
+      ['neu', 'Fünf Routen mit echten Zielen, die jeden Tag wechseln. Fühlt sich dein Begleiter in der Gegend wohl, hat er bessere Chancen und mehr Glück. Große Beutel bringen mehr Fundstücke.'],
+      ['neu', 'Reisetagebuch: Lies mit, was dein Begleiter unterwegs anstellt.'],
+      ['neu', 'Andenken: zwölf völlig nutzlose, aber liebevoll ausgesuchte Mitbringsel zum Sammeln – vom linken Stiefel bis zur Gurke mit Hut.'],
+      ['neu', 'Seltenheits-Zeichen (Einstellungen): Jede Seltenheit hat auf Wunsch auch eine eigene Form, nicht nur eine Farbe – hilfreich bei Farbenblindheit.']
+    ]
+  },
+  {
     v: '7.3.0', d: '2026-12-25', t: 'Krieg der Kronen 7 – Der Splitterthron', items: [
       ['neu', 'Das große Finale der Chronik: Akt 4 öffnet sich ab 32 Kriegssiegen, ab 36 Siegen beginnt die Schlacht um den Splitterthron – Schattenheer, der Schleier und der Hohle König, der die Waffen aller vier Kronen trägt.'],
       ['neu', 'Acht Enden: Besteige den Thron, zerschlag ihn, gib ihn einem der vier Reiche – oder geh einen Weg, den nur Gnade oder nur Urteil öffnet. Jedes Ende hat eine eigene Geschichte und eine kleine dauerhafte Wirkung.'],
@@ -302,10 +311,10 @@ const CHANGELOG = [
 
 // Vorschau: was in den nächsten Wochen kommt (Version, Text – siehe ROADMAP.md)
 const COMING = [
-  ['7.4', 'Begleiter-Expeditionen: Schick deine Begleiter allein in die Endlosen Lande – sie bringen Beute, Eier und Artefakte mit'],
   ['7.5', 'Der Abgrund: ein endloser Turm mit Bestwert für jede Klasse'],
   ['7.6', 'Neue Klasse: Nekromant – Skelette, Knochenspeer, Leichenexplosion und die Armee der Toten'],
-  ['7.7', 'Legendäre Kräfte 2.0: neue legendäre und mythische Kräfte, die mit Resonanzen zusammenspielen']
+  ['7.7', 'Legendäre Kräfte 2.0: neue legendäre und mythische Kräfte, die mit Resonanzen zusammenspielen'],
+  ['7.8', 'Element-Reaktionen: Dampfexplosion, Giftwolke, Frostbruch – wenn Elemente aufeinandertreffen']
 ];
 
 const NEWS_KIND = { neu: [_t('NEU'), '#79c24e'], besser: [_t('BESSER'), '#57a7d6'], fix: [_t('BEHOBEN'), '#e8b04a'] };

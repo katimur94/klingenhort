@@ -7,7 +7,7 @@ Vier Klassen, frei gestaltbare Helden, **Begleiter, die mit dir wachsen**, sechs
 
 ### ▶ [Jetzt spielen: katimur94.github.io/klingenhort](https://katimur94.github.io/klingenhort/)
 
-Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.3 · jede Woche neue Inhalte
+Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Version 7.4 · jede Woche neue Inhalte
 
 🌐 Deutsch · English · Türkçe · Español · Italiano · Français – *the game starts in your device language*
 
@@ -85,6 +85,16 @@ Kostenlos · ohne Anmeldung · als App installierbar · offline spielbar · Vers
 ## Neuigkeiten & Wochenplan
 
 Klingenhort wird jede Woche erweitert. Im Spiel zeigt **Neuigkeiten** (Titelmenü, Einstellungen oder Weltkarte → Mehr) alle Updates und was als Nächstes kommt; nach einem Update öffnet sich die Seite einmal von selbst.
+
+**Neu in 7.4 – Begleiter-Expeditionen**
+
+| System | Was es kann |
+|---|---|
+| **Expeditionen** | Begleiter ziehen allein in die Endlosen Lande (Weltkarte → Mehr, Brutnest oder Reiter BEGLEITER). Fünf Routen von 30 Minuten bis 12 Stunden, über Zeitstempel auch bei geschlossenem Spiel. Das Ziel ist eine echte Gegend der festen Welt und wechselt jeden Tag |
+| **Chance und Beute** | Erfolg hängt an Level, Seltenheit, Zähigkeit und Heimvorteil (Lebensraum passt zur Gegend). Gold, Material, Edelsteine, Bauteile, Mods, Ausrüstung, Eier passend zum Biom und das nächste Artefakt einer Spur; je drei Beutelplätze ein Fundstück mehr. Rückschlag: halbe Beute und eine kurze Verletzung |
+| **Plätze** | Einer am Anfang, der zweite nach 5, der dritte nach 20 Expeditionen. Wer unterwegs ist, kämpft nicht mit und kann nicht gezüchtet, getauscht oder freigelassen werden |
+| **Andenken** | Zwölf nutzlose Mitbringsel zum Sammeln, Glücksmünzen für 4, 8 und 12 verschiedene |
+| **Seltenheits-Zeichen** | Einstellung für Farbenblinde: Striche, Stern, Raute und Krone zusätzlich zur Farbe, in Menüs und über Beute am Boden |
 
 **Neu in 7.3 – Krieg der Kronen 7: Der Splitterthron**
 
